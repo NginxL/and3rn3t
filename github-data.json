@@ -9,56 +9,6 @@
   },
   "repositories": [
     {
-      "id": 1424525098,
-      "name": "apple-shortcuts-doctor",
-      "full_name": "and3rn3t/apple-shortcuts-doctor",
-      "description": "Static inspector for Apple Shortcuts exports: what a Shortcut does, what data it could expose, and what might break, without running it.",
-      "html_url": "https://github.com/and3rn3t/apple-shortcuts-doctor",
-      "homepage": "https://www.npmjs.com/package/shortcuts-doctor",
-      "language": "TypeScript",
-      "topics": [
-        "agent-skills",
-        "apple-shortcuts",
-        "cli",
-        "ios",
-        "macos",
-        "nodejs",
-        "privacy",
-        "security",
-        "shortcuts",
-        "static-analysis",
-        "typescript"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 27,
-      "pushed_at": "2026-11-28T02:32:03Z",
-      "updated_at": "2026-11-07T21:40:09Z",
-      "created_at": "2026-10-18T15:34:10Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1332356750,
-      "name": "fastlane",
-      "full_name": "and3rn3t/fastlane",
-      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
-      "html_url": "https://github.com/and3rn3t/fastlane",
-      "homepage": null,
-      "language": "TypeScript",
-      "topics": [
-        "featured"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 7,
-      "pushed_at": "2026-11-28T01:27:19Z",
-      "updated_at": "2026-11-07T21:34:27Z",
-      "created_at": "2026-08-12T18:59:03Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1212957728,
       "name": "guess",
       "full_name": "and3rn3t/guess",
@@ -88,9 +38,37 @@
       "stargazers_count": 1,
       "forks_count": 0,
       "open_issues_count": 6,
-      "pushed_at": "2026-11-27T15:19:30Z",
+      "pushed_at": "2026-11-29T14:39:11Z",
       "updated_at": "2026-11-10T23:01:52Z",
       "created_at": "2026-04-16T22:47:09Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 390771666,
+      "name": "and3rn3t",
+      "full_name": "and3rn3t/and3rn3t",
+      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
+      "html_url": "https://github.com/and3rn3t/and3rn3t",
+      "homepage": "https://andernet.dev",
+      "language": "JavaScript",
+      "topics": [
+        "cloudflare-workers",
+        "config",
+        "github-config",
+        "github-pages",
+        "llms-txt",
+        "mcp",
+        "portfolio",
+        "pwa",
+        "vanilla-js"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 2,
+      "open_issues_count": 7,
+      "pushed_at": "2026-11-29T14:35:46Z",
+      "updated_at": "2026-11-15T17:42:31Z",
+      "created_at": "2021-07-29T15:36:40Z",
       "fork": false,
       "archived": false
     },
@@ -123,9 +101,59 @@
       "stargazers_count": 2,
       "forks_count": 1,
       "open_issues_count": 52,
-      "pushed_at": "2026-11-27T15:15:49Z",
+      "pushed_at": "2026-11-29T12:22:16Z",
       "updated_at": "2026-11-10T23:01:51Z",
       "created_at": "2025-08-29T22:05:27Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1332356750,
+      "name": "fastlane",
+      "full_name": "and3rn3t/fastlane",
+      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
+      "html_url": "https://github.com/and3rn3t/fastlane",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": [
+        "featured"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 7,
+      "pushed_at": "2026-11-29T02:22:56Z",
+      "updated_at": "2026-11-07T21:34:27Z",
+      "created_at": "2026-08-12T18:59:03Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1424525098,
+      "name": "apple-shortcuts-doctor",
+      "full_name": "and3rn3t/apple-shortcuts-doctor",
+      "description": "Static inspector for Apple Shortcuts exports: what a Shortcut does, what data it could expose, and what might break, without running it.",
+      "html_url": "https://github.com/and3rn3t/apple-shortcuts-doctor",
+      "homepage": "https://www.npmjs.com/package/shortcuts-doctor",
+      "language": "TypeScript",
+      "topics": [
+        "agent-skills",
+        "apple-shortcuts",
+        "cli",
+        "ios",
+        "macos",
+        "nodejs",
+        "privacy",
+        "security",
+        "shortcuts",
+        "static-analysis",
+        "typescript"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 27,
+      "pushed_at": "2026-11-28T14:22:36Z",
+      "updated_at": "2026-11-07T21:40:09Z",
+      "created_at": "2026-10-18T15:34:10Z",
       "fork": false,
       "archived": false
     },
@@ -158,34 +186,6 @@
       "pushed_at": "2026-11-27T06:33:05Z",
       "updated_at": "2026-11-07T21:40:35Z",
       "created_at": "2025-11-22T17:31:12Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 390771666,
-      "name": "and3rn3t",
-      "full_name": "and3rn3t/and3rn3t",
-      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
-      "html_url": "https://github.com/and3rn3t/and3rn3t",
-      "homepage": "https://andernet.dev",
-      "language": "JavaScript",
-      "topics": [
-        "cloudflare-workers",
-        "config",
-        "github-config",
-        "github-pages",
-        "llms-txt",
-        "mcp",
-        "portfolio",
-        "pwa",
-        "vanilla-js"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 2,
-      "open_issues_count": 6,
-      "pushed_at": "2026-11-27T05:05:57Z",
-      "updated_at": "2026-11-15T17:42:31Z",
-      "created_at": "2021-07-29T15:36:40Z",
       "fork": false,
       "archived": false
     },
@@ -381,7 +381,7 @@
         "spotify-to-apple-music"
       ],
       "stargazers_count": 2,
-      "forks_count": 5,
+      "forks_count": 4,
       "open_issues_count": 25,
       "pushed_at": "2026-11-19T18:29:16Z",
       "updated_at": "2026-11-21T15:55:51Z",
@@ -1282,6 +1282,38 @@
     }
   ],
   "events": [
+    {
+      "id": "21549851031",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-11-28",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-11-28T03:10:20Z"
+    },
+    {
+      "id": "21549724150",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-11-28",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-11-28T03:07:31Z"
+    },
     {
       "id": "28459514598",
       "type": "DeleteEvent",
@@ -2555,38 +2587,6 @@
         }
       },
       "created_at": "2026-11-18T23:02:06Z"
-    },
-    {
-      "id": "20577016674",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "ci: open the data-refresh PR with a token whose checks can run",
-          "head": {
-            "ref": "ci/data-refresh-token"
-          }
-        }
-      },
-      "created_at": "2026-11-18T23:00:27Z"
-    },
-    {
-      "id": "20576637676",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix: make the status panel say numbers the way /status/ does",
-          "head": {
-            "ref": "refactor/shared-formatters"
-          }
-        }
-      },
-      "created_at": "2026-11-18T22:54:59Z"
     }
   ],
   "selfStarredRepoNames": [
@@ -2600,47 +2600,8 @@
     "homehub"
   ],
   "contributions": {
-    "total": 4796,
+    "total": 4653,
     "weeks": [
-      {
-        "days": [
-          {
-            "date": "2025-11-23",
-            "count": 56,
-            "level": 2
-          },
-          {
-            "date": "2025-11-24",
-            "count": 24,
-            "level": 1
-          },
-          {
-            "date": "2025-11-25",
-            "count": 30,
-            "level": 1
-          },
-          {
-            "date": "2025-11-26",
-            "count": 6,
-            "level": 1
-          },
-          {
-            "date": "2025-11-27",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-11-28",
-            "count": 11,
-            "level": 1
-          },
-          {
-            "date": "2025-11-29",
-            "count": 17,
-            "level": 1
-          }
-        ]
-      },
       {
         "days": [
           {
@@ -4464,7 +4425,7 @@
           },
           {
             "date": "2026-10-23",
-            "count": 77,
+            "count": 76,
             "level": 2
           },
           {
@@ -4659,11 +4620,25 @@
           },
           {
             "date": "2026-11-27",
+            "count": 2,
+            "level": 1
+          },
+          {
+            "date": "2026-11-28",
+            "count": 0,
+            "level": 0
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-11-29",
             "count": 0,
             "level": 0
           },
           {
-            "date": "2026-11-28",
+            "date": "2026-11-30",
             "count": 0,
             "level": 0
           }
@@ -4694,6 +4669,6 @@
     "C": 155,
     "Procfile": 95
   },
-  "lastUpdated": "2026-11-28T03:07:26Z",
+  "lastUpdated": "2026-11-30T03:09:16Z",
   "totalRepos": 54
 }
