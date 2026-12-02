@@ -37,9 +37,147 @@
       "stargazers_count": 2,
       "forks_count": 1,
       "open_issues_count": 52,
-      "pushed_at": "2026-12-01T02:15:35Z",
+      "pushed_at": "2026-12-02T00:51:46Z",
       "updated_at": "2026-11-10T23:01:51Z",
       "created_at": "2025-08-29T22:05:27Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1047636691,
+      "name": "health",
+      "full_name": "and3rn3t/health",
+      "description": "VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).",
+      "html_url": "https://github.com/and3rn3t/health",
+      "homepage": "https://health.andernet.dev",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "caregiver",
+        "cloudflare-workers",
+        "fall-detection",
+        "featured",
+        "gait-analysis",
+        "health",
+        "healthkit",
+        "lidar",
+        "react",
+        "swift",
+        "swiftui",
+        "typescript",
+        "wellness"
+      ],
+      "stargazers_count": 5,
+      "forks_count": 1,
+      "open_issues_count": 8,
+      "pushed_at": "2026-12-01T23:59:34Z",
+      "updated_at": "2026-11-10T23:01:35Z",
+      "created_at": "2025-08-30T21:38:34Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1288624692,
+      "name": "eslint-config",
+      "full_name": "and3rn3t/eslint-config",
+      "description": "Shared ESLint 9 flat config for and3rn3t React + TypeScript repos (ESLint 10 pending upstream plugin support).",
+      "html_url": "https://github.com/and3rn3t/eslint-config",
+      "homepage": null,
+      "language": "JavaScript",
+      "topics": [
+        "eslint",
+        "react",
+        "shared-config",
+        "typescript"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 6,
+      "pushed_at": "2026-12-01T22:40:53Z",
+      "updated_at": "2026-11-07T21:40:19Z",
+      "created_at": "2026-07-03T19:42:39Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1102030320,
+      "name": "minecraft",
+      "full_name": "and3rn3t/minecraft",
+      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
+      "html_url": "https://github.com/and3rn3t/minecraft",
+      "homepage": null,
+      "language": "Python",
+      "topics": [
+        "arm64",
+        "docker",
+        "docker-compose",
+        "featured",
+        "flask",
+        "home-server",
+        "minecraft",
+        "minecraft-server",
+        "python",
+        "raspberry-pi",
+        "rcon",
+        "react",
+        "self-hosted"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 7,
+      "pushed_at": "2026-12-01T08:39:14Z",
+      "updated_at": "2026-11-07T21:40:35Z",
+      "created_at": "2025-11-22T17:31:12Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 390771666,
+      "name": "and3rn3t",
+      "full_name": "and3rn3t/and3rn3t",
+      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
+      "html_url": "https://github.com/and3rn3t/and3rn3t",
+      "homepage": "https://andernet.dev",
+      "language": "JavaScript",
+      "topics": [
+        "cloudflare-workers",
+        "config",
+        "github-config",
+        "github-pages",
+        "llms-txt",
+        "mcp",
+        "portfolio",
+        "pwa",
+        "vanilla-js"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 2,
+      "open_issues_count": 7,
+      "pushed_at": "2026-12-01T05:08:31Z",
+      "updated_at": "2026-11-15T17:42:31Z",
+      "created_at": "2021-07-29T15:36:40Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1193029111,
+      "name": "ai-template-repo",
+      "full_name": "and3rn3t/ai-template-repo",
+      "description": "Canonical AI-assisted dev template (CLAUDE.md, AGENTS.md, Copilot/Cursor configs) — baseline for new repos.",
+      "html_url": "https://github.com/and3rn3t/ai-template-repo",
+      "homepage": null,
+      "language": "Makefile",
+      "topics": [
+        "ai-assisted-development",
+        "claude",
+        "template"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 4,
+      "pushed_at": "2026-12-01T03:39:47Z",
+      "updated_at": "2026-11-07T21:39:34Z",
+      "created_at": "2026-03-26T19:58:01Z",
       "fork": false,
       "archived": false
     },
@@ -74,61 +212,6 @@
       "archived": false
     },
     {
-      "id": 1102030320,
-      "name": "minecraft",
-      "full_name": "and3rn3t/minecraft",
-      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
-      "html_url": "https://github.com/and3rn3t/minecraft",
-      "homepage": null,
-      "language": "Python",
-      "topics": [
-        "arm64",
-        "docker",
-        "docker-compose",
-        "featured",
-        "flask",
-        "home-server",
-        "minecraft",
-        "minecraft-server",
-        "python",
-        "raspberry-pi",
-        "rcon",
-        "react",
-        "self-hosted"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 7,
-      "pushed_at": "2026-12-01T00:30:42Z",
-      "updated_at": "2026-11-07T21:40:35Z",
-      "created_at": "2025-11-22T17:31:12Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1288624692,
-      "name": "eslint-config",
-      "full_name": "and3rn3t/eslint-config",
-      "description": "Shared ESLint 9 flat config for and3rn3t React + TypeScript repos (ESLint 10 pending upstream plugin support).",
-      "html_url": "https://github.com/and3rn3t/eslint-config",
-      "homepage": null,
-      "language": "JavaScript",
-      "topics": [
-        "eslint",
-        "react",
-        "shared-config",
-        "typescript"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 5,
-      "pushed_at": "2026-11-30T23:44:36Z",
-      "updated_at": "2026-11-07T21:40:19Z",
-      "created_at": "2026-07-03T19:42:39Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1156702820,
       "name": "jonah",
       "full_name": "and3rn3t/jonah",
@@ -150,67 +233,6 @@
       "pushed_at": "2026-11-30T21:25:52Z",
       "updated_at": "2026-11-09T06:17:04Z",
       "created_at": "2026-02-13T00:28:34Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1047636691,
-      "name": "health",
-      "full_name": "and3rn3t/health",
-      "description": "VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).",
-      "html_url": "https://github.com/and3rn3t/health",
-      "homepage": "https://health.andernet.dev",
-      "language": "TypeScript",
-      "topics": [
-        "ai",
-        "caregiver",
-        "cloudflare-workers",
-        "fall-detection",
-        "featured",
-        "gait-analysis",
-        "health",
-        "healthkit",
-        "lidar",
-        "react",
-        "swift",
-        "swiftui",
-        "typescript",
-        "wellness"
-      ],
-      "stargazers_count": 5,
-      "forks_count": 1,
-      "open_issues_count": 7,
-      "pushed_at": "2026-11-30T20:49:10Z",
-      "updated_at": "2026-11-10T23:01:35Z",
-      "created_at": "2025-08-30T21:38:34Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 390771666,
-      "name": "and3rn3t",
-      "full_name": "and3rn3t/and3rn3t",
-      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
-      "html_url": "https://github.com/and3rn3t/and3rn3t",
-      "homepage": "https://andernet.dev",
-      "language": "JavaScript",
-      "topics": [
-        "cloudflare-workers",
-        "config",
-        "github-config",
-        "github-pages",
-        "llms-txt",
-        "mcp",
-        "portfolio",
-        "pwa",
-        "vanilla-js"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 2,
-      "open_issues_count": 7,
-      "pushed_at": "2026-11-30T19:19:45Z",
-      "updated_at": "2026-11-15T17:42:31Z",
-      "created_at": "2021-07-29T15:36:40Z",
       "fork": false,
       "archived": false
     },
@@ -374,28 +396,6 @@
       "pushed_at": "2026-11-23T20:13:04Z",
       "updated_at": "2026-11-07T21:40:41Z",
       "created_at": "2025-11-25T17:59:56Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1193029111,
-      "name": "ai-template-repo",
-      "full_name": "and3rn3t/ai-template-repo",
-      "description": "Canonical AI-assisted dev template (CLAUDE.md, AGENTS.md, Copilot/Cursor configs) — baseline for new repos.",
-      "html_url": "https://github.com/and3rn3t/ai-template-repo",
-      "homepage": null,
-      "language": "Makefile",
-      "topics": [
-        "ai-assisted-development",
-        "claude",
-        "template"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 4,
-      "pushed_at": "2026-11-22T21:02:15Z",
-      "updated_at": "2026-11-07T21:39:34Z",
-      "created_at": "2026-03-26T19:58:01Z",
       "fork": false,
       "archived": false
     },
@@ -1282,6 +1282,50 @@
     }
   ],
   "events": [
+    {
+      "id": "28819834989",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "automation/update-github-data",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-11-30T03:09:53Z"
+    },
+    {
+      "id": "21815070368",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-01",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-01T03:13:17Z"
+    },
+    {
+      "id": "21814886784",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-01",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-01T03:10:50Z"
+    },
     {
       "id": "28730202581",
       "type": "CreateEvent",
@@ -2542,47 +2586,6 @@
         }
       },
       "created_at": "2026-11-18T22:51:06Z"
-    },
-    {
-      "id": "20577371200",
-      "type": "PullRequestReviewEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": null,
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-18T23:04:40Z"
-    },
-    {
-      "id": "20577325538",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "ci: open the data-refresh PR with a token whose checks can run",
-          "head": {
-            "ref": "ci/data-refresh-token"
-          }
-        }
-      },
-      "created_at": "2026-11-18T23:03:06Z"
-    },
-    {
-      "id": "20577323698",
-      "type": "IssueCommentEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-11-18T23:04:06Z"
     }
   ],
   "selfStarredRepoNames": [
@@ -2596,7 +2599,7 @@
     "homehub"
   ],
   "contributions": {
-    "total": 4655,
+    "total": 4657,
     "weeks": [
       {
         "days": [
@@ -4635,11 +4638,16 @@
           },
           {
             "date": "2026-11-30",
+            "count": 2,
+            "level": 1
+          },
+          {
+            "date": "2026-12-01",
             "count": 0,
             "level": 0
           },
           {
-            "date": "2026-12-01",
+            "date": "2026-12-02",
             "count": 0,
             "level": 0
           }
@@ -4670,6 +4678,6 @@
     "C": 155,
     "Procfile": 95
   },
-  "lastUpdated": "2026-12-01T03:10:45Z",
+  "lastUpdated": "2026-12-02T03:10:06Z",
   "totalRepos": 54
 }
