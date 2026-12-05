@@ -8,6 +8,10 @@ const BUILD_ID = '__BUILD_SHA__';
 const CACHE_NAME = `portfolio-${BUILD_ID}`;
 const RUNTIME_CACHE = `portfolio-runtime-${BUILD_ID}`;
 
+// How long a page waits for the network when a copy is already cached. On a weak signal the fetch
+// can hang for tens of seconds; past this the cached page is shown and the cache still updates.
+const NAVIGATION_TIMEOUT_MS = 3000;
+
 // Assets to cache immediately on install
 const PRECACHE_ASSETS = [
     '/',
@@ -72,6 +76,9 @@ self.addEventListener('activate', event => {
                         })
                 );
             })
+            // The page request starts while the worker boots, not after (navigationStrategy uses it)
+            .then(() => self.registration?.navigationPreload?.enable())
+            .catch(() => {})
             .then(() => self.clients.claim())
     );
 });
@@ -110,8 +117,14 @@ self.addEventListener('fetch', event => {
         return;
     }
 
-    // Our own data files and pages change without a code deploy - always try the network
-    if (isFreshContent(request, url)) {
+    // Pages: the network first (through navigation preload), the cached copy if it is slow or down
+    if (request.mode === 'navigate') {
+        event.respondWith(navigationStrategy(event, RUNTIME_CACHE));
+        return;
+    }
+
+    // Our own data files change without a code deploy - always try the network
+    if (isFreshContent(url)) {
         event.respondWith(networkFirstStrategy(request, RUNTIME_CACHE));
         return;
     }
@@ -146,9 +159,9 @@ function isWorkerPath(url) {
     );
 }
 
-// Pages and JSON data (github-data.json, posts-data.json, ...) must stay fresh
-function isFreshContent(request, url) {
-    return request.mode === 'navigate' || url.pathname.endsWith('.json');
+// JSON data (github-data.json, posts-data.json, ...) must stay fresh; pages are handled above
+function isFreshContent(url) {
+    return url.pathname.endsWith('.json');
 }
 
 function isCode(url) {
@@ -201,6 +214,41 @@ async function networkFirstStrategy(request, cacheName) {
         }
 
         return getOfflineFallback(request);
+    }
+}
+
+// Pages: the preloaded response (or a fetch), stored for later. With a cached copy, the network
+// gets NAVIGATION_TIMEOUT_MS before the copy is shown; the cache still updates in the background.
+async function navigationStrategy(event, cacheName) {
+    const { request } = event;
+    const cache = await caches.open(cacheName);
+    const cachedResponse = (await cache.match(request)) || (await caches.match(request));
+
+    const fromNetwork = (async () => {
+        const networkResponse = (await event.preloadResponse) || (await fetch(request));
+        if (networkResponse.ok) {
+            event.waitUntil(cache.put(request, networkResponse.clone()));
+        }
+        return networkResponse;
+    })();
+
+    if (!cachedResponse) {
+        try {
+            return await fromNetwork;
+        } catch (_error) {
+            return getOfflineFallback(request);
+        }
+    }
+
+    // The update keeps going after the cached copy has been shown
+    event.waitUntil(fromNetwork.catch(() => {}));
+    const slow = new Promise(resolve =>
+        setTimeout(() => resolve(cachedResponse), NAVIGATION_TIMEOUT_MS)
+    );
+    try {
+        return await Promise.race([fromNetwork, slow]);
+    } catch (_error) {
+        return cachedResponse;
     }
 }
 

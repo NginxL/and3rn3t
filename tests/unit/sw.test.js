@@ -49,6 +49,7 @@ async function dispatch(listeners, url, { method = 'GET', mode = 'cors', headers
         respondWith: promise => {
             response = promise;
         },
+        waitUntil: () => {},
     };
     listeners.fetch(event);
     if (response) await response;
