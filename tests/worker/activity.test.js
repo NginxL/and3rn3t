@@ -8,7 +8,6 @@ import { test, expect, vi, beforeEach, afterEach } from 'vitest';
 
 vi.mock('../../worker/engagement.js', () => ({
     handleViewsRequest: vi.fn(),
-    handleGuestbookRequest: vi.fn(),
     jsonResponse: (body, _req, status) => new Response(JSON.stringify(body), { status }),
     corsHeaders: () => ({}),
 }));

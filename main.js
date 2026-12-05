@@ -81,17 +81,8 @@ function startFeatures(uiManager) {
     // when the About band is close, or after a while
     whenNear(document.getElementById('github-band'), () => uiManager.loadGitHubStats());
 
-    // Contact tabs and the form (the guestbook and Turnstile load when its tab opens). Until
-    // the form's script runs it is a plain POST, which works.
+    // The contact form. Until its script runs it is a plain POST, which works.
     whenNear(document.getElementById('contact'), () => {
-        startOptional(
-            'Contact tabs',
-            () => import('./modules/contact-tabs.js'),
-            m => {
-                m.contactTabs.init();
-                appState.managers.contactTabs = m.contactTabs;
-            }
-        );
         startOptional(
             'Contact form',
             () => import('./modules/contact-form.js'),

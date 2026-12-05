@@ -115,7 +115,6 @@ export function buildCsp({ scripts, styles }) {
       "'wasm-unsafe-eval'",
       ...scripts,
       'https://static.cloudflareinsights.com',
-      'https://challenges.cloudflare.com',
     ],
     'style-src': ["'self'", ...styles],
     // Style attributes (not elements), and only attributes: they cannot run script. Needed by the
@@ -133,7 +132,7 @@ export function buildCsp({ scripts, styles }) {
       'wss://andernet.dev',
       'https://formspree.io',
     ],
-    'frame-src': ['https://challenges.cloudflare.com'],
+    'frame-src': ["'none'"],
     'worker-src': ["'self'"],
     'manifest-src': ["'self'"],
     'form-action': ["'self'", 'https://formspree.io'],
@@ -143,7 +142,7 @@ export function buildCsp({ scripts, styles }) {
     // Trusted Types (Phase 15.10): a string cannot reach innerHTML, a script's src or eval; only a value a
     // policy made can, and only the policies named here may be created. Report-only like the rest, so this
     // counts what would break: the site's own sinks all go through modules/utils/html.js, and what
-    // the reports still show comes from outside (Turnstile, Cloudflare's beacon, an extension).
+    // the reports still show comes from outside (Cloudflare's beacon, an extension).
     'require-trusted-types-for': ["'script'"],
     // andernet: modules/utils/html.js. andernet-loader: the inline analytics loader in index.html.
     'trusted-types': ['andernet', 'andernet-loader'],

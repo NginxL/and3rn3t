@@ -41,7 +41,7 @@ describe('verifyWebBotAuth', () => {
     it('rejects a request changed after it was signed', async () => {
         const request = await signed(agent, {
             components: ['@authority', '@path', 'signature-agent'],
-            tamper: 'https://andernet.dev/api/guestbook',
+            tamper: 'https://andernet.dev/api/stats',
         });
         expect(await verifyWebBotAuth(request, serving(agent))).toEqual({
             status: 'invalid',

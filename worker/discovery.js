@@ -8,7 +8,7 @@
  *   /.well-known/agent-skills/index.json           Agent Skills discovery index (v0.2.0)
  *   /.well-known/agent-skills/<name>/SKILL.md      the skill the index lists
  *   /.well-known/ai-catalog.json                   ARD manifest tying the above together (v0.9 draft)
- *   /api/openapi.json                              OpenAPI 3.1 for views, guestbook, activity, health
+ *   /api/openapi.json                              OpenAPI 3.1 for views, activity, health
  *
  * All are public and read-only, so every response allows any origin.
  *
@@ -68,9 +68,7 @@ Every result is an object, returned as \`structuredContent\` (each tool advertis
 
 - \`${SITE_ORIGIN}/llms.txt\`: a one-page guide that links every project and post
 - Any page as Markdown: request it with \`Accept: text/markdown\`
-- \`${SITE_ORIGIN}/api/openapi.json\`: the small REST API (page views, guestbook, activity)
-
-Guestbook writes need a human-solved captcha, so they are not available to agents.
+- \`${SITE_ORIGIN}/api/openapi.json\`: the small REST API (page views, activity)
 `;
 
 const CORS = { 'Access-Control-Allow-Origin': '*' };
@@ -158,7 +156,7 @@ export const aiCatalog = () => ({
         },
         {
             identifier: 'urn:air:andernet.dev:api:portfolio',
-            displayName: 'andernet.dev REST API (page views, guestbook, GitHub activity)',
+            displayName: 'andernet.dev REST API (page views, GitHub activity)',
             type: OPENAPI_TYPE,
             url: `${SITE_ORIGIN}/api/openapi.json`,
             representativeQueries: [
@@ -186,9 +184,9 @@ export const openApi = () => ({
     openapi: '3.1.0',
     info: {
         title: 'andernet.dev API',
-        version: '1.0.0',
+        version: '2.0.0',
         description:
-            "The small API behind Matthew Anderson's portfolio: page views, the guestbook and recent GitHub activity.",
+            "The small API behind Matthew Anderson's portfolio: page views and recent GitHub activity.",
         license: { name: 'MIT', url: 'https://opensource.org/licenses/MIT' },
     },
     servers: [{ url: `${SITE_ORIGIN}/api` }],
@@ -364,54 +362,6 @@ export const openApi = () => ({
                 responses: {
                     200: { description: 'The new count' },
                     400: { description: 'Unknown page', content: jsonBody(errorSchema) },
-                },
-            },
-        },
-        '/guestbook': {
-            get: {
-                operationId: 'listGuestbook',
-                summary: 'The latest guestbook entries, newest first (at most 50)',
-                responses: {
-                    200: {
-                        description: 'Entries',
-                        content: jsonBody({
-                            type: 'array',
-                            items: {
-                                type: 'object',
-                                properties: {
-                                    name: { type: 'string' },
-                                    message: { type: 'string' },
-                                    date: { type: 'string', format: 'date-time' },
-                                },
-                            },
-                        }),
-                    },
-                },
-            },
-            post: {
-                operationId: 'signGuestbook',
-                summary:
-                    'Sign the guestbook. Needs a Cloudflare Turnstile token, so only a browser a person is using can call it.',
-                requestBody: {
-                    required: true,
-                    content: jsonBody({
-                        type: 'object',
-                        required: ['name', 'message', 'token'],
-                        properties: {
-                            name: { type: 'string', maxLength: 60 },
-                            message: { type: 'string', maxLength: 500 },
-                            token: { type: 'string', description: 'A Turnstile response token' },
-                        },
-                    }),
-                },
-                responses: {
-                    201: { description: 'Saved' },
-                    400: { description: 'Missing fields', content: jsonBody(errorSchema) },
-                    403: { description: 'The captcha failed', content: jsonBody(errorSchema) },
-                    429: {
-                        description: 'One entry per minute per address',
-                        content: jsonBody(errorSchema),
-                    },
                 },
             },
         },

@@ -8,7 +8,6 @@ import { join } from 'node:path';
 
 vi.mock('../../worker/engagement.js', () => ({
     handleViewsRequest: vi.fn().mockResolvedValue(new Response('{}', { status: 200 })),
-    handleGuestbookRequest: vi.fn().mockResolvedValue(new Response('[]', { status: 200 })),
     jsonResponse: (body, _req, status) => new Response(JSON.stringify(body), { status }),
     corsHeaders: () => ({ 'Access-Control-Allow-Origin': '*' }),
 }));

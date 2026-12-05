@@ -92,8 +92,7 @@ self.addEventListener('fetch', event => {
     }
 
     // Only handle this site's own files. Cross-origin requests go straight to the
-    // network: the Turnstile script must never be served from a cache, and the Worker's
-    // /guestbook and /activity responses must not be shown stale. This also covers
+    // network: the Worker's workers.dev answers must not be shown stale. This also covers
     // analytics beacons and api.github.com.
     if (url.origin !== self.location.origin) {
         return;

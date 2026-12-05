@@ -70,13 +70,6 @@ namespace_id = "11301"
   period = 60
 
 [[ratelimits]]
-name = "GUESTBOOK_LIMITER"
-namespace_id = "11302"
-  [ratelimits.simple]
-  limit = 10
-  period = 60
-
-[[ratelimits]]
 name = "PRESENCE_LIMITER"
 namespace_id = "11303"
   [ratelimits.simple]
@@ -111,17 +104,10 @@ new_sqlite_classes = ["Counter"]
 
 # KV namespaces — create with:
 #   wrangler kv namespace create VIEWS_KV
-#   wrangler kv namespace create GUESTBOOK_KV
 # Then paste the returned IDs below.
 [[kv_namespaces]]
 binding = "VIEWS_KV"
 id      = "a35cba6980164bfea60443492b852a8a"
 
-[[kv_namespaces]]
-binding = "GUESTBOOK_KV"
-id      = "470f1e368c014affaac0b2bab91a3f8f"
-
 # Secrets set via wrangler secret put:
 #   wrangler secret put GH_TOKEN          (fine-grained PAT: public repositories, read-only, no extra permissions)
-#   wrangler secret put TURNSTILE_SECRET  (from dash.cloudflare.com → Turnstile)
-# Local only: ALLOW_UNVERIFIED_GUESTBOOK=1 in a gitignored .dev.vars (see AGENTS.md).

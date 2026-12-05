@@ -28,7 +28,7 @@ export const MIN_VITALS_SAMPLES = 20;
 export const MIN_SIGNATURE_SAMPLES = 20;
 
 /** The API routes (not /mcp, which has its own section, nor discovery documents). */
-const API_ROUTES = "('/health','/views','/guestbook','/activity','/edge','/stats')";
+const API_ROUTES = "('/health','/views','/activity','/edge','/stats')";
 
 const window = interval => `timestamp >= NOW() - INTERVAL '${interval}' DAY`;
 

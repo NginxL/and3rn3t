@@ -2,7 +2,7 @@
  * The portfolio as an MCP server: read-only tools over the site's own content, at
  * https://andernet.dev/mcp (Streamable HTTP, stateless: every request gets a fresh server).
  *
- * Nothing here writes. The guestbook needs a Turnstile token, so it is not a tool.
+ * Nothing here writes.
  *
  * Workers-compatible: no Node built-ins.
  */
