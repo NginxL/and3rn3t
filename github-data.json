@@ -9,57 +9,38 @@
   },
   "repositories": [
     {
-      "id": 1047182978,
-      "name": "homehub",
-      "full_name": "and3rn3t/homehub",
-      "description": "iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.",
-      "html_url": "https://github.com/and3rn3t/homehub",
-      "homepage": "https://homehub.andernet.dev",
+      "id": 1212957728,
+      "name": "guess",
+      "full_name": "and3rn3t/guess",
+      "description": "Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.",
+      "html_url": "https://github.com/and3rn3t/guess",
+      "homepage": "https://andernator.com",
       "language": "TypeScript",
       "topics": [
-        "arlo",
+        "akinator",
+        "bayesian",
+        "cloudflare-d1",
         "cloudflare-pages",
         "cloudflare-workers",
-        "dashboard",
+        "expo",
         "featured",
-        "home-automation",
-        "iot",
-        "mqtt",
-        "philips-hue",
+        "game",
+        "guessing-game",
+        "openai",
+        "pnpm-monorepo",
         "pwa",
         "react",
-        "react19",
-        "smart-home",
+        "react-native",
         "tailwindcss",
         "typescript",
         "vite"
       ],
-      "stargazers_count": 2,
-      "forks_count": 1,
-      "open_issues_count": 52,
-      "pushed_at": "2026-12-03T22:32:53Z",
-      "updated_at": "2026-11-10T23:01:51Z",
-      "created_at": "2025-08-29T22:05:27Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1332356750,
-      "name": "fastlane",
-      "full_name": "and3rn3t/fastlane",
-      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
-      "html_url": "https://github.com/and3rn3t/fastlane",
-      "homepage": null,
-      "language": "TypeScript",
-      "topics": [
-        "featured"
-      ],
       "stargazers_count": 1,
       "forks_count": 0,
-      "open_issues_count": 7,
-      "pushed_at": "2026-12-03T20:41:19Z",
-      "updated_at": "2026-11-07T21:34:27Z",
-      "created_at": "2026-08-12T18:59:03Z",
+      "open_issues_count": 1,
+      "pushed_at": "2026-12-05T03:06:35Z",
+      "updated_at": "2026-11-10T23:01:52Z",
+      "created_at": "2026-04-16T22:47:09Z",
       "fork": false,
       "archived": false
     },
@@ -88,8 +69,8 @@
       ],
       "stargazers_count": 1,
       "forks_count": 0,
-      "open_issues_count": 7,
-      "pushed_at": "2026-12-03T07:14:49Z",
+      "open_issues_count": 4,
+      "pushed_at": "2026-12-05T02:54:01Z",
       "updated_at": "2026-11-07T21:40:35Z",
       "created_at": "2025-11-22T17:31:12Z",
       "fork": false,
@@ -125,10 +106,33 @@
       ],
       "stargazers_count": 2,
       "forks_count": 3,
-      "open_issues_count": 26,
-      "pushed_at": "2026-12-03T07:11:36Z",
+      "open_issues_count": 39,
+      "pushed_at": "2026-12-05T02:26:29Z",
       "updated_at": "2026-11-21T15:55:51Z",
       "created_at": "2026-02-25T01:47:38Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1288624692,
+      "name": "eslint-config",
+      "full_name": "and3rn3t/eslint-config",
+      "description": "Shared ESLint 9 flat config for and3rn3t React + TypeScript repos (ESLint 10 pending upstream plugin support).",
+      "html_url": "https://github.com/and3rn3t/eslint-config",
+      "homepage": null,
+      "language": "JavaScript",
+      "topics": [
+        "eslint",
+        "react",
+        "shared-config",
+        "typescript"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 4,
+      "pushed_at": "2026-12-05T02:06:50Z",
+      "updated_at": "2026-11-07T21:40:19Z",
+      "created_at": "2026-07-03T19:42:39Z",
       "fork": false,
       "archived": false
     },
@@ -153,33 +157,52 @@
       ],
       "stargazers_count": 0,
       "forks_count": 2,
-      "open_issues_count": 7,
-      "pushed_at": "2026-12-03T05:07:37Z",
+      "open_issues_count": 3,
+      "pushed_at": "2026-12-05T02:01:28Z",
       "updated_at": "2026-11-15T17:42:31Z",
       "created_at": "2021-07-29T15:36:40Z",
       "fork": false,
       "archived": false
     },
     {
-      "id": 1288624692,
-      "name": "eslint-config",
-      "full_name": "and3rn3t/eslint-config",
-      "description": "Shared ESLint 9 flat config for and3rn3t React + TypeScript repos (ESLint 10 pending upstream plugin support).",
-      "html_url": "https://github.com/and3rn3t/eslint-config",
+      "id": 1193029111,
+      "name": "ai-template-repo",
+      "full_name": "and3rn3t/ai-template-repo",
+      "description": "Canonical AI-assisted dev template (CLAUDE.md, AGENTS.md, Copilot/Cursor configs) — baseline for new repos.",
+      "html_url": "https://github.com/and3rn3t/ai-template-repo",
       "homepage": null,
-      "language": "JavaScript",
+      "language": "Makefile",
       "topics": [
-        "eslint",
-        "react",
-        "shared-config",
-        "typescript"
+        "ai-assisted-development",
+        "claude",
+        "template"
       ],
       "stargazers_count": 0,
       "forks_count": 0,
-      "open_issues_count": 6,
-      "pushed_at": "2026-12-02T20:57:34Z",
-      "updated_at": "2026-11-07T21:40:19Z",
-      "created_at": "2026-07-03T19:42:39Z",
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-05T01:36:52Z",
+      "updated_at": "2026-11-07T21:39:34Z",
+      "created_at": "2026-03-26T19:58:01Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1332356750,
+      "name": "fastlane",
+      "full_name": "and3rn3t/fastlane",
+      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
+      "html_url": "https://github.com/and3rn3t/fastlane",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": [
+        "featured"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 5,
+      "pushed_at": "2026-12-05T00:40:18Z",
+      "updated_at": "2026-11-07T21:34:27Z",
+      "created_at": "2026-08-12T18:59:03Z",
       "fork": false,
       "archived": false
     },
@@ -209,32 +232,132 @@
       ],
       "stargazers_count": 5,
       "forks_count": 1,
-      "open_issues_count": 7,
-      "pushed_at": "2026-12-02T12:15:41Z",
+      "open_issues_count": 5,
+      "pushed_at": "2026-12-04T23:37:53Z",
       "updated_at": "2026-11-10T23:01:35Z",
       "created_at": "2025-08-30T21:38:34Z",
       "fork": false,
       "archived": false
     },
     {
-      "id": 1193029111,
-      "name": "ai-template-repo",
-      "full_name": "and3rn3t/ai-template-repo",
-      "description": "Canonical AI-assisted dev template (CLAUDE.md, AGENTS.md, Copilot/Cursor configs) — baseline for new repos.",
-      "html_url": "https://github.com/and3rn3t/ai-template-repo",
-      "homepage": null,
-      "language": "Makefile",
+      "id": 1047182978,
+      "name": "homehub",
+      "full_name": "and3rn3t/homehub",
+      "description": "iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.",
+      "html_url": "https://github.com/and3rn3t/homehub",
+      "homepage": "https://homehub.andernet.dev",
+      "language": "TypeScript",
       "topics": [
-        "ai-assisted-development",
-        "claude",
-        "template"
+        "arlo",
+        "cloudflare-pages",
+        "cloudflare-workers",
+        "dashboard",
+        "featured",
+        "home-automation",
+        "iot",
+        "mqtt",
+        "philips-hue",
+        "pwa",
+        "react",
+        "react19",
+        "smart-home",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "stargazers_count": 2,
+      "forks_count": 1,
+      "open_issues_count": 48,
+      "pushed_at": "2026-12-04T21:57:18Z",
+      "updated_at": "2026-11-10T23:01:51Z",
+      "created_at": "2025-08-29T22:05:27Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1171723267,
+      "name": "apple-photos-cleaner",
+      "full_name": "and3rn3t/apple-photos-cleaner",
+      "description": "OpenClaw skill for Apple Photos library cleanup, analysis, duplicate detection, and timeline recaps. Pure Python, no API tokens needed.",
+      "html_url": "https://github.com/and3rn3t/apple-photos-cleaner",
+      "homepage": null,
+      "language": "Python",
+      "topics": [
+        "apple-photos",
+        "claude-skill",
+        "python"
       ],
       "stargazers_count": 0,
       "forks_count": 0,
-      "open_issues_count": 4,
-      "pushed_at": "2026-12-01T03:39:47Z",
-      "updated_at": "2026-11-07T21:39:34Z",
-      "created_at": "2026-03-26T19:58:01Z",
+      "open_issues_count": 1,
+      "pushed_at": "2026-12-04T20:52:20Z",
+      "updated_at": "2026-11-07T21:34:18Z",
+      "created_at": "2026-03-03T14:40:25Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1287619779,
+      "name": ".github",
+      "full_name": "and3rn3t/.github",
+      "description": null,
+      "html_url": "https://github.com/and3rn3t/.github",
+      "homepage": null,
+      "language": null,
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 1,
+      "pushed_at": "2026-12-04T20:42:19Z",
+      "updated_at": "2026-11-11T16:23:16Z",
+      "created_at": "2026-07-02T21:26:10Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1156702820,
+      "name": "jonah",
+      "full_name": "and3rn3t/jonah",
+      "description": "Personal portfolio for Jonah (GitHub Spark template).",
+      "html_url": "https://github.com/and3rn3t/jonah",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": [
+        "cloudflare-workers",
+        "portfolio",
+        "react",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-04T17:29:16Z",
+      "updated_at": "2026-11-09T06:17:04Z",
+      "created_at": "2026-02-13T00:28:34Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1074099968,
+      "name": "catastrophe",
+      "full_name": "and3rn3t/catastrophe",
+      "description": "CATastrophe: A Mischief Simulator (Experimenting with Unreal Engine)",
+      "html_url": "https://github.com/and3rn3t/catastrophe",
+      "homepage": null,
+      "language": "C++",
+      "topics": [
+        "cpp",
+        "gamedev",
+        "unreal-engine"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "pushed_at": "2026-12-04T17:26:11Z",
+      "updated_at": "2026-11-10T23:01:34Z",
+      "created_at": "2025-10-11T06:29:44Z",
       "fork": false,
       "archived": false
     },
@@ -265,67 +388,6 @@
       "pushed_at": "2026-12-01T02:01:36Z",
       "updated_at": "2026-11-07T21:40:09Z",
       "created_at": "2026-10-18T15:34:10Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1156702820,
-      "name": "jonah",
-      "full_name": "and3rn3t/jonah",
-      "description": "Personal portfolio for Jonah (GitHub Spark template).",
-      "html_url": "https://github.com/and3rn3t/jonah",
-      "homepage": null,
-      "language": "TypeScript",
-      "topics": [
-        "cloudflare-workers",
-        "portfolio",
-        "react",
-        "tailwindcss",
-        "typescript",
-        "vite"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 2,
-      "pushed_at": "2026-11-30T21:25:52Z",
-      "updated_at": "2026-11-09T06:17:04Z",
-      "created_at": "2026-02-13T00:28:34Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1212957728,
-      "name": "guess",
-      "full_name": "and3rn3t/guess",
-      "description": "Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.",
-      "html_url": "https://github.com/and3rn3t/guess",
-      "homepage": "https://andernator.com",
-      "language": "TypeScript",
-      "topics": [
-        "akinator",
-        "bayesian",
-        "cloudflare-d1",
-        "cloudflare-pages",
-        "cloudflare-workers",
-        "expo",
-        "featured",
-        "game",
-        "guessing-game",
-        "openai",
-        "pnpm-monorepo",
-        "pwa",
-        "react",
-        "react-native",
-        "tailwindcss",
-        "typescript",
-        "vite"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 6,
-      "pushed_at": "2026-11-30T16:15:49Z",
-      "updated_at": "2026-11-10T23:01:52Z",
-      "created_at": "2026-04-16T22:47:09Z",
       "fork": false,
       "archived": false
     },
@@ -361,28 +423,6 @@
       "pushed_at": "2026-11-30T09:17:24Z",
       "updated_at": "2026-11-08T20:33:19Z",
       "created_at": "2026-02-05T02:05:57Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1074099968,
-      "name": "catastrophe",
-      "full_name": "and3rn3t/catastrophe",
-      "description": "CATastrophe: A Mischief Simulator (Experimenting with Unreal Engine)",
-      "html_url": "https://github.com/and3rn3t/catastrophe",
-      "homepage": null,
-      "language": "C++",
-      "topics": [
-        "cpp",
-        "gamedev",
-        "unreal-engine"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 1,
-      "pushed_at": "2026-11-30T08:44:22Z",
-      "updated_at": "2026-11-10T23:01:34Z",
-      "created_at": "2025-10-11T06:29:44Z",
       "fork": false,
       "archived": false
     },
@@ -478,28 +518,6 @@
       "archived": false
     },
     {
-      "id": 1171723267,
-      "name": "apple-photos-cleaner",
-      "full_name": "and3rn3t/apple-photos-cleaner",
-      "description": "OpenClaw skill for Apple Photos library cleanup, analysis, duplicate detection, and timeline recaps. Pure Python, no API tokens needed.",
-      "html_url": "https://github.com/and3rn3t/apple-photos-cleaner",
-      "homepage": null,
-      "language": "Python",
-      "topics": [
-        "apple-photos",
-        "claude-skill",
-        "python"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 2,
-      "pushed_at": "2026-11-13T04:51:31Z",
-      "updated_at": "2026-11-07T21:34:18Z",
-      "created_at": "2026-03-03T14:40:25Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1175514361,
       "name": "remote",
       "full_name": "and3rn3t/remote",
@@ -520,24 +538,6 @@
       "pushed_at": "2026-11-13T04:25:22Z",
       "updated_at": "2026-11-07T21:40:46Z",
       "created_at": "2026-03-07T20:16:37Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1287619779,
-      "name": ".github",
-      "full_name": "and3rn3t/.github",
-      "description": null,
-      "html_url": "https://github.com/and3rn3t/.github",
-      "homepage": null,
-      "language": null,
-      "topics": [],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 1,
-      "pushed_at": "2026-11-13T03:04:26Z",
-      "updated_at": "2026-11-11T16:23:16Z",
-      "created_at": "2026-07-02T21:26:10Z",
       "fork": false,
       "archived": false
     },
@@ -1283,1099 +1283,176 @@
   ],
   "events": [
     {
-      "id": "29027631166",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-03T03:10:08Z"
-    },
-    {
-      "id": "29000199014",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-02T03:12:47Z"
-    },
-    {
-      "id": "22083283942",
+      "id": "22341357374",
       "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-03",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-03T03:12:45Z"
-    },
-    {
-      "id": "22083072009",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-03",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-03T03:10:11Z"
-    },
-    {
-      "id": "28967298816",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-02T03:10:09Z"
-    },
-    {
-      "id": "28963698006",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "82927c2ecbb9b25ad202d6c142c71ec88a1174cc",
-            "message": "Merge pull request #388 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-12-02"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-02T03:12:46Z"
-    },
-    {
-      "id": "21952026892",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-02",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-02T03:12:44Z"
-    },
-    {
-      "id": "21951833919",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-02",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-02T03:10:12Z"
-    },
-    {
-      "id": "28819834989",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-30T03:09:53Z"
-    },
-    {
-      "id": "21815070368",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-01",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-01T03:13:17Z"
-    },
-    {
-      "id": "21814886784",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-01",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-01T03:10:50Z"
-    },
-    {
-      "id": "28730202581",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-28T03:07:28Z"
-    },
-    {
-      "id": "21685081416",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-30",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-30T03:12:48Z"
-    },
-    {
-      "id": "21684904003",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-30",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-30T03:09:54Z"
-    },
-    {
-      "id": "21549851031",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-28",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-28T03:10:20Z"
-    },
-    {
-      "id": "21549724150",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-28",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-28T03:07:31Z"
-    },
-    {
-      "id": "28459514598",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-26T03:10:41Z"
-    },
-    {
-      "id": "28436543858",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-27T03:11:08Z"
-    },
-    {
-      "id": "28419556880",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "6abbf215bd8b881a1d90e7716d05f21aca8492d3",
-            "message": "Merge pull request #381 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-11-25"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-26T03:10:40Z"
-    },
-    {
-      "id": "21448153484",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-27",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-27T03:11:06Z"
-    },
-    {
-      "id": "21447962929",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-27",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-27T03:07:49Z"
-    },
-    {
-      "id": "28299468142",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-25T03:07:55Z"
-    },
-    {
-      "id": "21336603199",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-25",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-26T03:10:39Z"
-    },
-    {
-      "id": "21212175009",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-25",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-25T03:07:59Z"
-    },
-    {
-      "id": "28141732754",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-24T03:10:49Z"
-    },
-    {
-      "id": "28141731443",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "2ccbf585dd4b38977f65ee9d2e84373a6206a1cc",
-            "message": "Merge pull request #380 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-11-24"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-24T03:10:48Z"
-    },
-    {
-      "id": "21085818032",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-24",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-24T03:10:46Z"
-    },
-    {
-      "id": "21085616285",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-24",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-24T03:07:50Z"
-    },
-    {
-      "id": "28027476941",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "52b3cd3ee77da02d2193f3b89a5b639025fd5303",
-            "message": "Merge pull request #374 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-11-21"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-21T03:10:38Z"
-    },
-    {
-      "id": "28016889726",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-22T03:10:54Z"
-    },
-    {
-      "id": "28016711212",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-22T03:08:08Z"
-    },
-    {
-      "id": "28001324044",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-23T03:12:30Z"
-    },
-    {
-      "id": "28001323306",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "64dd2247854468540ca057f25e7c8ce977947806",
-            "message": "Merge pull request #376 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-11-23"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-23T03:12:29Z"
-    },
-    {
-      "id": "20964316638",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-23",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-23T03:12:28Z"
-    },
-    {
-      "id": "20964156586",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-23",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-23T03:09:38Z"
-    },
-    {
-      "id": "27919361456",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-20T03:10:38Z"
-    },
-    {
-      "id": "27904847669",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-20T03:07:37Z"
-    },
-    {
-      "id": "20897259039",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-22",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-22T03:10:52Z"
-    },
-    {
-      "id": "20897152204",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-22",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-22T03:08:10Z"
-    },
-    {
-      "id": "27796786714",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-21T03:10:39Z"
-    },
-    {
-      "id": "27782808556",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-21T03:07:40Z"
-    },
-    {
-      "id": "20828644249",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-21",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-21T03:10:37Z"
-    },
-    {
-      "id": "20828493727",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-21",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-21T03:07:44Z"
-    },
-    {
-      "id": "27760184303",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-19T03:07:48Z"
-    },
-    {
-      "id": "27741504344",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "feat/on-device-ask",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T19:25:12Z"
-    },
-    {
-      "id": "27740779098",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T23:16:28Z"
-    },
-    {
-      "id": "27739665379",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "refactor/shared-formatters",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T23:02:09Z"
-    },
-    {
-      "id": "27738194874",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "1f7d6bd6a9f8a8f7a57f2a4486703717608d8a7b",
-            "message": "Merge pull request #365 from and3rn3t/refactor/split-mcp\n\nrefactor(worker): split mcp.js into one file per tool group"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-18T22:49:45Z"
-    },
-    {
-      "id": "27736217990",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T22:26:18Z"
-    },
-    {
-      "id": "27726280853",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "refactor/split-mcp",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T22:49:47Z"
-    },
-    {
-      "id": "27725532715",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "87df4b80664feee41f5fc3a816a8593b32eee7ba",
-            "message": "Merge pull request #364 from and3rn3t/refactor/worker-http-helpers\n\nrefactor(worker): share response helpers in worker/http.js"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-18T22:42:09Z"
-    },
-    {
-      "id": "27724674790",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "fac0de8042970e34d3e14e838e929db1bc6b85fc",
-            "message": "fix: shrink debug.js so the startup script budget holds\n\nThe ?debug switch remembered itself in localStorage, which grew the file by 1.4 KB and pushed\nthe settled page 245 bytes over its 130 KB budget (budgets.spec.js, which can only go down).\n?debug now applies to that page load only: 601 bytes instead of 1,881.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
-          }
-        ],
-        "ref": "refs/heads/refactor/frontend-dead-code"
-      },
-      "created_at": "2026-11-18T22:19:53Z"
-    },
-    {
-      "id": "27716519947",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "refactor/split-mcp",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T22:47:34Z"
-    },
-    {
-      "id": "27715956528",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "fix/eval-ask-headless",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T19:45:03Z"
-    },
-    {
-      "id": "27713228126",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {
-        "ref": "dependabot/npm_and_yarn/npm_and_yarn-2faa9cb732",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T14:43:51Z"
-    },
-    {
-      "id": "27713224673",
-      "type": "PushEvent",
       "repo": {
         "name": "and3rn3t/apple-music-dj"
       },
       "payload": {
-        "commits": [
-          {
-            "sha": "ddef7f19fbe03cf76b5376f2009971b893c12efe",
-            "message": "Merge pull request #141 from and3rn3t/renovate/and3rn3t-.github-digest\n\nchore(deps): update and3rn3t/.github digest to bee3d0a"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-18T14:43:50Z"
-    },
-    {
-      "id": "27710388128",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "docs/roadmap-cleanup",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T20:24:10Z"
-    },
-    {
-      "id": "27708328691",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "feat/ask-fits-and-eval-serve",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T20:08:12Z"
-    },
-    {
-      "id": "27703198706",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "feat/on-device-ask",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T19:30:18Z"
-    },
-    {
-      "id": "27699542433",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/homehub"
-      },
-      "payload": {
-        "ref": "renovate/and3rn3t-.github-digest",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T14:44:16Z"
-    },
-    {
-      "id": "27697834067",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "3790010717e53325d8babfed579adc668c586cf2",
-            "message": "Merge pull request #372 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-11-20"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-20T03:10:38Z"
-    },
-    {
-      "id": "27697695712",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "6adf5718a311fc0f398a9cdc4e31831a80f4bc0b",
-            "message": "Merge pull request #359 from and3rn3t/fix/eval-ask-headless\n\nfix(eval): run the ask eval headless, and say how Chrome ended"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-18T19:50:39Z"
-    },
-    {
-      "id": "27696896986",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "e5eb46894d0cd8d87d92565f48902574d45b3fa4",
-            "message": "Merge pull request #371 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-11-19"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-19T03:10:50Z"
-    },
-    {
-      "id": "20718564475",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
         "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-20",
+          "title": "feat: separate a band's ballad from its loudest single in track energy (#159, slice 1)",
           "head": {
-            "ref": "automation/update-github-data"
+            "ref": "feat/track-energy"
           }
         }
       },
-      "created_at": "2026-11-20T03:10:36Z"
+      "created_at": "2026-12-05T02:26:26Z"
     },
     {
-      "id": "20718369715",
+      "id": "22341325718",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-05T02:25:55Z"
+    },
+    {
+      "id": "22341324393",
       "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-20",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-11-20T03:07:38Z"
-    },
-    {
-      "id": "27679299406",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/homehub"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "8c8499526169d7f1518073f778b1c04c160ef63b",
-            "message": "chore(deps): update and3rn3t/.github digest to bee3d0a (#382)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-18T14:44:15Z"
-    },
-    {
-      "id": "27679249863",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/homehub"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "ff0fcd8733819b4bec0931b6f1ac55449c807cbf",
-            "message": "chore(deps): update dependency lucide-react to v1.75.0 (#385)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-18T14:43:52Z"
-    },
-    {
-      "id": "27679243223",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/health"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "1dc3c97817e2e5803b51c902db96f85b1d103be0",
-            "message": "Merge pull request #316 from and3rn3t/renovate/node-24.x\n\nchore(deps): update node.js to v24.22.3"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-18T14:43:50Z"
-    },
-    {
-      "id": "27677400846",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/guess"
-      },
-      "payload": {
-        "ref": "renovate/and3rn3t-.github-digest",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T14:44:42Z"
-    },
-    {
-      "id": "27677352965",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/health"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "9e8834191e4be8b8652ba4ac7cd205a984ef3c5c",
-            "message": "Merge pull request #312 from and3rn3t/renovate/brace-expansion-=2.0.0-2.1.7-2.x\n\nchore(deps): update dependency brace-expansion@>=2.0.0 <2.1.7 to v2.1.8"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-18T14:44:21Z"
-    },
-    {
-      "id": "27675236868",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "5bfbde6e0e69edc2b2ecb7720cc779e9b4fe164d",
-            "message": "Merge pull request #369 from and3rn3t/ci/data-refresh-token-v2\n\nci: open the data-refresh PR with a token whose checks can run"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-18T23:05:40Z"
-    },
-    {
-      "id": "27666527294",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/health"
-      },
-      "payload": {
-        "ref": "renovate/brace-expansion-=4.0.0-5.0.12-5.x",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T14:44:00Z"
-    },
-    {
-      "id": "27666526165",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/homehub"
-      },
-      "payload": {
-        "ref": "renovate/react-resizable-panels-4.x-lockfile",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T14:43:59Z"
-    },
-    {
-      "id": "27665539637",
-      "type": "PushEvent",
       "repo": {
         "name": "and3rn3t/apple-music-dj"
       },
       "payload": {
-        "commits": [
-          {
-            "sha": "ba66640851064f8d8afb16fa948e9aba591a3f69",
-            "message": "Merge pull request #140 from and3rn3t/renovate/ruff\n\nfix(deps): update ruff to v0.17.5"
+        "pull_request": {
+          "title": "feat: make eval, an offline harness for tuning strategy scoring",
+          "head": {
+            "ref": "feat/eval-harness"
           }
-        ],
-        "ref": "refs/heads/main"
+        }
       },
-      "created_at": "2026-11-18T14:43:58Z"
+      "created_at": "2026-12-05T02:25:51Z"
     },
     {
-      "id": "27660767776",
-      "type": "PushEvent",
+      "id": "22340966571",
+      "type": "PullRequestEvent",
       "repo": {
-        "name": "and3rn3t/homehub"
+        "name": "and3rn3t/apple-music-dj"
       },
       "payload": {
-        "commits": [
-          {
-            "sha": "061dc59619eb6257990532da0f1d961bb19c3d04",
-            "message": "chore(deps): update dependency react-resizable-panels to v4.24.0 (#384)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+        "pull_request": {
+          "title": "feat: separate a band's ballad from its loudest single in track energy (#159, slice 1)",
+          "head": {
+            "ref": "feat/track-energy"
           }
-        ],
-        "ref": "refs/heads/main"
+        }
       },
-      "created_at": "2026-11-18T14:43:58Z"
+      "created_at": "2026-12-05T02:19:39Z"
     },
     {
-      "id": "20693215594",
-      "type": "PullRequestReviewCommentEvent",
+      "id": "22340604932",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat: make eval, an offline harness for tuning strategy scoring",
+          "head": {
+            "ref": "feat/eval-harness"
+          }
+        }
+      },
+      "created_at": "2026-12-05T02:13:26Z"
+    },
+    {
+      "id": "22340528950",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-05T02:12:10Z"
+    },
+    {
+      "id": "22340527228",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-05T02:12:09Z"
+    },
+    {
+      "id": "22340525353",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-05T02:12:07Z"
+    },
+    {
+      "id": "22340523519",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-05T02:12:05Z"
+    },
+    {
+      "id": "22340523193",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix: selection quality, constellation anchor, wave ties and refresh (Batch 2)",
+          "head": {
+            "ref": "fix/batch-2-selection-quality"
+          }
+        }
+      },
+      "created_at": "2026-12-05T02:12:02Z"
+    },
+    {
+      "id": "22340020183",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-05T02:03:53Z"
+    },
+    {
+      "id": "22340018389",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-05T02:03:51Z"
+    },
+    {
+      "id": "22340016890",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix: live-API correctness for charts, artist IDs, ratings and paging (Batch 1)",
+          "head": {
+            "ref": "fix/clawhub-scan-3.5.3"
+          }
+        }
+      },
+      "created_at": "2026-12-05T02:03:47Z"
+    },
+    {
+      "id": "22340016712",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-05T02:03:49Z"
+    },
+    {
+      "id": "22339854360",
+      "type": "PullRequestReviewEvent",
       "repo": {
         "name": "and3rn3t/and3rn3t"
       },
@@ -2383,15 +1460,47 @@
         "pull_request": {
           "title": null,
           "head": {
-            "ref": "feat/ask-fits-and-eval-serve"
+            "ref": "dependabot/npm_and_yarn/minimatch-11.0.10"
           }
         }
       },
-      "created_at": "2026-11-18T20:19:20Z"
+      "created_at": "2026-12-05T02:01:18Z"
     },
     {
-      "id": "20693210567",
-      "type": "PullRequestReviewCommentEvent",
+      "id": "22339782378",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix: selection quality, constellation anchor, wave ties and refresh (Batch 2)",
+          "head": {
+            "ref": "fix/batch-2-selection-quality"
+          }
+        }
+      },
+      "created_at": "2026-12-05T02:00:05Z"
+    },
+    {
+      "id": "22339059987",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix: live-API correctness for charts, artist IDs, ratings and paging (Batch 1)",
+          "head": {
+            "ref": "fix/clawhub-scan-3.5.3"
+          }
+        }
+      },
+      "created_at": "2026-12-05T01:47:56Z"
+    },
+    {
+      "id": "22338290103",
+      "type": "PullRequestReviewEvent",
       "repo": {
         "name": "and3rn3t/and3rn3t"
       },
@@ -2399,67 +1508,31 @@
         "pull_request": {
           "title": null,
           "head": {
-            "ref": "feat/ask-fits-and-eval-serve"
+            "ref": "renovate/sharp-0.x"
           }
         }
       },
-      "created_at": "2026-11-18T20:19:19Z"
+      "created_at": "2026-12-05T01:36:14Z"
     },
     {
-      "id": "27657458329",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "feat/hero-seed",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T20:27:43Z"
-    },
-    {
-      "id": "27656223622",
+      "id": "29162976317",
       "type": "PushEvent",
       "repo": {
-        "name": "and3rn3t/and3rn3t"
+        "name": "and3rn3t/apple-music-dj"
       },
       "payload": {
         "commits": [
           {
-            "sha": "68c64fba31bc0fde18fc9ab3e75c7d5e31756e10",
-            "message": "fix(eval): print no posted value at all (CodeQL js/log-injection, second pass)\n\nValidating and cleaning the posted results was not enough for\nCodeQL, which still traced the posted numbers into the report (the\nper-row time and the totals). Nothing posted is printed now: a number\nonly picks an entry of a fixed table, a posted id is replaced by the\nsite's own id string, a status by a constant, and the count of\nquestions with an id off the site is a count of rows. The reader takes\nthe site's ids and rejects anything not on the list; tests check the\nreport is plain printable text whatever numbers were posted.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+            "sha": "f8199c56fbec49b2d4fe2638b909e19b221eb59c",
+            "message": "fix: log playlist history once; anchor constellation proximity to the seed artist\n\nbuild_playlist.sh is now the only writer of the history entry (strategy passed via\nAMDJ_STRATEGY); strategy_engine and import_playlist no longer log a second one.\nConstellation judges proximity against the seed artist's genres and explores 8 seeds.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
           }
         ],
-        "ref": "refs/heads/feat/ask-fits-and-eval-serve"
+        "ref": "refs/heads/fix/weekly-mix-quality-and-double-logging"
       },
-      "created_at": "2026-11-18T20:17:28Z"
+      "created_at": "2026-12-04T22:04:09Z"
     },
     {
-      "id": "27612071539",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/health"
-      },
-      "payload": {
-        "ref": "renovate/brace-expansion-=2.0.0-2.1.7-2.x",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T14:44:23Z"
-    },
-    {
-      "id": "27612038669",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/homehub"
-      },
-      "payload": {
-        "ref": "renovate/cloudflare",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T14:44:08Z"
-    },
-    {
-      "id": "27612015198",
+      "id": "29157359175",
       "type": "DeleteEvent",
       "repo": {
         "name": "and3rn3t/apple-music-dj"
@@ -2468,121 +1541,687 @@
         "ref": "renovate/ruff",
         "ref_type": "branch"
       },
-      "created_at": "2026-11-18T14:44:00Z"
+      "created_at": "2026-12-04T17:52:04Z"
     },
     {
-      "id": "27611992786",
+      "id": "29157082446",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "d35a57ff8f2904674b88033e6dd0ae4ff4ae848a",
+            "message": "chore(deps): update dependency wrangler to v4.170.0 (#301)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>\nCo-authored-by: Matthew Anderson <and3rn3t@icloud.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-04T21:03:24Z"
+    },
+    {
+      "id": "29156020080",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "7ff475a346cdd91ff818c9a87a0a88d88c9a3e22",
+            "message": "Merge branch 'main' into renovate/cloudflare"
+          }
+        ],
+        "ref": "refs/heads/renovate/cloudflare"
+      },
+      "created_at": "2026-12-04T17:40:03Z"
+    },
+    {
+      "id": "22327040744",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(security): ClawHub scan follow-ups; release 3.5.3",
+          "head": {
+            "ref": "fix/clawhub-scan-3.5.3"
+          }
+        }
+      },
+      "created_at": "2026-12-04T23:01:01Z"
+    },
+    {
+      "id": "22326857688",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(security): ClawHub scan follow-ups; release 3.5.3",
+          "head": {
+            "ref": "fix/clawhub-scan-3.5.3"
+          }
+        }
+      },
+      "created_at": "2026-12-04T22:58:46Z"
+    },
+    {
+      "id": "29154858401",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/.github"
+      },
+      "payload": {
+        "ref": "feat/renovate-automerge-nonmajor",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-04T20:42:20Z"
+    },
+    {
+      "id": "29154449357",
       "type": "DeleteEvent",
       "repo": {
         "name": "and3rn3t/health"
       },
       "payload": {
-        "ref": "renovate/node-24.x",
+        "ref": "renovate/hono-4.x-lockfile",
         "ref_type": "branch"
       },
-      "created_at": "2026-11-18T14:43:52Z"
+      "created_at": "2026-12-04T17:26:19Z"
     },
     {
-      "id": "27610222057",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "748e0fb68baf42c2e04532bd0b2de6b9ceacf1f1",
-            "message": "Merge pull request #351 from and3rn3t/renovate/pnpm-11.x\n\nchore(deps): update pnpm to v11.28.12"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-11-17T16:46:39Z"
-    },
-    {
-      "id": "20595996572",
+      "id": "22325172996",
       "type": "PullRequestEvent",
       "repo": {
-        "name": "and3rn3t/and3rn3t"
+        "name": "and3rn3t/apple-music-dj"
       },
       "payload": {
         "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-19",
+          "title": "fix: require confirmation for new-release playlists; narrow triggers; release 3.5.2",
           "head": {
-            "ref": "automation/update-github-data"
+            "ref": "port-142"
           }
         }
       },
-      "created_at": "2026-11-19T03:10:48Z"
+      "created_at": "2026-12-04T22:37:36Z"
     },
     {
-      "id": "20595796570",
+      "id": "22324772115",
       "type": "PullRequestEvent",
       "repo": {
-        "name": "and3rn3t/and3rn3t"
+        "name": "and3rn3t/apple-music-dj"
       },
       "payload": {
         "pull_request": {
-          "title": "chore: update GitHub data - 2026-11-19",
+          "title": "fix: require confirmation for new-release playlists; narrow triggers; release 3.5.2",
           "head": {
-            "ref": "automation/update-github-data"
+            "ref": "port-142"
           }
         }
       },
-      "created_at": "2026-11-19T03:07:53Z"
+      "created_at": "2026-12-04T22:33:01Z"
     },
     {
-      "id": "27582267563",
-      "type": "PushEvent",
+      "id": "22323626964",
+      "type": "IssueCommentEvent",
       "repo": {
-        "name": "and3rn3t/and3rn3t"
+        "name": "and3rn3t/apple-music-dj"
       },
-      "payload": {
-        "commits": [
-          {
-            "sha": "44a871f6c7080341aef89d6adfa7badc42f42bba",
-            "message": "Merge branch 'main' into ci/data-refresh-token"
-          }
-        ],
-        "ref": "refs/heads/ci/data-refresh-token"
-      },
-      "created_at": "2026-11-18T23:02:54Z"
+      "payload": {},
+      "created_at": "2026-12-04T22:19:55Z"
     },
     {
-      "id": "27582034306",
-      "type": "CreateEvent",
+      "id": "22323567062",
+      "type": "IssuesEvent",
       "repo": {
-        "name": "and3rn3t/and3rn3t"
+        "name": "and3rn3t/apple-music-dj"
       },
-      "payload": {
-        "ref": "ci/data-refresh-token",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T23:00:18Z"
+      "payload": {},
+      "created_at": "2026-12-04T22:19:16Z"
     },
     {
-      "id": "27578692174",
-      "type": "DeleteEvent",
+      "id": "22323566624",
+      "type": "IssuesEvent",
       "repo": {
-        "name": "and3rn3t/and3rn3t"
+        "name": "and3rn3t/apple-music-dj"
       },
-      "payload": {
-        "ref": "ci/data-refresh-token-v2",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-11-18T23:05:41Z"
+      "payload": {},
+      "created_at": "2026-12-04T22:19:16Z"
     },
     {
-      "id": "27578518628",
-      "type": "CreateEvent",
+      "id": "22323566151",
+      "type": "IssuesEvent",
       "repo": {
-        "name": "and3rn3t/and3rn3t"
+        "name": "and3rn3t/apple-music-dj"
       },
-      "payload": {
-        "ref": "ci/data-refresh-token-v2",
-        "ref_type": "branch"
+      "payload": {},
+      "created_at": "2026-12-04T22:19:15Z"
+    },
+    {
+      "id": "22323565693",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
       },
-      "created_at": "2026-11-18T23:03:56Z"
+      "payload": {},
+      "created_at": "2026-12-04T22:19:15Z"
+    },
+    {
+      "id": "22323565186",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:15Z"
+    },
+    {
+      "id": "22323564648",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:14Z"
+    },
+    {
+      "id": "22323564285",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:14Z"
+    },
+    {
+      "id": "22323563986",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:14Z"
+    },
+    {
+      "id": "22323563646",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:14Z"
+    },
+    {
+      "id": "22323563246",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:13Z"
+    },
+    {
+      "id": "22323561672",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:12Z"
+    },
+    {
+      "id": "22323561290",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:12Z"
+    },
+    {
+      "id": "22323560929",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:12Z"
+    },
+    {
+      "id": "22323560527",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:12Z"
+    },
+    {
+      "id": "22323560083",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:11Z"
+    },
+    {
+      "id": "22323557608",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:10Z"
+    },
+    {
+      "id": "22323557236",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:09Z"
+    },
+    {
+      "id": "22323556886",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:09Z"
+    },
+    {
+      "id": "22323556530",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:09Z"
+    },
+    {
+      "id": "22323556071",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:09Z"
+    },
+    {
+      "id": "22323555251",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:08Z"
+    },
+    {
+      "id": "22323554956",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:08Z"
+    },
+    {
+      "id": "22323554605",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:08Z"
+    },
+    {
+      "id": "22323554304",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:07Z"
+    },
+    {
+      "id": "22323553963",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:07Z"
+    },
+    {
+      "id": "22323553614",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:07Z"
+    },
+    {
+      "id": "22323552675",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:06Z"
+    },
+    {
+      "id": "22323552268",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:06Z"
+    },
+    {
+      "id": "22323551928",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:06Z"
+    },
+    {
+      "id": "22323551528",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:06Z"
+    },
+    {
+      "id": "22323551142",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:05Z"
+    },
+    {
+      "id": "22323550684",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:05Z"
+    },
+    {
+      "id": "22323550281",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:05Z"
+    },
+    {
+      "id": "22323549911",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:04Z"
+    },
+    {
+      "id": "22323549503",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:04Z"
+    },
+    {
+      "id": "22323549085",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:04Z"
+    },
+    {
+      "id": "22323548624",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:04Z"
+    },
+    {
+      "id": "22323548345",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:03Z"
+    },
+    {
+      "id": "22323547968",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:03Z"
+    },
+    {
+      "id": "22323547737",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:03Z"
+    },
+    {
+      "id": "22323547337",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:03Z"
+    },
+    {
+      "id": "22323546848",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:02Z"
+    },
+    {
+      "id": "22323546587",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:02Z"
+    },
+    {
+      "id": "22323546214",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:02Z"
+    },
+    {
+      "id": "22323545814",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:02Z"
+    },
+    {
+      "id": "22323545441",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:01Z"
+    },
+    {
+      "id": "22323545078",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:01Z"
+    },
+    {
+      "id": "22323544626",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:01Z"
+    },
+    {
+      "id": "22323543806",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:00Z"
+    },
+    {
+      "id": "22323543434",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:00Z"
+    },
+    {
+      "id": "22323543071",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:00Z"
+    },
+    {
+      "id": "22323542664",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:19:00Z"
+    },
+    {
+      "id": "22323542282",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:18:59Z"
+    },
+    {
+      "id": "22323541814",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:18:59Z"
+    },
+    {
+      "id": "22323540518",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:18:58Z"
+    },
+    {
+      "id": "22323540173",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:18:58Z"
+    },
+    {
+      "id": "22323539781",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:18:58Z"
+    },
+    {
+      "id": "22323539409",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:18:58Z"
+    },
+    {
+      "id": "22323539012",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:18:57Z"
+    },
+    {
+      "id": "22323538912",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:18:57Z"
+    },
+    {
+      "id": "22323538636",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-04T22:18:57Z"
     }
   ],
   "selfStarredRepoNames": [
@@ -2596,7 +2235,7 @@
     "homehub"
   ],
   "contributions": {
-    "total": 4661,
+    "total": 4735,
     "weeks": [
       {
         "days": [
@@ -4650,31 +4289,36 @@
           },
           {
             "date": "2026-12-03",
-            "count": 0,
-            "level": 0
+            "count": 2,
+            "level": 1
           },
           {
             "date": "2026-12-04",
-            "count": 0,
-            "level": 0
+            "count": 70,
+            "level": 2
+          },
+          {
+            "date": "2026-12-05",
+            "count": 2,
+            "level": 1
           }
         ]
       }
     ]
   },
   "languageBytes": {
-    "TypeScript": 10083994,
+    "TypeScript": 10084190,
     "HTML": 9484016,
     "Swift": 4473277,
-    "Python": 3373966,
+    "Python": 3429457,
     "JavaScript": 3296395,
-    "Shell": 1021526,
+    "Shell": 1024319,
     "R": 618546,
     "CSS": 423035,
     "Kotlin": 301050,
     "C++": 202428,
     "PowerShell": 78381,
-    "Makefile": 59062,
+    "Makefile": 59288,
     "mcfunction": 24740,
     "Dockerfile": 9262,
     "Ruby": 8277,
@@ -4685,6 +4329,6 @@
     "C": 155,
     "Procfile": 95
   },
-  "lastUpdated": "2026-12-04T03:08:06Z",
+  "lastUpdated": "2026-12-05T03:06:50Z",
   "totalRepos": 54
 }
