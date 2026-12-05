@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 The zone settings live in code; `pnpm zone` compares the live zone with them. The dry run is always safe. Writing needs Matt to name the command, for example "run pnpm zone --only headers --apply".
 
-1. Dry run first: `pnpm zone` (or `pnpm zone --only <group>`). Groups: `tls`, AI crawlers, `headers`, cache, `security-txt`. Show the diff in plain words.
+1. Dry run first: `pnpm zone` (or `pnpm zone --only <group>`). Groups: `tls`, AI crawlers, `headers`, cache, `config` (email obfuscation off), `security-txt`. Show the diff in plain words.
 2. Before any write, check three things:
    - **Scope.** SSL mode and min TLS are zone-wide: about 20 other subdomains share them. Headers and cache rules are scoped to `http.host eq "andernet.dev"`.
    - **CSP hashes** are computed from the generated pages. If an inline script or style changed since the last apply, the `headers` group has changed too.

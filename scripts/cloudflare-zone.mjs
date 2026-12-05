@@ -25,6 +25,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { RULE_PREFIX, headerRules, inlineHashes } from './zone-headers.mjs';
 import { cacheRules } from './zone-cache.mjs';
+import { configRules } from './zone-config.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const API = 'https://api.cloudflare.com/client/v4';
@@ -75,6 +76,12 @@ export const GROUPS = {
     phase: 'http_request_cache_settings',
     why: 'Cache the site at the edge for an hour (apex host only); pages.yml purges it on every deploy.',
     values: () => cacheRules(),
+  },
+  config: {
+    kind: 'ruleset',
+    phase: 'http_config_settings',
+    why: 'Leave mailto: links alone: no Scrape Shield email obfuscation (apex host only).',
+    values: () => configRules(),
   },
   'security-txt': {
     kind: 'security_txt',
@@ -355,6 +362,12 @@ export function describeRule(item) {
   if (item.action === 'set_cache_settings') {
     const { mode, default: seconds } = parameters.edge_ttl ?? {};
     return `when ${item.expression} -> cache${mode ? `, edge TTL ${seconds}s (${mode})` : ''}`;
+  }
+  if (item.action === 'set_config') {
+    const settings = Object.entries(parameters)
+      .map(([name, value]) => `${name}=${value}`)
+      .join(', ');
+    return `when ${item.expression} -> ${settings}`;
   }
   const headers = Object.entries(parameters.headers ?? {})
     .map(([name, { operation }]) => `${operation} ${name}`)
