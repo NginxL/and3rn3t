@@ -124,6 +124,9 @@ pnpm zone --apply    # only when asked; `--only tls` limits it to one group
   `token=<value>` in a gitignored `.cloudflare.env`. SSL mode is `full`, never `strict` (GitHub Pages
   has no certificate for `andernet.dev`), and it applies to every hostname on the zone, so check the
   other subdomains after changing it.
+  The `config` group (`scripts/zone-config.mjs`) is a configuration rule that turns Scrape Shield's Email Address
+  Obfuscation off for `andernet.dev` only: it hid nothing (the address is in the JSON-LD) and its `email-decode` script
+  was the only live source of Trusted Types reports (#396). The token needs **Zone > Config Rules > Edit** for it.
   The `headers` group (`scripts/zone-headers.mjs`) sets the `Link` header, the security headers and a
   **report-only** CSP as response header rules, all scoped to `http.host eq "andernet.dev"` (the zone carries
   ~20 other apps). The CSP allows inline scripts and `<style>` elements by hash, computed from the generated
