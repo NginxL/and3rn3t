@@ -247,7 +247,9 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
        If the dashboard does not offer the Analytics Engine dataset to Monitors, skip 2 and 3: `check:probe` covers 3.
        Also: a Health Check on the GitHub Pages origin (Pro includes 10) with its notification on, and a Workers Issues
        automation that emails new issues.
-- `ROADMAP.md` tracks open phases and recent decisions; finished phases move to `docs/ROADMAP-archive.md`.
+- **Planning lives in GitHub issues** (since 2026-12-04): labels `priority: *`, `size: *` and `moonshot`. Record a decision on the
+  issue or PR that makes it. There is no `ROADMAP.md` any more; `docs/ROADMAP-archive.md` is the frozen history (Phases 1–15 and the
+  decision log to 2026-11-18): read it, don't add to it.
 - Conventional commits: `type(scope): description`.
 - Don't commit or deploy unless explicitly asked.
 
