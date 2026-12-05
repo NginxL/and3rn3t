@@ -870,32 +870,10 @@
               </ul>
             </div>
 
-            <div class="contact__panel">
-              <div class="tabs" role="tablist" aria-label="Ways to get in touch">
-                <button
-                  type="button"
-                  class="tab"
-                  role="tab"
-                  id="contact-tab-message"
-                  aria-controls="contact-panel-message"
-                  aria-selected="true"
-                >
-                  Send a message
-                </button>
-                <button
-                  type="button"
-                  class="tab"
-                  role="tab"
-                  id="contact-tab-guestbook"
-                  aria-controls="contact-panel-guestbook"
-                  aria-selected="false"
-                  tabindex="-1"
-                >
-                  Sign the guestbook
-                </button>
-              </div>
-
-              <div role="tabpanel" id="contact-panel-message" aria-labelledby="contact-tab-message">
+            <!-- id="guestbook": old #guestbook links (the guestbook was retired 2026-12-04) land here -->
+            <div class="contact__panel" id="guestbook">
+              <h3 class="eyebrow" id="contact-message-title">Send a message</h3>
+              <div id="contact-panel-message">
                 <!-- Where a no-JS submit lands (Formspree redirects to #message-sent): :target shows it -->
                 <p class="notice" id="message-sent" tabindex="-1">
                   Thanks, your message was sent. I'll reply to the address you gave.
@@ -990,57 +968,6 @@
                     ></output>
                   </div>
                 </form>
-              </div>
-
-              <div
-                role="tabpanel"
-                id="contact-panel-guestbook"
-                aria-labelledby="contact-tab-guestbook"
-                hidden
-              >
-                <p class="guestbook__intro">
-                  Leave a public note. Say hello, or tell me what you're building.
-                </p>
-                <form id="guestbook-form" class="form" novalidate>
-                  <div class="field">
-                    <label class="field__label" for="gb-name">Name</label>
-                    <input
-                      type="text"
-                      id="gb-name"
-                      name="name"
-                      required
-                      class="input"
-                      maxlength="60"
-                      autocomplete="name"
-                    />
-                  </div>
-                  <div class="field">
-                    <label class="field__label" for="gb-message">Message</label>
-                    <textarea
-                      id="gb-message"
-                      name="message"
-                      rows="4"
-                      required
-                      class="textarea"
-                      maxlength="500"
-                    ></textarea>
-                  </div>
-                  <div id="turnstile-container" class="turnstile"></div>
-                  <div class="form__actions">
-                    <button type="submit" class="button button--primary" disabled>
-                      Sign the guestbook
-                    </button>
-                    <output id="guestbook-status" class="form-status" role="status"></output>
-                  </div>
-                </form>
-                <div
-                  class="guestbook__entries"
-                  id="guestbook-entries"
-                  role="group"
-                  aria-label="Guestbook entries"
-                >
-                  <p class="guestbook__empty">Loading entries&hellip;</p>
-                </div>
               </div>
             </div>
           </div>

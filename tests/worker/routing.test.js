@@ -7,7 +7,6 @@ import { test, expect, vi } from 'vitest';
 
 vi.mock('../../worker/engagement.js', () => ({
     handleViewsRequest: vi.fn().mockResolvedValue(new Response('{}', { status: 200 })),
-    handleGuestbookRequest: vi.fn().mockResolvedValue(new Response('[]', { status: 200 })),
     jsonResponse: (body, _req, status) => new Response(JSON.stringify(body), { status }),
     corsHeaders: () => ({ 'Access-Control-Allow-Origin': '*' }),
 }));
@@ -44,15 +43,15 @@ test('GET /api/health reaches the health check', async () => {
     expect((await res.json()).ok).toBe(true);
 });
 
-test.each([
-    ['/api/views?page=home', 'handleViewsRequest'],
-    ['/api/guestbook', 'handleGuestbookRequest'],
-])('GET %s reaches the same handler as the bare path', async (path, handler) => {
-    engagement[handler].mockClear();
-    const res = await worker.fetch(req('GET', path), env);
-    expect(res.status).toBe(200);
-    expect(engagement[handler]).toHaveBeenCalledOnce();
-});
+test.each([['/api/views?page=home', 'handleViewsRequest']])(
+    'GET %s reaches the same handler as the bare path',
+    async (path, handler) => {
+        engagement[handler].mockClear();
+        const res = await worker.fetch(req('GET', path), env);
+        expect(res.status).toBe(200);
+        expect(engagement[handler]).toHaveBeenCalledOnce();
+    }
+);
 
 // Only "/api/" is a prefix: these are not the Worker's routes, so they must stay 404
 test.each(['/api', '/api/', '/apiviews', '/api/api/views', '/api/unknown', '/x/api/views'])(

@@ -75,7 +75,7 @@ export function renderStatusPage() {
         <section class="status-section" aria-labelledby="api-title">
           <h2 class="status-section__title" id="api-title">The API</h2>
           <p class="status-note">
-            The small API behind the site: the view counter, the guestbook, recent activity and this
+            The small API behind the site: the view counter, recent activity and this
             page. Times are how long the Worker took to answer.
           </p>
           <dl class="stat-grid">

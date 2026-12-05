@@ -3,7 +3,6 @@
  * the busy state, failures, the no-JS fallback; plus the copy button and the footer.
  */
 import { test, expect } from './fixtures.js';
-import { WORKER_BASE } from '../../modules/config.js';
 
 // A host check, not a pattern on the whole URL: `formspree.io` could match anywhere in one
 const FORMSPREE = url => url.hostname === 'formspree.io';
@@ -310,49 +309,13 @@ test.describe('with JavaScript', () => {
         });
     });
 
-    test.describe('the guestbook, in its new markup', () => {
-        test('both status messages are live regions, so changes are announced', async ({
-            page,
-        }) => {
-            for (const id of ['form-status', 'guestbook-status']) {
-                const status = page.locator(`#${id}`);
-                await expect(status, id).toHaveAttribute('role', 'status');
-                // role=status is aria-live=polite and atomic by default; say it where it is read
-                expect(
-                    await status.evaluate(el => el.getAttribute('aria-live') ?? 'polite'),
-                    id
-                ).toBe('polite');
-            }
-        });
-
-        test('renders entries as text, never as markup', async ({ page }) => {
-            await page.route(`${WORKER_BASE}/guestbook`, route =>
-                route.fulfill({
-                    status: 200,
-                    contentType: 'application/json',
-                    headers: { 'access-control-allow-origin': '*' },
-                    body: JSON.stringify([
-                        {
-                            name: '<b>Eve</b>',
-                            message: '<img src=x onerror=alert(1)>',
-                            date: '2026-01-02T03:04:05Z',
-                        },
-                    ]),
-                })
-            );
-            await page.locator('#contact-tab-guestbook').click();
-            const entry = page.locator('#guestbook-entries .guestbook__entry');
-            await expect(entry).toHaveCount(1);
-            await expect(entry.locator('.guestbook__name')).toHaveText('<b>Eve</b>');
-            await expect(entry.locator('img')).toHaveCount(0);
-        });
-
-        test('says there are no entries yet', async ({ page }) => {
-            await page.locator('#contact-tab-guestbook').click();
-            await expect(page.locator('#guestbook-entries .guestbook__empty')).toContainText(
-                'No entries yet'
-            );
-        });
+    test('the form status is a live region, so changes are announced', async ({ page }) => {
+        const status = page.locator('#form-status');
+        await expect(status).toHaveAttribute('role', 'status');
+        // role=status is aria-live=polite and atomic by default; say it where it is read
+        expect(await status.evaluate(el => el.getAttribute('aria-live') ?? 'polite')).toBe(
+            'polite'
+        );
     });
 
     test.describe('the footer', () => {

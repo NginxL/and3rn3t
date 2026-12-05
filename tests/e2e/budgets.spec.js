@@ -78,9 +78,7 @@ test.describe('startup budgets', () => {
         await page.waitForFunction(
             () => {
                 const managers = globalThis.appState?.managers ?? {};
-                return ['palette', 'keyboardHelp', 'contactForm', 'contactTabs'].every(
-                    name => managers[name]
-                );
+                return ['palette', 'keyboardHelp', 'contactForm'].every(name => managers[name]);
             },
             undefined,
             { timeout: 10000 }

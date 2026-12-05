@@ -72,13 +72,6 @@ export async function mockWorker(target) {
         }
         if (pathname === '/stats') return json(route, STATS_FIXTURE);
         if (pathname === '/views') return json(route, { page: 'home', views: 1234 });
-        if (pathname === '/guestbook') {
-            if (request.method() === 'POST') {
-                const entry = { name: 'Test', message: 'Hello', date: '2026-01-01T00:00:00Z' };
-                return json(route, { ok: true, entry }, 201);
-            }
-            return json(route, []);
-        }
         if (pathname === '/activity') {
             return json(route, {
                 repo: 'and3rn3t/example',

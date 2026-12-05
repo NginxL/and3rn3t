@@ -34,19 +34,20 @@ afterEach(() => {
 });
 
 describe('checkScriptUrl', () => {
-    it('allows this site and the two Cloudflare scripts, nothing else', async () => {
+    it('allows this site and the Cloudflare analytics script, nothing else', async () => {
         const { checkScriptUrl } = await load();
         for (const url of [
             '/modules/x.js',
             `${ORIGIN}/modules/x.js`,
-            'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit',
             'https://static.cloudflareinsights.com/beacon.min.js',
         ]) {
             expect(checkScriptUrl(url, ORIGIN), url).toBe(url);
         }
         for (const url of [
             'https://evil.example/x.js',
-            'https://challenges.cloudflare.com.evil.example/x.js',
+            'https://static.cloudflareinsights.com.evil.example/x.js',
+            // Turnstile went with the guestbook (2026-12-04)
+            'https://challenges.cloudflare.com/turnstile/v0/api.js',
             'http://static.cloudflareinsights.com/beacon.min.js',
             'https://cloudflareinsights.com/x.js',
             '//evil.example/x.js',

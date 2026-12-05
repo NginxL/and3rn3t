@@ -18,7 +18,7 @@ This repo is both my GitHub profile and the source of that site.
 
 - **No framework.** Plain ES modules, served as-is by GitHub Pages. There's no build step.
 - **A WebAssembly hero.** The particle background is written in AssemblyScript and compiled to WebAssembly.
-- **A small Cloudflare Worker** handles the parts a static site can't: view counts, the guestbook and the recent-activity feed.
+- **A small Cloudflare Worker** handles the parts a static site can't: view counts, the recent-activity feed, the `/status/` page and a read-only MCP server for AI agents.
 - **Pre-rendered pages.** The project and post pages are generated from JSON files, so they read fine without JavaScript.
 - **Light and dark themes** that follow your system, and it works offline as a PWA.
 - **Readable by machines too.** There's an [llms.txt](https://andernet.dev/llms.txt), and every page comes back as Markdown if you ask for it with `Accept: text/markdown`.
@@ -35,7 +35,7 @@ pnpm test         # unit tests plus the browser tests
 pnpm worker:dev   # run the Cloudflare Worker locally
 ```
 
-If you change a project, post or job, edit the JSON data files and run `pnpm generate:site`. The pages are generated, so don't edit the HTML by hand. [AGENTS.md](AGENTS.md) has the full set of conventions and [ROADMAP.md](ROADMAP.md) has what's planned.
+If you change a project, post or job, edit the JSON data files and run `pnpm generate:site`. The pages are generated, so don't edit the HTML by hand. [AGENTS.md](AGENTS.md) has the full set of conventions, and what's planned is in the [issues](https://github.com/and3rn3t/and3rn3t/issues).
 
 ## Featured projects
 

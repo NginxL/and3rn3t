@@ -42,10 +42,7 @@ export function safeUrl(url) {
 export const POLICY_NAME = 'andernet';
 
 /** Where a script may come from, apart from this site. */
-export const SCRIPT_ORIGINS = new Set([
-    'https://challenges.cloudflare.com',
-    'https://static.cloudflareinsights.com',
-]);
+export const SCRIPT_ORIGINS = new Set(['https://static.cloudflareinsights.com']);
 
 /** @returns {string} the URL, when allowed; throws TypeError otherwise */
 export function checkScriptUrl(url, pageOrigin = globalThis.location?.origin) {
