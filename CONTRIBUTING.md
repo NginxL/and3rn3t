@@ -16,7 +16,7 @@ pnpm test:e2e       # Playwright + axe, served from the raw source like producti
 ```
 
 The site is vanilla JS served as raw source by GitHub Pages; there is no build step. A Cloudflare
-Worker (`worker/`) handles view counts, the guestbook, live activity, the `/status/` data and a read-only MCP server
+Worker (`worker/`) handles view counts, live activity, the `/status/` data and a read-only MCP server
 (`pnpm worker:dev` to run it locally). See [`AGENTS.md`](AGENTS.md) for the full layout and
 commands.
 

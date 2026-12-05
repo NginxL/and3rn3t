@@ -8,7 +8,6 @@ import { join } from 'node:path';
 import { test, expect } from './fixtures.js';
 import { buildCsp, inlineHashes } from '../../scripts/zone-headers.mjs';
 import { readFileSync } from 'node:fs';
-import { WORKER_BASE } from '../../modules/config.js';
 import { blockedSource, directiveName, parseReports, sinkName } from '../../worker/csp-report.js';
 
 const ROOT = join(import.meta.dirname, '..', '..');
@@ -51,35 +50,12 @@ async function withPolicy(page) {
 test.describe('the report-only policy', () => {
     // Every first-party innerHTML and script src goes through modules/utils/html.js; this is the
     // measure for it: the pages, in both themes, and the interactions that reach each sink (the
-    // palette's results, the guestbook, the Turnstile loader, the activity widget, the easter egg)
+    // palette's results, the activity widget, the easter egg)
     for (const theme of ['light', 'dark']) {
         test(`the site itself breaks none of it, in the ${theme} theme`, async ({ page }) => {
             test.setTimeout(45000);
             const posted = await withPolicy(page);
             await page.addInitScript(value => localStorage.setItem('theme', value), theme);
-            // Entries to draw, and a stand-in for the captcha script (the real one is not loaded here)
-            await page.route(`${WORKER_BASE}/guestbook`, route =>
-                route.request().method() === 'GET'
-                    ? route.fulfill({
-                          contentType: 'application/json',
-                          headers: { 'access-control-allow-origin': '*' },
-                          body: JSON.stringify([
-                              {
-                                  name: 'A <b>visitor</b>',
-                                  message: 'Hello',
-                                  date: '2026-01-01T00:00:00Z',
-                              },
-                          ]),
-                      })
-                    : route.fallback()
-            );
-            await page.route('https://challenges.cloudflare.com/**', route =>
-                route.fulfill({
-                    contentType: 'application/javascript',
-                    body: 'window.turnstile = { render: (el, options) => { window.__turnstile = options; return "w"; }, reset() {}, remove() {} };',
-                })
-            );
-
             for (const path of ['/status/', '/lab/', `/posts/${POST}/`, '/404.html']) {
                 await page.goto(path);
                 await page.waitForTimeout(900);
@@ -109,18 +85,6 @@ test.describe('the report-only policy', () => {
             await page.keyboard.press('Escape'); // it covers the page
             await expect(page.locator('.dev-terminal-overlay.visible')).toHaveCount(0);
 
-            // The guestbook's tab loads it and the captcha script (through the policy), it draws its
-            // entries (markup from escaped data: the name shows as text), and a signed entry is added
-            await page.locator('#contact-tab-guestbook').click();
-            await expect(page.locator('.guestbook__entry')).toHaveCount(1);
-            await expect(page.locator('.guestbook__name')).toHaveText('A <b>visitor</b>');
-            await expect(page.locator('script[src*="challenges.cloudflare.com"]')).toHaveCount(1);
-            await page.waitForFunction(() => window.__turnstile);
-            await page.evaluate(() => window.__turnstile.callback('token'));
-            await page.locator('#guestbook-form [name="name"]').fill('Test');
-            await page.locator('#guestbook-form [name="message"]').fill('Hello');
-            await page.locator('#guestbook-form button[type="submit"]').click();
-            await expect(page.locator('.guestbook__entry--new')).toHaveCount(1);
             expect(posted.map(report => report.body)).toEqual([]);
         });
     }

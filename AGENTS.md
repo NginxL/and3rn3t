@@ -5,7 +5,7 @@ Matt's personal portfolio site. Static-first (vanilla JS `main.js` + `modules/`,
 ## Stack
 
 - Vanilla JS modules (not React); Vite is only the local dev server (`pnpm dev`); **pnpm** (`pnpm@11`, Node `^24.15.0 || >=26` (jsdom 30 / Vitest 5), `.nvmrc` pinned)
-- Cloudflare Worker `and3rn3t-portfolio` (`wrangler.toml`; KV bindings `VIEWS_KV` and `GUESTBOOK_KV`): `/views`, `/guestbook`, `/activity`, `/health`, `/edge`, `/stats`, `/presence` (a Durable Object) and `/csp-report`
+- Cloudflare Worker `and3rn3t-portfolio` (`wrangler.toml`; KV binding `VIEWS_KV`): `/views`, `/activity`, `/health`, `/edge`, `/stats`, `/presence` (a Durable Object) and `/csp-report`
   The Worker answers at `andernet.dev/api/*` (a route in `wrangler.toml`, so the page calls it same-origin) and at its
   `workers.dev` address, where the same paths have no `/api` prefix. `modules/config.js` picks the base by hostname, and
   `sw.js` never caches `/api/`, `/mcp` or `/.well-known/`
@@ -36,7 +36,7 @@ Matt's personal portfolio site. Static-first (vanilla JS `main.js` + `modules/`,
   `/stats` into `VIEWS_KV` under `snapshot:*`; requests read a snapshot up to 15 minutes old and only build the answer
   themselves when there is none (the Cache API alone was per location and almost always cold). A failed refresh never
   replaces a good snapshot.
-  `MCP_LIMITER` and `GUESTBOOK_LIMITER` are Rate Limiting bindings (approximate, per location; absent locally)
+  `MCP_LIMITER`, `PRESENCE_LIMITER` and `CSP_LIMITER` are Rate Limiting bindings (approximate, per location; absent locally)
 - Tests: Vitest unit + worker (`tests/unit`, `tests/worker`) and Playwright e2e + axe (`tests/e2e`, served from the raw source like production)
 - Shared browser/Worker helpers live in `modules/utils/` (`html.js` escaping, `activity.js`, `data.js`, `icon.js`, `while-visible.js`); the Worker imports them too
 - CI workflows (`.github/workflows/`):
@@ -58,7 +58,7 @@ pnpm check:refs      # every file the site references exists and is in the pages
 pnpm check:copy      # copy rule: no gendered pronouns about Matt in the data files, worker text or llms.txt
 pnpm test            # unit + e2e
 pnpm test:coverage   # unit and worker coverage report (text summary + coverage/ html); a report, not a gate
-pnpm worker:dev      # wrangler dev worker/index.js (guestbook POSTs need ALLOW_UNVERIFIED_GUESTBOOK=1 in a gitignored .dev.vars; there is no Turnstile secret locally)
+pnpm worker:dev      # wrangler dev worker/index.js
 pnpm build:worker    # wrangler deploy --dry-run
 pnpm deploy:worker   # only when asked; tags the version with the short SHA, which /api/edge then reports
 pnpm check:agent-ready # report-only scan of the live site (isitagentready.com); never fails
@@ -133,9 +133,9 @@ pnpm zone --apply    # only when asked; `--only tls` limits it to one group
   **Trusted Types** (Phase 15.10, report-only like the rest): `require-trusted-types-for 'script'` and `trusted-types andernet
 andernet-loader`. Every first-party `innerHTML =` and script `src =` goes through `modules/utils/html.js`
   (`trustedHtml`, `trustedScriptUrl`; its `createHTML` passes markup through, so the call sites must build it from
-  `escapeHtml`'d data, and its `createScriptURL` only allows this site and the two Cloudflare scripts); the inline analytics
+  `escapeHtml`'d data, and its `createScriptURL` only allows this site and Cloudflare's analytics script); the inline analytics
   loader in `index.html` makes its own `andernet-loader` policy. A new bare `innerHTML =` fails
-  `tests/e2e/csp-report.spec.js`, which browses every page in both themes plus the palette, guestbook, Turnstile loader and
+  `tests/e2e/csp-report.spec.js`, which browses every page in both themes plus the palette and
   easter egg under the real policy and expects zero reports. The Worker records a Trusted Types report as the directive and
   `sink:<name>` (`sinkName`, a fixed list; never the value). Changing the inline loader or the directives means
   `pnpm zone --only headers --apply`, and deploying the Worker first so the new directives are counted, not folded into "other".
@@ -181,8 +181,8 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   launching mode needs plain Chrome attached over the debugging port (Playwright's own launch flags switch the model off:
   `availability()` is `unavailable` under them, `downloadable` in plain Chrome) and a fresh profile there sat at `downloading`
   with nothing fetched for ten minutes, so do not rely on it.
-- **Back/forward cache** (Phase 15.12): the live pages are restored from it in Chromium, with the real presence socket open and the
-  Turnstile iframe loaded, because `initPresence` closes its socket on `visibilitychange` to hidden (before the page is frozen)
+- **Back/forward cache** (Phase 15.12): the live pages are restored from it in Chromium, with the real presence socket open (and, at the time,
+  the guestbook's Turnstile iframe loaded), because `initPresence` closes its socket on `visibilitychange` to hidden (before the page is frozen)
   and opens a new one on visible; the shared hero and the edge widget ride that, so a restore needs no extra code.
   `pnpm check:bfcache` measures it (full Chromium, not the headless shell, which opts out; Playwright's `goBack()` and
   `waitForURL` wait for a `load` a restore never fires, so the script polls the URL). Chrome no longer refuses `unload` handlers

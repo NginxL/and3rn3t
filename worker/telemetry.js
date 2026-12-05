@@ -24,7 +24,6 @@
 const ROUTES = new Set([
     '/health',
     '/views',
-    '/guestbook',
     '/activity',
     '/mcp',
     '/openapi.json',

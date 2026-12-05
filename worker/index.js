@@ -1,7 +1,7 @@
 /**
  * Cloudflare Worker — and3rn3t portfolio backend
  *
- * Also: /views and /guestbook (engagement.js), /mcp (the MCP server, mcp.js) and the
+ * Also: /views (engagement.js), /mcp (the MCP server, mcp.js) and the
  * discovery documents under /.well-known/ and /api/openapi.json (discovery.js). The routes
  * under /api are the ROUTES table below; the response helpers they share are in http.js.
  *
@@ -31,7 +31,7 @@
 
 import { pickEvent, buildActivity } from '../modules/utils/activity.js';
 import { discoveryResponse } from './discovery.js';
-import { handleViewsRequest, handleGuestbookRequest } from './engagement.js';
+import { handleViewsRequest } from './engagement.js';
 import { cacheableJson, guardGet, jsonResponse } from './http.js';
 import { handleMcp } from './mcp.js';
 import { handleCspReport } from './csp-report.js';
@@ -157,7 +157,6 @@ const ROUTES = new Map([
     ['/presence', handlePresenceRequest],
     ['/csp-report', handleCspReport],
     ['/views', handleViewsRequest],
-    ['/guestbook', handleGuestbookRequest],
 ]);
 
 /** The deployed version's tag, else the start of its id, else null (local dev has none). */

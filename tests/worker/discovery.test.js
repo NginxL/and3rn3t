@@ -101,7 +101,6 @@ describe('OpenAPI document', () => {
             '/activity',
             '/csp-report',
             '/edge',
-            '/guestbook',
             '/health',
             '/presence',
             '/stats',
@@ -116,14 +115,6 @@ describe('OpenAPI document', () => {
         );
         expect(ids.every(Boolean)).toBe(true);
         expect(new Set(ids).size).toBe(ids.length);
-    });
-
-    it('says the guestbook POST needs a token, as the handler requires', () => {
-        const body =
-            openApi().paths['/guestbook'].post.requestBody.content['application/json'].schema;
-        expect(body.required).toEqual(['name', 'message', 'token']);
-        expect(body.properties.name.maxLength).toBe(60);
-        expect(body.properties.message.maxLength).toBe(500);
     });
 });
 

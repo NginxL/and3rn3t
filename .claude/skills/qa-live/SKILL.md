@@ -3,7 +3,7 @@ name: qa-live
 description: Check the live andernet.dev after a deploy or merge: headers, Worker endpoints, MCP, agent readiness, and a browser pass with Playwright. Read-only. Use for "is it working live" or "verify the deploy".
 ---
 
-Read-only checks against production. Do not POST to `/api/views` or `/api/guestbook`, and do not use the browser pane for visual checks: a hidden tab gives blank screenshots and frozen animation, so use Playwright.
+Read-only checks against production. Do not POST to `/api/views`, and do not use the browser pane for visual checks: a hidden tab gives blank screenshots and frozen animation, so use Playwright.
 
 1. **Endpoints** (final status code only: `curl -s -o /dev/null -w '%{http_code}' <url>`): `/`, `/api/health`, `/api/edge`, `/api/stats`, `/status/`, `/llms.txt`, `/robots.txt`, `/.well-known/security.txt`, `/.well-known/api-catalog`.
 2. **MCP:** POST JSON-RPC `tools/list` to `/mcp` with `Accept: application/json, text/event-stream`. Expect 10 tools, each with a `title` and `annotations.readOnlyHint: true`. Call `get_profile` once. Then `prompts/list` (expect 3: `brief-for-role`, `compare-projects`, `recent-work`) and `resources/templates/list` (expect `portfolio://posts/{slug}` and `portfolio://projects/{name}`); `resources/read` one post.

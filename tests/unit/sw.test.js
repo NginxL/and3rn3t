@@ -57,8 +57,6 @@ async function dispatch(listeners, url, { method = 'GET', mode = 'cors', headers
 
 describe('service worker routing', () => {
     it.each([
-        ['the Turnstile script', 'https://challenges.cloudflare.com/turnstile/v0/api.js'],
-        ['the Worker guestbook', 'https://and3rn3t-portfolio.andernet.workers.dev/guestbook'],
         ['the Worker activity feed', 'https://and3rn3t-portfolio.andernet.workers.dev/activity'],
         ['the GitHub API', 'https://api.github.com/users/and3rn3t'],
         ['the analytics beacon', 'https://static.cloudflareinsights.com/beacon.min.js'],
@@ -91,7 +89,6 @@ describe('service worker routing', () => {
     // hit the network-first or stale-while-revalidate handlers and could be served stale
     it.each([
         ['the views API', `${ORIGIN}/api/views?page=home`],
-        ['the guestbook API', `${ORIGIN}/api/guestbook`],
         ['the OpenAPI document', `${ORIGIN}/api/openapi.json`],
         ['the MCP endpoint', `${ORIGIN}/mcp`],
         ['an agent-discovery document', `${ORIGIN}/.well-known/api-catalog`],

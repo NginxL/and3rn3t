@@ -1,7 +1,7 @@
 /**
  * Shared client-side configuration.
  *
- * WORKER_BASE is where the dynamic widgets (activity, views, guestbook) reach the Cloudflare
+ * WORKER_BASE is where the dynamic widgets (activity, views) reach the Cloudflare
  * Worker. On andernet.dev the Worker answers at /api on the site's own origin (the route in
  * wrangler.toml), so those requests are same-origin: no CORS preflight, no second connection.
  * Anywhere else (local dev, the github.io mirror, e2e runs, Node) it is the Worker's own

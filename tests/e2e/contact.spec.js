@@ -1,54 +1,25 @@
 /**
- * Contact tabs e2e tests
+ * Contact section e2e tests
  *
- * Covers: message/guestbook tabs (ARIA tabs pattern), lazy guestbook +
- * Turnstile loading, and old `#guestbook` links opening the guestbook tab.
+ * The guestbook (and its tabs and Turnstile captcha) was retired on 2026-12-04. What is left is
+ * the message form, shown on its own; old `#guestbook` links still land on it.
  */
 import { test, expect } from './fixtures.js';
 
-const waitForTabs = page =>
-    page.waitForFunction(() => Boolean(globalThis.appState?.managers?.contactTabs), {
-        timeout: 10000,
-    });
-
-const turnstileScripts = page =>
-    page.locator('script[src*="challenges.cloudflare.com/turnstile"]').count();
-
-test('message tab is selected by default and Turnstile is not loaded', async ({ page }) => {
+test('the message form is shown on its own, with no tabs and no captcha script', async ({
+    page,
+}) => {
     await page.goto('/');
-    await expect(page.locator('#guestbook-form button[type="submit"]')).toBeDisabled();
-    await expect(page.locator('#contact-tab-message')).toHaveAttribute('aria-selected', 'true');
     await expect(page.locator('#contact-panel-message')).toBeVisible();
-    await expect(page.locator('#contact-panel-guestbook')).toBeHidden();
-    expect(await turnstileScripts(page)).toBe(0);
+    await expect(page.locator('#contact-form')).toBeVisible();
+    await expect(page.locator('#contact [role="tablist"]')).toHaveCount(0);
+    await expect(page.locator('#guestbook-form')).toHaveCount(0);
+    await page.locator('#contact').scrollIntoViewIfNeeded();
+    expect(await page.locator('script[src*="challenges.cloudflare.com"]').count()).toBe(0);
 });
 
-test('guestbook tab shows the guestbook and loads Turnstile on demand', async ({ page }) => {
-    await page.goto('/');
-    await waitForTabs(page);
-    await page.locator('#contact-tab-guestbook').click();
-
-    await expect(page.locator('#contact-tab-guestbook')).toHaveAttribute('aria-selected', 'true');
-    await expect(page.locator('#contact-panel-guestbook')).toBeVisible();
-    await expect(page.locator('#contact-panel-message')).toBeHidden();
-    await expect.poll(() => turnstileScripts(page)).toBe(1);
-    // Submit ships disabled and is enabled once the JS handler is attached.
-    await expect(page.locator('#guestbook-form button[type="submit"]')).toBeEnabled();
-});
-
-test('arrow keys move between tabs', async ({ page }) => {
-    await page.goto('/');
-    await waitForTabs(page);
-    await page.locator('#contact-tab-message').focus();
-    await page.keyboard.press('ArrowRight');
-    await expect(page.locator('#contact-tab-guestbook')).toBeFocused();
-    await expect(page.locator('#contact-panel-guestbook')).toBeVisible();
-    await page.keyboard.press('Home');
-    await expect(page.locator('#contact-tab-message')).toBeFocused();
-    await expect(page.locator('#contact-panel-message')).toBeVisible();
-});
-
-test('#guestbook links open the guestbook tab', async ({ page }) => {
+test('an old #guestbook link lands on the message form', async ({ page }) => {
     await page.goto('/#guestbook');
-    await expect(page.locator('#contact-panel-guestbook')).toBeVisible();
+    await expect(page.locator('#guestbook')).toBeInViewport();
+    await expect(page.locator('#guestbook #contact-form')).toBeVisible();
 });

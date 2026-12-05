@@ -67,7 +67,12 @@ describe('no plain string reaches a Trusted Types sink', () => {
 
     it('looks at the files it should (a rename must not make this pass by finding nothing)', () => {
         const names = FILES.map(file => relative(ROOT, file));
-        for (const expected of ['main.js', 'sw.js', 'modules/ui.js', 'modules/guestbook.js']) {
+        for (const expected of [
+            'main.js',
+            'sw.js',
+            'modules/ui.js',
+            'modules/command-palette.js',
+        ]) {
             expect(names).toContain(expected);
         }
         expect(lines.length).toBeGreaterThan(2000);

@@ -1024,7 +1024,7 @@
   }
 
   /* ==========================================================================
-     Contact: ways to reach me directly, and a panel with the form and the guestbook
+     Contact: ways to reach me directly, and a panel with the form
      ========================================================================== */
   .contact__grid {
     display: grid;
@@ -1075,37 +1075,6 @@
     background: var(--surface-raised);
   }
 
-  .tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-6);
-    margin-bottom: var(--space-6);
-    border-bottom: var(--border-width) solid var(--border);
-  }
-
-  .tab {
-    margin-bottom: calc(var(--border-width) * -1);
-    padding: var(--space-3) 0;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    background: none;
-    color: var(--muted);
-    cursor: pointer;
-    font: inherit;
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
-    transition: color var(--dur-fast) var(--ease-out);
-  }
-
-  .tab:hover {
-    color: var(--text);
-  }
-
-  .tab[aria-selected='true'] {
-    border-bottom-color: var(--accent);
-    color: var(--text);
-  }
-
   /* Where a no-JS submit lands: Formspree redirects to #message-sent, and :target shows this */
   .notice {
     display: none;
@@ -1119,54 +1088,6 @@
 
   .notice:target {
     display: block;
-  }
-
-  .guestbook__intro {
-    margin: 0 0 var(--space-5);
-    color: var(--muted);
-  }
-
-  .guestbook__entries {
-    margin-top: var(--space-8);
-    border-top: var(--border-width) solid var(--border);
-  }
-
-  .guestbook__entry {
-    padding: var(--space-4) 0;
-    border-bottom: var(--border-width) solid var(--border);
-  }
-
-  .guestbook__entry-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-4);
-  }
-
-  .guestbook__name {
-    font-weight: var(--font-weight-semibold);
-  }
-
-  .guestbook__date {
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-medium);
-  }
-
-  .guestbook__message {
-    margin: var(--space-2) 0 0;
-    color: var(--muted);
-    line-height: var(--line-height-relaxed);
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
-  }
-
-  .guestbook__empty {
-    margin: 0;
-    padding: var(--space-4) 0;
-    color: var(--muted);
   }
 
   @media (min-width: 48rem) {
