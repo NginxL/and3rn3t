@@ -35,7 +35,7 @@ pnpm test         # unit tests plus the browser tests
 pnpm worker:dev   # run the Cloudflare Worker locally
 ```
 
-If you change a project, post or job, edit the JSON data files and run `pnpm generate:site`. The pages are generated, so don't edit the HTML by hand. [AGENTS.md](AGENTS.md) has the full set of conventions and [ROADMAP.md](ROADMAP.md) has what's planned.
+If you change a project, post or job, edit the JSON data files and run `pnpm generate:site`. The pages are generated, so don't edit the HTML by hand. [AGENTS.md](AGENTS.md) has the full set of conventions, and what's planned is in the [issues](https://github.com/and3rn3t/and3rn3t/issues).
 
 ## Featured projects
 
