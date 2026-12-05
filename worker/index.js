@@ -34,6 +34,7 @@ import { discoveryResponse } from './discovery.js';
 import { handleViewsRequest } from './engagement.js';
 import { cacheableJson, guardGet, jsonResponse } from './http.js';
 import { handleMcp } from './mcp.js';
+import { handleClientError } from './client-error.js';
 import { handleCspReport } from './csp-report.js';
 import { handlePresenceRequest } from './presence.js';
 import { runProbe } from './probe.js';
@@ -49,8 +50,9 @@ const ACTIVITY_CACHE_KEY = `https://cache.internal/activity/${GITHUB_USERNAME}`;
 
 // Routes whose requests are not written to portfolio_metrics: a data point would carry the
 // visitor's Cloudflare location and a browser/agent guess. Presence keeps nothing about who joined;
-// a policy report is recorded on its own, without either (csp-report.js).
-const UNRECORDED_ROUTES = new Set(['/presence', '/csp-report']);
+// a policy report and a script error are recorded on their own, without either (csp-report.js,
+// client-error.js).
+const UNRECORDED_ROUTES = new Set(['/presence', '/csp-report', '/client-error']);
 
 // The Durable Object class must be exported from the entry point
 export { Presence } from './presence.js';
@@ -156,6 +158,7 @@ const ROUTES = new Map([
     ['/activity', handleActivity],
     ['/presence', handlePresenceRequest],
     ['/csp-report', handleCspReport],
+    ['/client-error', handleClientError],
     ['/views', handleViewsRequest],
 ]);
 

@@ -43,6 +43,7 @@ export const STATS_FIXTURE = {
         { category: 'AI Crawler', requests: 5 },
     ],
     csp: { last7d: 0, byDirective: [], since: dayOffset(-2) },
+    clientErrors: { last7d: 0, top: [] },
     edge: { answeredAtEdge: 0.536 },
     cached: false,
 };

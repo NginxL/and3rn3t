@@ -57,6 +57,7 @@ export const QUERIES = {
     vitalsTtfb: vitalQuery('timeToFirstByteUs'),
     crawlers: `SELECT verifiedBotCategory AS category, COUNT(*) AS requests FROM events.httpRequests WHERE clientRequestHttpHost = '${SITE_HOST}' AND verifiedBotCategory != '' AND ${window(7)} GROUP BY category ORDER BY requests DESC LIMIT 10`,
     csp: `SELECT index1 AS directive, COUNT(*) AS n FROM ${DATASET} WHERE blob1 = 'csp' AND ${window(7)} GROUP BY directive ORDER BY n DESC LIMIT 30`,
+    clientErrors: `SELECT index1 AS name, blob3 AS file, COUNT(*) AS n FROM ${DATASET} WHERE blob1 = 'client-error' AND ${window(7)} GROUP BY name, file ORDER BY n DESC LIMIT 30`,
     edge: `SELECT CASE WHEN originResponseStatus = 0 THEN 'edge' ELSE 'origin' END AS served, COUNT(*) AS requests FROM events.httpRequests WHERE clientRequestHttpHost = '${SITE_HOST}' AND clientRequestPath NOT LIKE '/api/%' AND clientRequestPath NOT LIKE '/mcp%' AND requestSource = 'eyeball' AND ${window(1)} GROUP BY served LIMIT 5`,
 };
 
@@ -231,6 +232,25 @@ export function shapeCsp(rows, since) {
     };
 }
 
+/**
+ * How many script errors the site's own pages reported in 7 days (client-error.js), and the most
+ * frequent class and script pairs. A query that worked and found none is a measured 0; one that
+ * failed is null.
+ * @returns {{ last7d: number, top: { name: string, file: string, count: number }[] } | null}
+ */
+export function shapeClientErrors(rows) {
+    if (!rows) return null;
+    const top = rows.map(({ name, file, n }) => ({
+        name: String(name),
+        file: String(file),
+        count: number(n) ?? 0,
+    }));
+    return {
+        last7d: top.reduce((sum, row) => sum + row.count, 0),
+        top: top.filter(row => row.count > 0).slice(0, 5),
+    };
+}
+
 /** Of the pages and files asked for in the last day, how many were answered without asking GitHub, 0 to 1. */
 export function shapeEdge(rows) {
     if (!rows?.length) return null;
@@ -265,6 +285,7 @@ export async function buildStats(env) {
         }),
         crawlers: shapeCrawlers(r.crawlers),
         csp: shapeCsp(r.csp, env.CSP_REPORTING_SINCE),
+        clientErrors: shapeClientErrors(r.clientErrors),
         edge: shapeEdge(r.edge),
     };
 }
@@ -288,6 +309,7 @@ export function hasData(stats) {
         stats.vitals,
         stats.crawlers,
         stats.csp,
+        stats.clientErrors,
         stats.edge,
     ].some(section => section != null);
 }

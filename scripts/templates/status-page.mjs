@@ -136,6 +136,21 @@ export function renderStatusPage() {
           <ol class="rank" data-rank="csp"></ol>
         </section>
 
+        <section class="status-section" aria-labelledby="errors-title">
+          <h2 class="status-section__title" id="errors-title">Script errors</h2>
+          <p class="status-note">
+            When one of the site's own scripts throws for a visitor, the page says so: only the kind
+            of error and which script, never the message or anything about the visitor.
+          </p>
+          <dl class="stat-grid stat-grid--single">
+            <div class="stat">
+              <dt>Errors, last 7 days</dt>
+              <dd class="stat__value" data-stat="client-errors-7d">—</dd>
+            </div>
+          </dl>
+          <ol class="rank" data-rank="client-errors"></ol>
+        </section>
+
         <section class="status-section" aria-labelledby="agents-title">
           <h2 class="status-section__title" id="agents-title">Crawlers and AI agents</h2>
           <p class="status-note">

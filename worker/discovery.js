@@ -249,6 +249,26 @@ export const openApi = () => ({
                 responses: { 204: { description: 'Received (or ignored)' } },
             },
         },
+        '/client-error': {
+            post: {
+                operationId: 'reportClientError',
+                summary: "Where the site's own pages report that one of their scripts threw",
+                description:
+                    "Used by the site's pages only; not for people or agents. Always answers 204 and keeps only an error class, error or rejection, which of the site's scripts and the line, and the page path: never the message.",
+                requestBody: {
+                    content: {
+                        'text/plain': {
+                            schema: {
+                                type: 'string',
+                                description:
+                                    'JSON: { kind: "error" | "rejection", name, file, line, page }',
+                            },
+                        },
+                    },
+                },
+                responses: { 204: { description: 'Received (or ignored)' } },
+            },
+        },
         '/presence': {
             get: {
                 operationId: 'connectPresence',

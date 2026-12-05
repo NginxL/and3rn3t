@@ -79,7 +79,7 @@ function whenNear(element, task, { margin = '800px', timeout = 4000 } = {}) {
 function startFeatures(uiManager) {
     // The live numbers (the projects, experience and writing are already in the page): only
     // when the About band is close, or after a while
-    whenNear(document.getElementById('github-band'), () => uiManager.loadGitHubStats());
+    whenNear(document.getElementById('github-band'), () => uiManager?.loadGitHubStats());
 
     // The contact form. Until its script runs it is a plain POST, which works.
     whenNear(document.getElementById('contact'), () => {
@@ -344,12 +344,14 @@ async function initializeApp() {
         const initTime = performance.now() - appState.initStartTime;
         debug.log(`[App] Ready in ${initTime.toFixed(2)}ms`);
         globalThis.dispatchEvent(new CustomEvent('app:ready', { detail: { initTime } }));
-
-        startFeatures(uiManager);
     } catch (error) {
         debug.error('[App] Initialization error:', error);
         handleInitError(error);
     }
+
+    // The optional features start either way: none of them needs the UI shell except the GitHub
+    // numbers, so a shell that failed to load costs those numbers and nothing else (#406)
+    startFeatures(appState.managers.ui);
 }
 
 /**
@@ -465,14 +467,18 @@ function initMobileMenu() {
  * Setup global event handlers
  */
 function setupGlobalEvents() {
-    // Handle global errors
-    globalThis.addEventListener('error', async event => {
+    // Uncaught errors and unhandled rejections are counted on /status/ (modules/error-report.js,
+    // loaded only when one happens). Only script errors: a failed image or stylesheet also fires
+    // `error` on window in the capture phase, but never reaches this bubbling listener.
+    const report = event =>
+        import('./modules/error-report.js').then(m => m.reportError(event)).catch(() => {});
+    globalThis.addEventListener('error', event => {
         debug.error('[App] Uncaught error:', event.error);
+        report(event);
     });
-
-    // Handle unhandled promise rejections
-    globalThis.addEventListener('unhandledrejection', async event => {
+    globalThis.addEventListener('unhandledrejection', event => {
         debug.error('[App] Unhandled rejection:', event.reason);
+        report(event);
     });
 
     // Handle online/offline

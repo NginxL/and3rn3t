@@ -14,6 +14,7 @@ import {
     loadStats,
     shapeClients,
     shapeCrawlers,
+    shapeClientErrors,
     shapeCsp,
     shapeEdge,
     shapeTools,
@@ -230,6 +231,23 @@ describe('shaping', () => {
     });
 
     // 0 is a measurement ("the query ran and nothing was reported"); null is "could not be read"
+    it('shapeClientErrors is a measured zero for none, a total with the top pairs, null on failure', () => {
+        expect(shapeClientErrors(null)).toBeNull();
+        expect(shapeClientErrors([])).toEqual({ last7d: 0, top: [] });
+        expect(
+            shapeClientErrors([
+                { name: 'TypeError', file: '/modules/ui.js', n: '7' },
+                { name: 'other', file: 'unknown', n: 2 },
+            ])
+        ).toEqual({
+            last7d: 9,
+            top: [
+                { name: 'TypeError', file: '/modules/ui.js', count: 7 },
+                { name: 'other', file: 'unknown', count: 2 },
+            ],
+        });
+    });
+
     it('shapeCsp is a measured zero for no reports, a total with the busiest directives, null on failure', () => {
         expect(shapeCsp([])).toEqual({ last7d: 0, byDirective: [], since: null });
         expect(
