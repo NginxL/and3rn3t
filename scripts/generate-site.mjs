@@ -50,6 +50,7 @@ import { renderProjectPage, shareImage } from './templates/project-page.mjs';
 import { coverFiles, renderProjects, splitProjects } from './templates/projects.mjs';
 import { renderPostRows } from './templates/writing.mjs';
 import { renderYearPage } from './templates/year-page.mjs';
+import { renderChangelogFeed, renderChangelogPage } from './templates/changelog-page.mjs';
 import { reviewYears, yearCardPath, yearPath } from './templates/years.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -100,6 +101,16 @@ writeFileSync(
   renderLabPage(JSON.parse(readFileSync(join(ROOT, 'lab-data.json'), 'utf8')).experiments)
 );
 console.log('  wrote lab/index.html');
+
+// ── changelog/index.html and changelog/feed.xml (data/changelog.json, #451) ─────────────────
+{
+  const file = join(ROOT, 'data', 'changelog.json');
+  const { entries } = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { entries: [] };
+  mkdirSync(join(ROOT, 'changelog'), { recursive: true });
+  writeFileSync(join(ROOT, 'changelog', 'index.html'), renderChangelogPage(entries));
+  writeFileSync(join(ROOT, 'changelog', 'feed.xml'), renderChangelogFeed(entries));
+  console.log(`  wrote changelog/ (${entries.length} entries)`);
+}
 
 // ── feed.xml ─────────────────────────────────────────────────────────────────
 const feedItems = posts

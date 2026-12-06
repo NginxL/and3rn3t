@@ -17,10 +17,11 @@ projects/
 status/
 lab/
 year/
+changelog/
 404.html
 
-# Collected by scripts/year-review.mjs (year-review.yml)
-data/years/
+# Collected by scripts/year-review.mjs and scripts/update-changelog.mjs (CI)
+data/
 
 # Local tool caches
 .impeccable/
