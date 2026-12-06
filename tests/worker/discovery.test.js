@@ -265,26 +265,30 @@ describe('ARD manifest', () => {
     });
 });
 
-describe('the zone routes', () => {
-    const routes = [...read('wrangler.toml').matchAll(/pattern = "andernet\.dev([^"]*)"/g)].map(
-        m => m[1]
-    );
+describe("the Worker's paths (run_worker_first in wrangler.toml)", () => {
+    const toml = read('wrangler.toml');
+    const first = [
+        ...(toml.match(/run_worker_first = \[([\s\S]*?)\]/)?.[1] ?? '').matchAll(/"([^"]+)"/g),
+    ].map(m => m[1]);
+    const covered = path =>
+        first.some(route =>
+            route.endsWith('*') ? path.startsWith(route.slice(0, -1)) : path === route
+        );
 
-    // A document the Worker serves but the zone does not route to it would 404 from GitHub Pages
-    it('route every discovery document and the MCP endpoint to the Worker', () => {
-        const covered = path =>
-            routes.some(route =>
-                route.endsWith('*') ? path.startsWith(route.slice(0, -1)) : path === route
-            );
-        for (const path of [...Object.values(PATHS), '/mcp']) {
-            expect(covered(path), `${path} is not routed to the Worker`).toBe(true);
+    it('the whole site is routed to the Worker, which serves the pages as static assets', () => {
+        expect(toml).toContain('pattern = "andernet.dev/*"');
+        expect(toml).toMatch(/\[assets\][\s\S]*binding = "ASSETS"/);
+    });
+
+    // A document the Worker serves but does not run first for would be answered by the 404 page
+    it('run the Worker first for every discovery document, the MCP endpoint and the API', () => {
+        for (const path of [...Object.values(PATHS), '/mcp', '/api/health']) {
+            expect(covered(path), `${path} does not reach the Worker`).toBe(true);
         }
     });
 
     it('leave the rest of /.well-known/ (the managed security.txt) alone', () => {
-        expect(routes).not.toContain('/.well-known/*');
-        expect(
-            routes.some(route => '/.well-known/security.txt'.startsWith(route.replace(/\*$/, '')))
-        ).toBe(false);
+        expect(first).not.toContain('/.well-known/*');
+        expect(covered('/.well-known/security.txt')).toBe(false);
     });
 });

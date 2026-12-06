@@ -40,7 +40,7 @@ describe('generated files', () => {
     it('Quality and the deploy gate run the same check', () => {
         const command = /command: (?:>-\s*)?(pnpm validate && pnpm check:generated)\s*$/m;
         expect(read('.github/workflows/quality.yml')).toMatch(command);
-        expect(read('.github/workflows/pages.yml')).toMatch(command);
+        expect(read('.github/workflows/deploy-site.yml')).toMatch(command);
     });
 
     it('the data workflow stages every path the check covers (or a folder inside it)', () => {

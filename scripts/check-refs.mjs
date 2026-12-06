@@ -6,7 +6,7 @@
  * file left out of the Pages sparse checkout only shows up as a 404 in production.
  * This walks the HTML pages, feed.xml, sitemap.xml, the manifest, the service-worker precache list, CSS
  * url()s and the JS import graph, and fails if a target is missing on disk or isn't
- * matched by the publish allowlist in .github/workflows/pages.yml.
+ * matched by the publish allowlist, PUBLISHED in scripts/site-files.mjs.
  *
  * Usage: pnpm check:refs
  */
@@ -14,6 +14,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PUBLISHED } from './site-files.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => readFileSync(join(ROOT, file), 'utf8');
@@ -109,12 +110,8 @@ for (const file of scripts) {
   }
 }
 
-// Publish allowlist from the Pages workflow (gitignore-style patterns, non-cone mode).
-const patterns = [
-  ...(read('.github/workflows/pages.yml')
-    .match(/sparse-checkout: \|\n([\s\S]*?)\n\s*sparse-checkout-cone-mode/)?.[1]
-    .matchAll(/^\s+(\S+)\s*$/gm) ?? []),
-].map(m => m[1]);
+// What the site publishes (gitignore-style patterns)
+const patterns = PUBLISHED;
 
 function globToRegex(glob) {
   return glob.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*');
@@ -135,7 +132,8 @@ function isPublished(path) {
 for (const [path, from] of [...refs].sort()) {
   const where = [...from].join(', ');
   if (!existsSync(join(ROOT, path))) problems.push(`missing: ${path} (referenced by ${where})`);
-  else if (!isPublished(path)) problems.push(`not published by pages.yml: ${path} (${where})`);
+  else if (!isPublished(path))
+    problems.push(`not published (scripts/site-files.mjs): ${path} (${where})`);
 }
 
 if (problems.length) {

@@ -1,0 +1,140 @@
+name: Deploy site and Worker
+
+# The site and the Worker are one Workers deploy (#414): the pages as static assets, built by
+# `pnpm build:site` from scripts/site-files.mjs, and the Worker's code. One version, one rollback
+# (`wrangler rollback <id>`), and the CSP hashes in _headers ship with the pages they cover.
+#
+# Runs on a push to main that changes what the site publishes or what the Worker runs, and on the
+# daily data refresh (its merge is a push). pages.yml is kept, dispatch-only, as the rollback to
+# GitHub Pages for two weeks after the cut-over.
+on:
+  push:
+    branches:
+      - main
+    # tests/unit/pages-workflow.test.js keeps the first block in step with scripts/site-files.mjs
+    paths:
+      - '*.html'
+      - 'main.js'
+      - 'sw.js'
+      - 'manifest.json'
+      - 'favicon.svg'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'feed.xml'
+      - 'llms.txt'
+      - 'resume.pdf'
+      - 'CNAME'
+      - 'experience-data.json'
+      - 'github-data.json'
+      - 'posts-data.json'
+      - 'projects-data.json'
+      - 'fonts/**'
+      - 'icons/**'
+      - 'images/**'
+      - 'styles/**'
+      - 'modules/**'
+      - 'og/**'
+      - 'posts/**'
+      - 'projects/**'
+      - 'status/**'
+      - 'lab/**'
+      - 'worker/**'
+      - 'wrangler.toml'
+      - 'scripts/build-site.mjs'
+      - 'scripts/site-files.mjs'
+      - 'scripts/zone-headers.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/deploy-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never cancelled: a deploy cut off halfway is worse than one that waits. GitHub holds one pending
+# run and replaces it with the newest, so a burst of pushes still ends on the latest commit.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  # The fast checks first (about a minute): a red merge, a direct push or the nightly data refresh
+  # cannot ship stale generated files or a broken reference. E2E runs on the PR (e2e.yml).
+  verify:
+    name: Lint, unit tests, refs, generated files
+    uses: and3rn3t/.github/.github/workflows/reusable-node-verify.yml@bee3d0a11a39b66867b89dddc0306362587aa011 # v1
+    with:
+      command: pnpm validate && pnpm check:generated
+      package-manager: pnpm
+
+  deploy:
+    needs: verify
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://andernet.dev
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check that the Cloudflare secrets are set
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID must be set to deploy"
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # The deploy is tagged with the short SHA; check:worker-deployed places it in history
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Builds dist-site/ (the published files, the stamped service worker, _headers), then
+      # uploads the site and the Worker as one version tagged with the commit
+      - name: Deploy
+        run: pnpm deploy:worker
+
+      - name: Check the live site
+        run: |
+          for path in / /api/health /posts/ /status/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://andernet.dev$path")
+            echo "$path $code"
+          done
+          curl -sf -o /dev/null https://andernet.dev/ && curl -sf -o /dev/null https://andernet.dev/api/health
+          pnpm check:worker-deployed
+
+  # Audit the live site once the new build is up. Push deploys only: the daily data-refresh run
+  # changes JSON, not anything Lighthouse scores.
+  lighthouse:
+    if: github.event_name == 'push' && !cancelled() && needs.deploy.result == 'success'
+    needs: deploy
+    permissions:
+      contents: read
+    uses: and3rn3t/.github/.github/workflows/reusable-lighthouse.yml@bee3d0a11a39b66867b89dddc0306362587aa011 # v1
+    with:
+      url: https://andernet.dev
+      config-path: .lighthouserc.cjs
+
+  lighthouse-mobile:
+    if: github.event_name == 'push' && !cancelled() && needs.deploy.result == 'success'
+    needs: deploy
+    permissions:
+      contents: read
+    uses: and3rn3t/.github/.github/workflows/reusable-lighthouse.yml@bee3d0a11a39b66867b89dddc0306362587aa011 # v1
+    with:
+      url: https://andernet.dev
+      config-path: .lighthouserc.mobile.cjs

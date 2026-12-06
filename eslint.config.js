@@ -25,7 +25,14 @@ export default [
 
     // Generated output and the AssemblyScript source (not JS)
     {
-        ignores: ['dist/**', 'dist-worker/**', 'node_modules/**', 'coverage/**', 'assembly/**'],
+        ignores: [
+            'dist/**',
+            'dist-worker/**',
+            'dist-site/**',
+            'node_modules/**',
+            'coverage/**',
+            'assembly/**',
+        ],
     },
 
     // Everything defaults to modern ES modules with the base rules.
