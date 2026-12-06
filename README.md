@@ -43,12 +43,12 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 
 <!-- FEATURED-PROJECTS:START -->
 
-### 🌐 [guess](https://github.com/and3rn3t/guess)
+### 🌐 [health](https://github.com/and3rn3t/health)
 
-> Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.
+> VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).
 >
-> **Tech:** TypeScript, akinator, bayesian
-> 🔗 [Live](https://andernator.com)
+> **Tech:** TypeScript, ai, caregiver
+> 🔗 [Live](https://health.andernet.dev)
 
 ### 🐍 [minecraft](https://github.com/and3rn3t/minecraft)
 
@@ -56,12 +56,12 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 >
 > **Tech:** Python, arm64, docker
 
-### 🐍 [apple-music-dj](https://github.com/and3rn3t/apple-music-dj)
+### 🌐 [guess](https://github.com/and3rn3t/guess)
 
-> AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.
+> Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.
 >
-> **Tech:** Python, agent-skill, agent-skills
-> 🔗 [Live](https://clawhub.ai/and3rn3t/skills/apple-music-dj)
+> **Tech:** TypeScript, akinator, bayesian
+> 🔗 [Live](https://andernator.com)
 
 ### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
 
@@ -69,12 +69,12 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 >
 > **Tech:** TypeScript
 
-### 🌐 [health](https://github.com/and3rn3t/health)
+### 🐍 [apple-music-dj](https://github.com/and3rn3t/apple-music-dj)
 
-> VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).
+> AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.
 >
-> **Tech:** TypeScript, ai, caregiver
-> 🔗 [Live](https://health.andernet.dev)
+> **Tech:** Python, agent-skill, agent-skills
+> 🔗 [Live](https://clawhub.ai/and3rn3t/skills/apple-music-dj)
 
 ### 🌐 [homehub](https://github.com/and3rn3t/homehub)
 
