@@ -53,7 +53,8 @@ jobs:
         run: python3 scripts/update-github-data.py
 
       # The OG cards only depend on a few fields of the data (repo names and star/fork
-      # counts, language bytes, contribution total) plus the generator and its inputs.
+      # counts, language bytes, contribution total, each repo's language), the curated posts and
+      # projects, plus the generator and its inputs.
       # Most days none of that changes, so skip the Chromium install and rendering.
       # The hash is committed so the next run can compare against it.
       - name: Check whether OG images need regenerating
@@ -74,8 +75,13 @@ jobs:
               # below 1000, else floored to a hundred. Hash the same value, not the exact total.
               contributions: ((.contributions.total // 0) | if . < 1000 then . else (. / 100 | floor) end)
             }' github-data.json
-            cat scripts/generate-og.mjs scripts/og-card.mjs \
-                modules/utils/html.js fonts/inter-variable.woff2 fonts/jetbrains-mono-500.woff2
+            # The post and project cards (scripts/og-pages.mjs): each repo's language, and the
+            # curated files, which hold the titles, summaries and which projects have pages
+            jq -S '[.repositories[] | {name, language}] | sort_by(.name)' github-data.json
+            cat posts-data.json projects-data.json
+            cat scripts/generate-og.mjs scripts/og-card.mjs scripts/og-pages.mjs scripts/brand-mark.mjs \
+                modules/utils/projects.js modules/utils/html.js \
+                fonts/inter-variable.woff2 fonts/jetbrains-mono-500.woff2
           } | sha256sum | cut -d' ' -f1)
           if [ "$HASH" = "$(cat .github/og-inputs.sha256 2>/dev/null)" ]; then
             echo "OG inputs unchanged"

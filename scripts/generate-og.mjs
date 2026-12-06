@@ -4,7 +4,9 @@
  * Twitter/X and Facebook do not render SVG og:image URLs, so the 1200×630 card is
  * rasterized to PNG at build time and served as a static file:
  *
- *   og/default.png     — portfolio overview card (used by index.html and the post pages)
+ *   og/default.png            — portfolio overview card (the home page, and any page without its own)
+ *   og/posts/<slug>.png       — one card per post (scripts/og-pages.mjs)
+ *   og/projects/<slug>.png    — one per project page without a screenshot card of its own
  *
  * Rasterization uses Playwright's bundled Chromium (already a devDependency
  * for e2e tests) with the site's own Inter variable font, so the card matches
@@ -14,11 +16,12 @@
  * Usage: pnpm generate:og
  */
 
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
-import { renderPortfolioCard } from './og-card.mjs';
+import { renderPageCard, renderPortfolioCard } from './og-card.mjs';
+import { pageCards } from './og-pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = join(ROOT, 'og');
@@ -68,6 +71,19 @@ const page = await browser.newPage({
 
 console.log('Generating OG images...');
 await renderPng(page, renderPortfolioCard(ghData), join(OUT_DIR, 'default.png'));
+
+// One card per post and project page. A folder's cards are rewritten as a set, so a page that is
+// gone takes its card with it.
+const cards = pageCards(ROOT);
+for (const folder of ['posts', 'projects']) {
+  const dir = join(OUT_DIR, folder);
+  mkdirSync(dir, { recursive: true });
+  const wanted = new Set(cards.map(card => card.path.replace(`/og/${folder}/`, '')));
+  for (const file of readdirSync(dir)) if (!wanted.has(file)) rmSync(join(dir, file));
+}
+for (const card of cards) {
+  await renderPng(page, renderPageCard(card), join(ROOT, card.path));
+}
 
 await browser.close();
 console.log('Done.');

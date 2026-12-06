@@ -30,10 +30,11 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { escapeHtml } from '../modules/utils/html.js';
-import { projectView, selectProjects } from '../modules/utils/projects.js';
+import { projectPages, projectView, selectProjects } from '../modules/utils/projects.js';
 import { renderEducation, renderFacts, renderJobs } from './templates/experience.mjs';
 import { AUTHOR, SITE, renderAnalyticsLoader, renderHeadBlocks } from './templates/chrome.mjs';
 import { renderCover } from './templates/cover.mjs';
+import { postCardPath } from './og-pages.mjs';
 import { renderLlmsTxt } from './templates/llms.mjs';
 import { renderNotFoundPage } from './templates/not-found.mjs';
 import { renderLabPage } from './templates/lab-page.mjs';
@@ -62,7 +63,15 @@ posts.forEach((post, index) => {
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     join(dir, 'index.html'),
-    renderPostPage({ post, newer: posts[index - 1], older: posts[index + 1] })
+    renderPostPage({
+      post,
+      newer: posts[index - 1],
+      older: posts[index + 1],
+      // The post's own card once generate:og has rendered it (scripts/og-pages.mjs)
+      image: existsSync(join(ROOT, postCardPath(post.slug)))
+        ? `${SITE}${postCardPath(post.slug)}`
+        : undefined,
+    })
   );
   console.log(`  wrote posts/${post.slug}/index.html`);
 });
@@ -182,21 +191,8 @@ const views = selectProjects(
 const { lead, cards, more, counts } = renderProjects(views);
 
 // ── projects/<slug>/index.html (every curated project with a write-up) ───────────────────────
-// The projects on the home page come first, in their order, then the rest of the curated file,
-// so the previous/next links follow what a visitor has just seen.
-const repoByName = new Map(githubData.repositories.map(repo => [repo.name, repo]));
-const shown = new Set(views.map(view => view.name));
-const others = projectsData.projects
-  .filter(metadata => !shown.has(metadata.name))
-  .map(metadata =>
-    projectView(
-      repoByName.get(metadata.name) ??
-        repoByName.get(metadata.github_repo?.split('/').pop()) ??
-        null,
-      metadata
-    )
-  );
-const pageViews = [...views, ...others].filter(view => view.pageUrl);
+// In pager order (projectPages): the home page's projects first, then the rest of the curated file
+const pageViews = projectPages(projectsData, githubData);
 
 const slugs = pageViews.map(view => view.pageSlug);
 if (new Set(slugs).size !== slugs.length) {

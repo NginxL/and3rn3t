@@ -28,13 +28,13 @@ const pagerLink = (post, label) => post && { href: postPath(post), title: post.t
  * @param {{ slug: string, title: string, summary: string, date: string, tags?: string[], content: string }} args.post
  * @param {object | undefined} args.newer - the next newer post, if any
  * @param {object | undefined} args.older - the next older post, if any
+ * @param {string} [args.image] - the absolute URL of the share card; the default card without one
  * @returns {string} a complete HTML document
  */
-export function renderPostPage({ post, newer, older }) {
+export function renderPostPage({ post, newer, older, image = `${SITE}/og/default.png` }) {
   const path = postPath(post);
   const url = `${SITE}${path}`;
   const title = `${post.title} | ${AUTHOR}`;
-  const image = `${SITE}/og/default.png`;
   const tags = post.tags ?? [];
 
   const structuredData = [
