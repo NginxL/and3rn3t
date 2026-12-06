@@ -689,6 +689,28 @@ describe('the MCP server', () => {
 });
 
 describe('site data', () => {
+    it("loadJson reads the Worker's own assets when it has them, not the network", async () => {
+        // A fetch of andernet.dev from the Worker's route reaches the old Pages origin (#414)
+        const network = vi.fn();
+        vi.stubGlobal('fetch', network);
+        const ASSETS = {
+            fetch: vi.fn(async request => Response.json({ from: new URL(request.url).pathname })),
+        };
+        expect(await loadJson('/posts-data.json', { ASSETS })).toEqual({
+            from: '/posts-data.json',
+        });
+        expect(network).not.toHaveBeenCalled();
+    });
+
+    it('loadJson fetches from SITE_ORIGIN when one is set, even with the assets', async () => {
+        const network = vi.fn(async () => Response.json({ from: 'network' }));
+        vi.stubGlobal('fetch', network);
+        const ASSETS = { fetch: vi.fn() };
+        const env = { ASSETS, SITE_ORIGIN: 'https://preview.example' };
+        expect(await loadJson('/posts-data.json', env)).toEqual({ from: 'network' });
+        expect(ASSETS.fetch).not.toHaveBeenCalled();
+    });
+
     it('loadJson throws on an HTTP error, naming the file', async () => {
         vi.stubGlobal('fetch', async () => new Response('', { status: 500 }));
         await expect(loadJson('/posts-data.json')).rejects.toThrow('/posts-data.json: HTTP 500');
