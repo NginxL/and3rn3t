@@ -119,3 +119,17 @@ test.each([
 ])('routePath(%s) is %s', (input, expected) => {
     expect(routePath(input)).toBe(expected);
 });
+
+// ── /audio/* (the post readings, worker/ranges.js) ────────────────────────────
+
+test('a post reading is served from ASSETS with byte ranges', async () => {
+    const ASSETS = {
+        fetch: vi.fn(async () => new Response(new Uint8Array(50), { status: 200 })),
+    };
+    const res = await worker.fetch(
+        new Request('https://andernet.dev/audio/posts/a.mp3', { headers: { Range: 'bytes=0-9' } }),
+        { ASSETS }
+    );
+    expect(res.status).toBe(206);
+    expect(res.headers.get('Content-Range')).toBe('bytes 0-9/50');
+});
