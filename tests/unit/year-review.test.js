@@ -219,3 +219,40 @@ describe('renderYearLink', () => {
         expect(renderYearLink([])).toBe('');
     });
 });
+
+describe('what reaches the file from the API', () => {
+    it('builds addresses from the name and drops a name that is not a repository name', () => {
+        const data = graphql();
+        data.user.contributionsCollection.commitContributionsByRepository.push({
+            repository: repo('bad"name', { url: 'javascript:alert(1)' }),
+            contributions: { totalCount: 5 },
+        });
+        data.user.contributionsCollection.commitContributionsByRepository[0].repository.url =
+            'https://evil.example/';
+        const review = buildYear({
+            year: 2026,
+            data,
+            posts,
+            now: new Date('2026-12-06T00:00:00Z'),
+        });
+        const text = JSON.stringify(review);
+        expect(text).not.toContain('bad"name');
+        expect(text).not.toContain('evil.example');
+        expect(text).not.toContain('javascript:');
+        expect(review.topRepositories.find(r => r.name === 'site').url).toBe(
+            'https://github.com/and3rn3t/site'
+        );
+    });
+
+    it('turns a count that is not a whole number into 0', () => {
+        const data = graphql();
+        data.user.contributionsCollection.totalCommitContributions = '30<script>';
+        const review = buildYear({
+            year: 2026,
+            data,
+            posts,
+            now: new Date('2026-12-06T00:00:00Z'),
+        });
+        expect(review.totals.commits).toBe(0);
+    });
+});

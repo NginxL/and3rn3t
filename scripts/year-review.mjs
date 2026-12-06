@@ -14,7 +14,7 @@
  * year-review.yml runs it on 1 January for the year that just ended, and on demand.
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -46,6 +46,16 @@ const QUERY = `query ($login: String!, $from: DateTime!, $to: DateTime!, $siteQu
   }
   site: search(query: $siteQuery, type: ISSUE, first: 1) { issueCount }
 }`;
+
+// What reaches the file from the API is checked and rebuilt here, never copied through: a
+// repository name must look like one, its address is built from the name, counts are whole
+// numbers and text is cut to length.
+const REPO_NAME = /^[A-Za-z0-9._-]{1,100}$/;
+const count = value => (Number.isInteger(value) && value >= 0 ? value : 0);
+const text = (value, max) => (typeof value === 'string' ? value.slice(0, max) : '');
+const isoDay = value =>
+  /^\d{4}-\d{2}-\d{2}/.test(String(value)) ? String(value).slice(0, 10) : '';
+const repoUrl = name => `https://github.com/${LOGIN}/${name}`;
 
 /**
  * Busiest day and week, longest run of active days, and a total per month.
@@ -109,28 +119,28 @@ export function buildYear({ year, data, posts, now }) {
   const collection = data.user.contributionsCollection;
   const days = collection.contributionCalendar.weeks
     .flatMap(week => week.contributionDays)
-    .filter(day => day.date.startsWith(`${year}-`))
-    .map(day => ({ date: day.date, count: day.contributionCount }));
+    .map(day => ({ date: isoDay(day.date), count: count(day.contributionCount) }))
+    .filter(day => day.date.startsWith(`${year}-`));
 
   const repos = collection.commitContributionsByRepository
-    .filter(entry => !entry.repository.isPrivate)
+    .filter(entry => !entry.repository.isPrivate && REPO_NAME.test(entry.repository.name))
     .map(entry => ({
       name: entry.repository.name,
-      url: entry.repository.url,
-      language: entry.repository.primaryLanguage?.name ?? null,
-      commits: entry.contributions.totalCount,
+      url: repoUrl(entry.repository.name),
+      language: text(entry.repository.primaryLanguage?.name, 40) || null,
+      commits: count(entry.contributions.totalCount),
     }))
     .sort((a, b) => b.commits - a.commits || a.name.localeCompare(b.name));
 
   const started = collection.repositoryContributions.nodes
     .map(node => node.repository)
-    .filter(repo => !repo.isPrivate && !repo.isFork)
+    .filter(repo => !repo.isPrivate && !repo.isFork && REPO_NAME.test(repo.name))
     .map(repo => ({
       name: repo.name,
-      url: repo.url,
-      description: repo.description ?? '',
-      language: repo.primaryLanguage?.name ?? null,
-      created: repo.createdAt.slice(0, 10),
+      url: repoUrl(repo.name),
+      description: text(repo.description, 300),
+      language: text(repo.primaryLanguage?.name, 40) || null,
+      created: isoDay(repo.createdAt),
     }))
     .sort((a, b) => a.created.localeCompare(b.created));
 
@@ -141,11 +151,11 @@ export function buildYear({ year, data, posts, now }) {
     // The last day the numbers cover: the year's end once it is over, else the day of the run
     asOf: final ? `${year}-12-31` : now.toISOString().slice(0, 10),
     totals: {
-      contributions: collection.contributionCalendar.totalContributions,
-      commits: collection.totalCommitContributions,
-      pullRequests: collection.totalPullRequestContributions,
-      reviews: collection.totalPullRequestReviewContributions,
-      issues: collection.totalIssueContributions,
+      contributions: count(collection.contributionCalendar.totalContributions),
+      commits: count(collection.totalCommitContributions),
+      pullRequests: count(collection.totalPullRequestContributions),
+      reviews: count(collection.totalPullRequestReviewContributions),
+      issues: count(collection.totalIssueContributions),
       repositories: repos.length,
     },
     calendar: { ...summarizeCalendar(days), days },
@@ -156,8 +166,18 @@ export function buildYear({ year, data, posts, now }) {
       .filter(post => post.date.startsWith(`${year}-`))
       .sort((a, b) => a.date.localeCompare(b.date))
       .map(({ slug, title, date }) => ({ slug, title, date })),
-    site: { pullRequestsMerged: data.site.issueCount },
+    site: { pullRequestsMerged: count(data.site.issueCount) },
   };
+}
+
+/** Whether the year's file exists and says it is final (no separate exists check: no race). */
+function readFinal(file) {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8')).final === true;
+  } catch (error) {
+    if (error.code === 'ENOENT') return false;
+    throw error;
+  }
 }
 
 async function fetchYear(year, token) {
@@ -202,11 +222,7 @@ async function main() {
   if (!token) throw new Error('GITHUB_TOKEN is not set');
 
   const file = yearFile(year);
-  if (
-    existsSync(file) &&
-    JSON.parse(readFileSync(file, 'utf8')).final &&
-    !args.includes('--force')
-  ) {
+  if (readFinal(file) && !args.includes('--force')) {
     console.log(`year-review: ${year} is final already; pass --force to collect it again`);
     return;
   }
