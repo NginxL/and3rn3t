@@ -163,6 +163,27 @@
 
   <!-- Blog Posts -->
   <url>
+    <loc>https://andernet.dev/posts/drawing-a-project-card-inside-claude/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://andernet.dev/posts/asking-the-browsers-own-model-about-this-site/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://andernet.dev/posts/the-back-forward-cache-was-already-working/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://andernet.dev/posts/making-a-portfolio-agent-ready/</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>monthly</changefreq>
