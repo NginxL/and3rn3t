@@ -88,6 +88,7 @@
     />
     <link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/listen.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -179,6 +180,13 @@
             <h1 class="post-head__title">Drawing a Project Card Inside Claude with MCP Apps</h1>
             <ul class="tag-list" aria-label="Tags"><li class="tag">MCP</li><li class="tag">AI Agents</li><li class="tag">Claude</li><li class="tag">Cloudflare Workers</li></ul>
           </header>
+          <figure class="post-listen">
+            <figcaption>
+              Listen &middot; 3 min &middot; a generated reading, not my voice &middot;
+              <a class="link" href="/posts/podcast.xml">podcast feed</a>
+            </figcaption>
+            <audio controls preload="none" src="/audio/posts/drawing-a-project-card-inside-claude.mp3" aria-label="Listen to Drawing a Project Card Inside Claude with MCP Apps"></audio>
+          </figure>
           <div class="prose"><p>This site's MCP server at <code>/mcp</code> already let an assistant read my projects, posts and site stats as text. MCP Apps go one step further: a tool can come with a small interface that the client draws in the conversation. I added two. <code>show_project</code> draws a project card, and <code>show_status</code> draws the status panel with the uptime strip, Web Vitals and API latency.</p>
 
 <h3>What it took</h3>

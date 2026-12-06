@@ -126,10 +126,13 @@ const watchDownload = (show, isReady) => monitor => {
     });
 };
 
-/** Add the panel between a post's header and its text. Safe to call more than once. */
+/**
+ * Add the panel just above a post's text (after the header, and after the player when the post
+ * has a reading). Safe to call more than once.
+ */
 export function initPostTools() {
     const head = document.querySelector('.post-head');
-    const prose = document.querySelector('.post-head + .prose');
+    const prose = document.querySelector('.post-head ~ .prose');
     const hasSummarizer = 'Summarizer' in globalThis;
     const hasTranslator = 'Translator' in globalThis;
     if (!head || !prose || document.querySelector('.post-tools')) {
@@ -311,5 +314,5 @@ export function initPostTools() {
     actions.append(close);
 
     panel.append(title, note, actions, status, output);
-    head.after(panel);
+    prose.before(panel);
 }

@@ -141,6 +141,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/update-radar.mjs
 
+      # A generated reading of each post (#456), only for posts whose words changed. Does nothing
+      # until the WORKERS_AI_TOKEN secret exists (a token with Workers AI access only)
+      - name: Read new or changed posts aloud
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WORKERS_AI_TOKEN: ${{ secrets.WORKERS_AI_TOKEN }}
+        run: node scripts/render-post-audio.mjs
+
       - name: Pre-render index.html
         run: node scripts/generate-site.mjs
 
@@ -154,7 +162,7 @@ jobs:
           # Everything generate-site.mjs writes from this data, matching the generated-files check
           # in quality.yml (tests/unit/generated-files.test.js keeps the two in step)
           git add github-data.json repo-health.json lighthouse-history.json README.md og/ .github/og-inputs.sha256 \
-            posts projects status lab year changelog data/changelog.json radar data/radar.json feed.xml sitemap.xml llms.txt index.html 404.html images/projects \
+            posts projects status lab year changelog data/changelog.json radar data/radar.json audio feed.xml sitemap.xml llms.txt index.html 404.html images/projects \
             modules/wasm/hero-core.wasm
           if git diff --cached --quiet; then
             echo "No changes to GitHub data"

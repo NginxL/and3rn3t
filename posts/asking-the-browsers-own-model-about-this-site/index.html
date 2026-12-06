@@ -88,6 +88,7 @@
     />
     <link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/listen.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -179,6 +180,13 @@
             <h1 class="post-head__title">Asking the Browser&#39;s Own Model About This Site</h1>
             <ul class="tag-list" aria-label="Tags"><li class="tag">AI</li><li class="tag">Browsers</li><li class="tag">JavaScript</li><li class="tag">Experiments</li></ul>
           </header>
+          <figure class="post-listen">
+            <figcaption>
+              Listen &middot; 3 min &middot; a generated reading, not my voice &middot;
+              <a class="link" href="/posts/podcast.xml">podcast feed</a>
+            </figcaption>
+            <audio controls preload="none" src="/audio/posts/asking-the-browsers-own-model-about-this-site.mp3" aria-label="Listen to Asking the Browser&#39;s Own Model About This Site"></audio>
+          </figure>
           <div class="prose"><p>This site has a rule that no AI model runs on my servers for visitors. Some browsers now ship a model of their own, though. Chrome's Prompt API runs it on the visitor's device, so nothing leaves the machine and nothing costs me anything. That made a small experiment possible: ask the portfolio a question in plain words and let the browser's model point at the right pages.</p>
 
 <h3>The model chooses, the site speaks</h3>

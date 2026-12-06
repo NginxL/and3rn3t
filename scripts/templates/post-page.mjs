@@ -15,6 +15,7 @@ import {
   renderNav,
   renderPagerLink,
 } from './chrome.mjs';
+import { renderListen } from './podcast.mjs';
 import { longDate, minutes } from './shared.mjs';
 
 /** @param {{ slug: string }} post */
@@ -29,9 +30,10 @@ const pagerLink = (post, label) => post && { href: postPath(post), title: post.t
  * @param {object | undefined} args.newer - the next newer post, if any
  * @param {object | undefined} args.older - the next older post, if any
  * @param {string} [args.image] - the absolute URL of the share card; the default card without one
+ * @param {{ seconds: number }} [args.audio] - the post's reading (audio/posts/manifest.json), if any
  * @returns {string} a complete HTML document
  */
-export function renderPostPage({ post, newer, older, image = `${SITE}/og/default.png` }) {
+export function renderPostPage({ post, newer, older, image = `${SITE}/og/default.png`, audio }) {
   const path = postPath(post);
   const url = `${SITE}${path}`;
   const title = `${post.title} | ${AUTHOR}`;
@@ -81,6 +83,7 @@ export function renderPostPage({ post, newer, older, image = `${SITE}/og/default
     type: 'article',
     structuredData,
     extraMeta,
+    stylesheets: audio ? ['/styles/listen.css'] : [],
   })}
   <body>
     <div class="reading-progress" aria-hidden="true"></div>
@@ -109,7 +112,7 @@ export function renderPostPage({ post, newer, older, image = `${SITE}/og/default
             <ul class="tag-list" aria-label="Tags">${tags.map(tag => `<li class="tag">${esc(tag)}</li>`).join('')}</ul>`
                 : ''
             }
-          </header>
+          </header>${renderListen(post, audio)}
           <div class="prose">${post.content}</div>
         </article>${
           newer || older

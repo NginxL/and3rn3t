@@ -74,6 +74,7 @@ jobs:
             /year/
             /changelog/
             /radar/
+            /audio/
           sparse-checkout-cone-mode: false
 
       - name: Check published files

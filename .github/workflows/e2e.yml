@@ -75,6 +75,7 @@ jobs:
             year/**
             changelog/**
             radar/**
+            audio/**
             tests/e2e/**
             scripts/zone-headers.mjs
             worker/csp-report.js

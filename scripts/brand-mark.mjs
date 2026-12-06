@@ -109,4 +109,6 @@ export const PNG_FILES = {
   // iOS rounds the corners itself and wants no transparency
   'icons/apple-touch-icon.png': { palette: 'site', shape: 'square', scale: 0.86, size: 180 },
   'icons/agent-512.png': { palette: 'agent', size: 512 },
+  // Podcast directories want square art of at least 1400 px, with no transparency (#456)
+  'icons/podcast-1400.png': { palette: 'site', shape: 'square', scale: 0.72, size: 1400 },
 };

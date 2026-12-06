@@ -101,6 +101,15 @@ describe('service worker routing', () => {
         expect(fetchMock).not.toHaveBeenCalled();
     });
 
+    it('leaves the post readings to the network', async () => {
+        const { listeners, fetchMock } = loadServiceWorker();
+        const { handled } = await dispatch(listeners, `${ORIGIN}/audio/posts/a-post.mp3`, {
+            headers: { Range: 'bytes=0-' },
+        });
+        expect(handled).toBe(false);
+        expect(fetchMock).not.toHaveBeenCalled();
+    });
+
     // The agent view fetches a page's own URL with `Accept: text/markdown`; cached by URL it would
     // come back later as that page's HTML
     it.each([

@@ -51,6 +51,7 @@ import { coverFiles, renderProjects, splitProjects } from './templates/projects.
 import { renderPostRows } from './templates/writing.mjs';
 import { renderYearPage } from './templates/year-page.mjs';
 import { renderChangelogFeed, renderChangelogPage } from './templates/changelog-page.mjs';
+import { renderPodcastFeed } from './templates/podcast.mjs';
 import { renderRadarPage } from './templates/radar-page.mjs';
 import { reviewYears, yearCardPath, yearPath } from './templates/years.mjs';
 
@@ -66,7 +67,12 @@ const postUrl = post => `${SITE}/posts/${post.slug}/`;
 
 const rfc822 = dateStr => new Date(`${dateStr}T00:00:00Z`).toUTCString().replace('GMT', '+0000');
 
-// ── posts/<slug>/index.html ──────────────────────────────────────────────────
+// ── posts/<slug>/index.html and posts/podcast.xml ────────────────────────────
+// The readings scripts/render-post-audio.mjs has made (#456); a post without one has no player
+const audioManifestPath = join(ROOT, 'audio', 'posts', 'manifest.json');
+const audioManifest = existsSync(audioManifestPath)
+  ? JSON.parse(readFileSync(audioManifestPath, 'utf8'))
+  : {};
 rmSync(join(ROOT, 'posts'), { recursive: true, force: true });
 posts.forEach((post, index) => {
   const dir = join(ROOT, 'posts', post.slug);
@@ -81,10 +87,15 @@ posts.forEach((post, index) => {
       image: existsSync(join(ROOT, postCardPath(post.slug)))
         ? `${SITE}${postCardPath(post.slug)}`
         : undefined,
+      audio: audioManifest[post.slug],
     })
   );
   console.log(`  wrote posts/${post.slug}/index.html`);
 });
+writeFileSync(join(ROOT, 'posts', 'podcast.xml'), renderPodcastFeed(posts, audioManifest));
+console.log(
+  `  wrote posts/podcast.xml (${posts.filter(p => audioManifest[p.slug]).length} episodes)`
+);
 
 // ── 404.html ─────────────────────────────────────────────────────────────────
 writeFileSync(join(ROOT, '404.html'), renderNotFoundPage());

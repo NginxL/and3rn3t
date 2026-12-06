@@ -88,6 +88,7 @@
     />
     <link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/listen.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -179,6 +180,13 @@
             <h1 class="post-head__title">The Back/Forward Cache Was Already Working</h1>
             <ul class="tag-list" aria-label="Tags"><li class="tag">Performance</li><li class="tag">Browsers</li><li class="tag">JavaScript</li><li class="tag">Testing</li></ul>
           </header>
+          <figure class="post-listen">
+            <figcaption>
+              Listen &middot; 3 min &middot; a generated reading, not my voice &middot;
+              <a class="link" href="/posts/podcast.xml">podcast feed</a>
+            </figcaption>
+            <audio controls preload="none" src="/audio/posts/the-back-forward-cache-was-already-working.mp3" aria-label="Listen to The Back/Forward Cache Was Already Working"></audio>
+          </figure>
           <div class="prose"><p>Press Back and one of two things happens. Either the previous page is rebuilt from scratch, or it comes back instantly from the back/forward cache, with its scroll position and its running JavaScript intact. I set out to get this site into that cache. It turned out to be there already, and the more useful result was learning why.</p>
 
 <h3>The premise</h3>
