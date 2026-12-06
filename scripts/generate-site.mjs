@@ -32,7 +32,13 @@ import { fileURLToPath } from 'node:url';
 import { escapeHtml } from '../modules/utils/html.js';
 import { projectPages, projectView, selectProjects } from '../modules/utils/projects.js';
 import { renderEducation, renderFacts, renderJobs } from './templates/experience.mjs';
-import { AUTHOR, SITE, renderAnalyticsLoader, renderHeadBlocks } from './templates/chrome.mjs';
+import {
+  AUTHOR,
+  SITE,
+  renderAnalyticsLoader,
+  renderHeadBlocks,
+  renderYearLink,
+} from './templates/chrome.mjs';
 import { renderCover } from './templates/cover.mjs';
 import { postCardPath } from './og-pages.mjs';
 import { renderLlmsTxt } from './templates/llms.mjs';
@@ -43,6 +49,8 @@ import { renderPostPage } from './templates/post-page.mjs';
 import { renderProjectPage, shareImage } from './templates/project-page.mjs';
 import { coverFiles, renderProjects, splitProjects } from './templates/projects.mjs';
 import { renderPostRows } from './templates/writing.mjs';
+import { renderYearPage } from './templates/year-page.mjs';
+import { reviewYears, yearCardPath, yearPath } from './templates/years.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -176,7 +184,9 @@ function fillBlock(html, name, content) {
     throw new Error(`index.html is missing the ${open} / ${close} markers`);
   }
   const indent = html.slice(html.lastIndexOf('\n', from) + 1, from);
-  return `${html.slice(0, from)}${open}\n${indent}${content}\n${indent}${close}${html.slice(to + close.length)}`;
+  // An empty block keeps its two markers on adjacent lines, the way Prettier leaves them
+  const body = content ? `${indent}${content}\n` : '';
+  return `${html.slice(0, from)}${open}\n${body}${indent}${close}${html.slice(to + close.length)}`;
 }
 
 const projectsData = readJson('projects-data.json');
@@ -216,7 +226,32 @@ pageViews.forEach((view, index) => {
 });
 console.log(`  wrote ${pageViews.length} project pages`);
 
-// The sitemap's "Project Pages" block
+// ── year/<yyyy>/index.html (one per data/years/<yyyy>.json, #448) ─────────────────────────────
+const years = reviewYears(ROOT);
+{
+  const projectPagePaths = new Map(pageViews.map(view => [view.slug.toLowerCase(), view.pageUrl]));
+  rmSync(join(ROOT, 'year'), { recursive: true, force: true });
+  for (const year of years) {
+    const review = JSON.parse(readFileSync(join(ROOT, 'data', 'years', `${year}.json`), 'utf8'));
+    const dir = join(ROOT, 'year', String(year));
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(
+      join(dir, 'index.html'),
+      renderYearPage({
+        review,
+        projectPages: projectPagePaths,
+        years,
+        // The year's own card once generate:og has rendered it
+        image: existsSync(join(ROOT, yearCardPath(year)))
+          ? `${SITE}${yearCardPath(year)}`
+          : undefined,
+      })
+    );
+  }
+  console.log(`  wrote ${years.length} year pages`);
+}
+
+// The sitemap's "Project Pages" block, with the year pages after it
 {
   const sitemap = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
   const from = sitemap.indexOf('  <!-- Project Pages -->\n');
@@ -234,10 +269,21 @@ console.log(`  wrote ${pageViews.length} project pages`);
 `
     )
     .join('\n');
+  const yearEntries = years
+    .map(
+      year => `  <url>
+    <loc>${SITE}${yearPath(year)}</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+`
+    )
+    .join('\n');
   const heading = '  <!-- Project Pages -->\n';
+  const yearBlock = years.length ? `  <!-- Year in Review -->\n${yearEntries}\n` : '';
   writeFileSync(
     join(ROOT, 'sitemap.xml'),
-    `${sitemap.slice(0, from)}${heading}${entries}\n${sitemap.slice(to)}`
+    `${sitemap.slice(0, from)}${heading}${entries}\n${yearBlock}${sitemap.slice(to)}`
   );
 }
 
@@ -264,6 +310,7 @@ index = fillBlock(index, 'facts', renderFacts(experienceData.experience));
 index = fillBlock(index, 'experience', renderJobs(experienceData.experience));
 index = fillBlock(index, 'education', renderEducation(experienceData.education));
 index = fillBlock(index, 'writing', renderPostRows(posts));
+index = fillBlock(index, 'year', renderYearLink(years));
 writeFileSync(indexPath, index);
 console.log(
   `  wrote index.html (${counts.lead} lead, ${counts.cards} cards, ${counts.more} in the list, ` +

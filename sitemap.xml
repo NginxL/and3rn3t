@@ -161,6 +161,13 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- Year in Review -->
+  <url>
+    <loc>https://andernet.dev/year/2026/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
   <!-- Blog Posts -->
   <url>
     <loc>https://andernet.dev/posts/drawing-a-project-card-inside-claude/</loc>

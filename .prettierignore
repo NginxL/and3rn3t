@@ -15,7 +15,11 @@ posts/
 projects/
 status/
 lab/
+year/
 404.html
+
+# Collected by scripts/year-review.mjs (year-review.yml)
+data/years/
 
 # Local tool caches
 .impeccable/

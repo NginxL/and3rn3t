@@ -69,6 +69,7 @@ jobs:
             /projects/
             /status/
             /lab/
+            /year/
           sparse-checkout-cone-mode: false
 
       - name: Check published files

@@ -31,6 +31,15 @@ export const GENERATED = [
     test: p => p.startsWith('lab/'),
     source: '`lab-data.json` or `scripts/templates/lab-page.mjs`',
   },
+  {
+    test: p => p.startsWith('year/'),
+    source:
+      '`data/years/<yyyy>.json` (run `node scripts/year-review.mjs`) or `scripts/templates/year-page.mjs`',
+  },
+  {
+    test: p => p.startsWith('data/years/'),
+    source: '`scripts/year-review.mjs` (run it, or the year-review.yml workflow)',
+  },
   { test: p => p === 'feed.xml', source: '`posts-data.json` and `scripts/generate-site.mjs`' },
   { test: p => p === 'llms.txt', source: '`scripts/templates/llms.mjs` and the data files' },
   { test: p => p === '404.html', source: '`scripts/templates/`' },

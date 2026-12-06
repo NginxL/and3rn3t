@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
+         this must come before any other style. Keep it identical to the statement at the top of
+         styles/core.css. -->
+    <style>
+      @layer scale, reset, tokens, base, components, sections, utilities;
+      /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
+         (a unit test checks); it must be inline, see the note there. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
+    </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <title>2026 in code | Matthew Anderson</title>
+    <meta name="description" content="Matthew Anderson’s 2026 on GitHub: 4,697 contributions, 3,703 commits and 641 pull requests across 25 public repositories." />
+    <meta name="author" content="Matthew Anderson" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d0b" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://andernet.dev/year/2026/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Matthew Anderson's Blog" href="/feed.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Matthew Anderson Portfolio" />
+    <meta property="og:url" content="https://andernet.dev/year/2026/" />
+    <meta property="og:title" content="2026 in code | Matthew Anderson" />
+    <meta property="og:description" content="Matthew Anderson’s 2026 on GitHub: 4,697 contributions, 3,703 commits and 641 pull requests across 25 public repositories." />
+    <meta property="og:image" content="https://andernet.dev/og/years/2026.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="2026 in code | Matthew Anderson" />
+    <meta name="twitter:description" content="Matthew Anderson’s 2026 on GitHub: 4,697 contributions, 3,703 commits and 641 pull requests across 25 public repositories." />
+    <meta name="twitter:image" content="https://andernet.dev/og/years/2026.png" />
+
+    <!-- Names a project's image and title for the transition between its card and its page.
+         A classic script in the head: it must listen before the page first renders. -->
+    <script src="/modules/page-transitions.js"></script>
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles/core.css" />
+    <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/status.css" />
+    <link rel="stylesheet" href="/styles/year.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "2026 in code",
+  "description": "Matthew Anderson’s 2026 on GitHub: 4,697 contributions, 3,703 commits and 641 pull requests across 25 public repositories.",
+  "url": "https://andernet.dev/year/2026/",
+  "author": {
+    "@type": "Person",
+    "name": "Matthew Anderson",
+    "url": "https://andernet.dev"
+  }
+}
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <nav class="site-nav scrolled" aria-label="Main navigation">
+      <div class="wrap site-nav__inner">
+        <a href="/" class="site-nav__logo">@and3rn3t</a>
+        <div class="site-nav__actions">
+          <a class="link site-nav__back" href="/">Home</a>
+          <button
+            type="button"
+            class="icon-button"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme (T)"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#moon"></use></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main" class="article status year">
+      <div class="wrap">
+        <header class="status-head">
+          <p class="eyebrow">Year in review</p>
+          <h1 class="status-title">2026 in code</h1>
+          <p class="status-lede">
+            A year of building in public, from GitHub’s own contribution data: what I committed to,
+            what I started, and what I wrote about it. <strong>The year isn’t over:</strong> these numbers run to 6 Dec 2026.
+          </p>
+        </header>
+
+        <dl class="stat-grid">
+          <div class="stat">
+            <dt>Contributions</dt>
+            <dd class="stat__value">4,697</dd>
+          </div>
+          <div class="stat">
+            <dt>Commits</dt>
+            <dd class="stat__value">3,703</dd>
+          </div>
+          <div class="stat">
+            <dt>Pull requests</dt>
+            <dd class="stat__value">641</dd>
+            <dd class="stat__sub">13 reviews given</dd>
+          </div>
+          <div class="stat">
+            <dt>Repositories</dt>
+            <dd class="stat__value">25</dd>
+            <dd class="stat__sub">public, committed to</dd>
+          </div>
+        </dl>
+
+        <section class="status-section" aria-labelledby="calendar-title">
+          <h2 class="status-section__title" id="calendar-title">Every day of the year</h2>
+          <div class="year-cal" role="img" aria-label="A calendar of 2026: 4,697 contributions on 181 days. The totals per month follow."><span class="year-cal__day" data-level="0" style="grid-row-start: 5"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="4"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="0"></span></div>
+          <p class="year-cal__legend" aria-hidden="true">
+            Less
+            <span class="year-cal__day" data-level="0"></span><span class="year-cal__day" data-level="1"></span><span class="year-cal__day" data-level="2"></span><span class="year-cal__day" data-level="3"></span><span class="year-cal__day" data-level="4"></span>
+            More
+          </p>
+        </section>
+
+        <section class="status-section" aria-labelledby="months-title">
+          <h2 class="status-section__title" id="months-title">By month</h2>
+          <ol class="meter-list">
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">January</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 6%"></span></span>
+              <span class="meter__figure"><span class="meter__value">62</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">February</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 45%"></span></span>
+              <span class="meter__figure"><span class="meter__value">478</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">March</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 13%"></span></span>
+              <span class="meter__figure"><span class="meter__value">136</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">April</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 42%"></span></span>
+              <span class="meter__figure"><span class="meter__value">442</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">May</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 40%"></span></span>
+              <span class="meter__figure"><span class="meter__value">420</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">June</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 6%"></span></span>
+              <span class="meter__figure"><span class="meter__value">66</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">July</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 45%"></span></span>
+              <span class="meter__figure"><span class="meter__value">477</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">August</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 12%"></span></span>
+              <span class="meter__figure"><span class="meter__value">127</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">September</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 20%"></span></span>
+              <span class="meter__figure"><span class="meter__value">212</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">October</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 98%"></span></span>
+              <span class="meter__figure"><span class="meter__value">1,041</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">November</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 100%"></span></span>
+              <span class="meter__figure"><span class="meter__value">1,060</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">December</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 17%"></span></span>
+              <span class="meter__figure"><span class="meter__value">176</span></span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="status-section" aria-labelledby="highlights-title">
+          <h2 class="status-section__title" id="highlights-title">Highlights</h2>
+          <dl class="stat-grid">
+          <div class="stat">
+            <dt>Busiest day</dt>
+            <dd class="stat__value">27 Oct 2026</dd>
+            <dd class="stat__sub">253 contributions</dd>
+          </div>
+          <div class="stat">
+            <dt>Busiest week</dt>
+            <dd class="stat__value">from 5 Nov 2026</dd>
+            <dd class="stat__sub">644 contributions</dd>
+          </div>
+          <div class="stat">
+            <dt>Longest streak</dt>
+            <dd class="stat__value">22 days</dd>
+            <dd class="stat__sub">in a row with a contribution</dd>
+          </div>
+          <div class="stat">
+            <dt>Active days</dt>
+            <dd class="stat__value">181</dd>
+            <dd class="stat__sub">of 365 days</dd>
+          </div>
+        </dl>
+        </section>
+
+        <section class="status-section" aria-labelledby="repos-title">
+          <h2 class="status-section__title" id="repos-title">Most commits</h2>
+          <ol class="meter-list">
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name"><a class="link" href="/projects/guess/">guess</a></span>
+                <span class="meter__hint">TypeScript</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 100%"></span></span>
+              <span class="meter__figure"><span class="meter__value">746 commits</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name"><a class="link" href="/projects/and3rn3t/">and3rn3t</a></span>
+                <span class="meter__hint">JavaScript</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 84%"></span></span>
+              <span class="meter__figure"><span class="meter__value">628 commits</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name"><a class="link" href="/projects/weather-app/">weather-app</a></span>
+                <span class="meter__hint">Swift</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 28%"></span></span>
+              <span class="meter__figure"><span class="meter__value">210 commits</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name"><a class="link" href="https://github.com/and3rn3t/apple-shortcuts-doctor">apple-shortcuts-doctor</a></span>
+                <span class="meter__hint">TypeScript</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 27%"></span></span>
+              <span class="meter__figure"><span class="meter__value">205 commits</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name"><a class="link" href="/projects/health/">health</a></span>
+                <span class="meter__hint">TypeScript</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 26%"></span></span>
+              <span class="meter__figure"><span class="meter__value">195 commits</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name"><a class="link" href="https://github.com/and3rn3t/apple-photos-cleaner">apple-photos-cleaner</a></span>
+                <span class="meter__hint">Python</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 18%"></span></span>
+              <span class="meter__figure"><span class="meter__value">136 commits</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name"><a class="link" href="/projects/minecraft/">minecraft</a></span>
+                <span class="meter__hint">Python</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 17%"></span></span>
+              <span class="meter__figure"><span class="meter__value">125 commits</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name"><a class="link" href="/projects/net-traffic/">net-traffic</a></span>
+                <span class="meter__hint">HTML</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 16%"></span></span>
+              <span class="meter__figure"><span class="meter__value">122 commits</span></span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="status-section" aria-labelledby="languages-title">
+          <h2 class="status-section__title" id="languages-title">Languages</h2>
+          <p class="status-note">Each repository’s main language, weighted by the commits made to it.</p>
+          <ol class="meter-list">
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">TypeScript</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 100%"></span></span>
+              <span class="meter__figure"><span class="meter__value">50%</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">JavaScript</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 39%"></span></span>
+              <span class="meter__figure"><span class="meter__value">20%</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">Swift</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 26%"></span></span>
+              <span class="meter__figure"><span class="meter__value">13%</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">Python</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 22%"></span></span>
+              <span class="meter__figure"><span class="meter__value">11%</span></span>
+            </li>
+            <li class="meter">
+              <span class="meter__label">
+                <span class="meter__name">HTML</span>
+              </span>
+              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: 10%"></span></span>
+              <span class="meter__figure"><span class="meter__value">5%</span></span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="status-section" aria-labelledby="started-title">
+          <h2 class="status-section__title" id="started-title">Started in 2026</h2>
+          <p class="status-note">25 new public repositories, oldest first.</p>
+          <ul class="year-started">
+            <li><a class="link" href="https://github.com/and3rn3t/sky">sky</a> <span class="year-started__desc">A personalized celestial-event discovery platform — location-aware night-sky alerts (Spark template, early stage).</span></li>
+            <li><a class="link" href="https://github.com/and3rn3t/family">family</a> <span class="year-started__desc">Family Organizer — chore/schedule kiosk app for Raspberry Pi 4B.</span></li>
+            <li><a class="link" href="https://github.com/and3rn3t/posture">posture</a> <span class="year-started__desc">Posture tracking app — Spark template starter (early stage).</span></li>
+            <li><a class="link" href="https://github.com/and3rn3t/r-data">r-data</a></li>
+            <li><a class="link" href="/projects/huggingface/">huggingface</a> <span class="year-started__desc">Overview and sandbox for Hugging Face AI API</span></li>
+            <li><a class="link" href="/projects/weather-app/">weather-app</a> <span class="year-started__desc">Feature-rich SwiftUI weather app for iOS 26 (Liquid Glass) with an Android companion. Open-Meteo forecasts, NWS alerts, RainViewer radar, widgets, SwiftData favorites.</span></li>
+            <li><a class="link" href="https://github.com/and3rn3t/Andernet-Posture">Andernet-Posture</a></li>
+            <li><a class="link" href="https://github.com/and3rn3t/Printer">Printer</a></li>
+            <li><a class="link" href="https://github.com/and3rn3t/jonah">jonah</a> <span class="year-started__desc">Personal portfolio for Jonah (GitHub Spark template).</span></li>
+            <li><a class="link" href="https://github.com/and3rn3t/flipper">flipper</a> <span class="year-started__desc">Flipper Zero Lab — interactive experimentation dashboard, no hardware required.</span></li>
+            <li><a class="link" href="https://github.com/and3rn3t/homekit-automator">homekit-automator</a> <span class="year-started__desc">HomeKit automation tool; nested Xcode project with a Homebrew Formula.</span></li>
+            <li><a class="link" href="https://github.com/and3rn3t/reddit">reddit</a> <span class="year-started__desc">Daily-briefing experiment — a Claude skill combining trending Reddit posts and news headlines into a scannable daily digest.</span></li>
+            <li><a class="link" href="/projects/apple-music-dj/">apple-music-dj</a> <span class="year-started__desc">AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.</span></li>
+            <li><a class="link" href="https://github.com/and3rn3t/apple-photos-cleaner">apple-photos-cleaner</a> <span class="year-started__desc">OpenClaw skill for Apple Photos library cleanup, analysis, duplicate detection, and timeline recaps. Pure Python, no API tokens needed.</span></li>
+            <li><a class="link" href="/projects/remote/">remote</a> <span class="year-started__desc">Building a Denon AVR remote to tinker with Denon API</span></li>
+            <li><a class="link" href="https://github.com/and3rn3t/docker-playground">docker-playground</a> <span class="year-started__desc">Learning more about docker with the Docker API and a sandbox env</span></li>
+            <li><a class="link" href="https://github.com/and3rn3t/test-project">test-project</a> <span class="year-started__desc">Template test bed that mirrors the ai-template-repo structure.</span></li>
+            <li><a class="link" href="https://github.com/and3rn3t/ai-template-repo">ai-template-repo</a> <span class="year-started__desc">Canonical AI-assisted dev template (CLAUDE.md, AGENTS.md, Copilot/Cursor configs) — baseline for new repos.</span></li>
+            <li><a class="link" href="/projects/guess/">guess</a> <span class="year-started__desc">Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.</span></li>
+            <li><a class="link" href="https://github.com/and3rn3t/amiibo">amiibo</a> <span class="year-started__desc">Import amiibo metadata and export Flipper-friendly files.</span></li>
+            <li><a class="link" href="https://github.com/and3rn3t/.github">.github</a></li>
+            <li><a class="link" href="https://github.com/and3rn3t/eslint-config">eslint-config</a> <span class="year-started__desc">Shared ESLint 9 flat config for and3rn3t React + TypeScript repos (ESLint 10 pending upstream plugin support).</span></li>
+            <li><a class="link" href="https://github.com/and3rn3t/workspace-tools">workspace-tools</a> <span class="year-started__desc">Matt&#39;s GitHub workspace index — shared conventions, baseline tooling, and cross-repo consistency scripts for and3rn3t repos.</span></li>
+            <li><a class="link" href="/projects/fastlane/">fastlane</a> <span class="year-started__desc">A recreation of the 90s SIERRA game &quot;Jones in the Fast Lane&quot; - modernized.</span></li>
+            <li><a class="link" href="https://github.com/and3rn3t/apple-shortcuts-doctor">apple-shortcuts-doctor</a> <span class="year-started__desc">Static inspector for Apple Shortcuts exports: what a Shortcut does, what data it could expose, and what might break, without running it.</span></li>
+          </ul>
+        </section>
+
+        <section class="status-section" aria-labelledby="posts-title">
+          <h2 class="status-section__title" id="posts-title">Written in 2026</h2>
+          <ul class="year-posts">
+            <li><a class="link" href="/posts/local-first-iot-dashboard/">Building a Local-First IoT Dashboard Without the Cloud</a> <span class="year-posts__date">3 Apr 2026</span></li>
+            <li><a class="link" href="/posts/lidar-gait-analysis-iphone/">On-Device Gait Analysis with iPhone LiDAR and HealthKit</a> <span class="year-posts__date">12 May 2026</span></li>
+            <li><a class="link" href="/posts/how-this-site-works/">How This Site Works: Vanilla JS, WebAssembly, and a Cloudflare Worker</a> <span class="year-posts__date">12 Jul 2026</span></li>
+            <li><a class="link" href="/posts/making-a-portfolio-agent-ready/">Making a Portfolio Agent-Ready: llms.txt, MCP and WebMCP</a> <span class="year-posts__date">13 Nov 2026</span></li>
+            <li><a class="link" href="/posts/drawing-a-project-card-inside-claude/">Drawing a Project Card Inside Claude with MCP Apps</a> <span class="year-posts__date">6 Dec 2026</span></li>
+            <li><a class="link" href="/posts/asking-the-browsers-own-model-about-this-site/">Asking the Browser&#39;s Own Model About This Site</a> <span class="year-posts__date">6 Dec 2026</span></li>
+            <li><a class="link" href="/posts/the-back-forward-cache-was-already-working/">The Back/Forward Cache Was Already Working</a> <span class="year-posts__date">6 Dec 2026</span></li>
+          </ul>
+        </section>
+
+        <section class="status-section" aria-labelledby="site-title">
+          <h2 class="status-section__title" id="site-title">This site</h2>
+          <p class="status-note">
+            325 pull requests merged into
+            <a class="link" href="https://github.com/and3rn3t/and3rn3t">the site’s own repository</a> in 2026.
+            The <a class="link" href="/status/">status page</a> has how it is running today.
+          </p>
+        </section>
+
+        <p class="status-note year-source">
+          Public repositories only. The numbers come from GitHub’s contribution data, collected by a
+          <a class="link" href="https://github.com/and3rn3t/and3rn3t/blob/main/.github/workflows/year-review.yml">scheduled workflow</a>.
+        </p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p class="site-footer__note">Matthew Anderson &middot; <a class="link" href="/">andernet.dev</a></p>
+        <ul class="site-footer__links">
+          <li>
+            <span class="site-footer__views" data-edge-widget hidden>
+              <a class="link" href="/status/" data-edge-receipt></a>
+              <span data-presence hidden></span>
+            </span>
+          </li>
+          <li><a class="link" href="/status/">Status</a></li>
+          <li><a class="link" href="/year/2026/">2026 in review</a></li>
+          <li><a class="link" href="/#projects">All projects</a></li>
+          <li>
+            <a class="link" href="https://github.com/and3rn3t/and3rn3t" target="_blank" rel="noopener noreferrer">Source</a>
+          </li>
+          <li><a class="link" href="/feed.xml">RSS</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script type="module" src="/modules/post-page.js"></script>
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "883fb1c6a2c744d4b745475d92f474bf"}'
+    ></script>
+  </body>
+</html>
