@@ -140,3 +140,19 @@ describe('service worker routing', () => {
         expect(handled).toBe(false);
     });
 });
+
+describe('the precached pages', () => {
+    // Workers Static Assets (#414) redirects /offline.html to /offline and /index.html to /. A
+    // navigation cannot be answered with a cached redirect, so the offline page would fail.
+    const precache = source.match(/const PRECACHE_ASSETS = \[([\s\S]*?)\];/)[1];
+
+    it('are listed by their clean address, never as .html', () => {
+        expect(precache).toContain("'/offline'");
+        expect(precache).not.toMatch(/\.html'/);
+    });
+
+    it('answer offline navigations with /offline', () => {
+        expect(source).toContain("cache.match('/offline')");
+        expect(source).not.toContain("cache.match('/offline.html')");
+    });
+});

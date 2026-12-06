@@ -116,9 +116,14 @@ function button(label, onClick) {
     return node;
 }
 
-/** A `monitor` for create(): reports the model's download to `show`. */
-const watchDownload = show => monitor => {
-    monitor.addEventListener('downloadprogress', event => show(downloadLabel(event.loaded)));
+/**
+ * A `monitor` for create(): reports the model's download to `show` until `isReady()` says create()
+ * has resolved. A progress event can still arrive after that, and must not overwrite the result.
+ */
+const watchDownload = (show, isReady) => monitor => {
+    monitor.addEventListener('downloadprogress', event => {
+        if (!isReady()) show(downloadLabel(event.loaded));
+    });
 };
 
 /** Add the panel between a post's header and its text. Safe to call more than once. */
@@ -195,6 +200,7 @@ export function initPostTools() {
                 status.textContent = availability.download
                     ? 'Getting the model ready on this device…'
                     : 'Reading the post…';
+                let ready = false;
                 const summarizer = await globalThis.Summarizer.create({
                     type: 'key-points',
                     format: 'plain-text',
@@ -202,10 +208,14 @@ export function initPostTools() {
                     expectedInputLanguages: [sourceLanguage(document)],
                     outputLanguage: sourceLanguage(document),
                     sharedContext: 'A blog post by a software engineer.',
-                    monitor: watchDownload(text => {
-                        status.textContent = text;
-                    }),
+                    monitor: watchDownload(
+                        text => {
+                            status.textContent = text;
+                        },
+                        () => ready
+                    ),
                 });
+                ready = true;
                 try {
                     const text = articleText(blocks);
                     const quota = summarizer.inputQuota;
@@ -258,12 +268,17 @@ export function initPostTools() {
                 status.textContent = availability.download
                     ? 'Getting the model ready on this device…'
                     : 'Translating…';
+                let ready = false;
                 const translator = await globalThis.Translator.create({
                     ...pair,
-                    monitor: watchDownload(text => {
-                        status.textContent = text;
-                    }),
+                    monitor: watchDownload(
+                        text => {
+                            status.textContent = text;
+                        },
+                        () => ready
+                    ),
                 });
+                ready = true;
                 try {
                     const lang = select.value;
                     for (const [index, block] of blocks.entries()) {
