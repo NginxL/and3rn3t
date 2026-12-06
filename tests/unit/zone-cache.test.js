@@ -48,11 +48,14 @@ describe('the cache rule', () => {
         expect(EDGE_TTL_SECONDS).toBeLessThanOrEqual(3600);
     });
 
-    it('is a group the zone script knows how to apply, in the cache phase', () => {
+    // Retired with the move to Workers Static Assets (#414): the group stays, empty, so an apply
+    // removes the rule from the zone; cacheRules() is kept for the pages.yml rollback
+    it('is retired: the cache group asks for no rules, so an apply removes it', () => {
         expect(GROUPS.cache.kind).toBe('ruleset');
         expect(GROUPS.cache.phase).toBe('http_request_cache_settings');
         expect(Object.keys(KINDS)).toContain(GROUPS.cache.kind);
-        expect(GROUPS.cache.values()).toEqual(rules);
+        expect(GROUPS.cache.values()).toEqual({});
+        expect(mergeRules([{ ref: ref, ...rule }], GROUPS.cache.values())).toEqual([]);
     });
 
     it('is described on one line', () => {

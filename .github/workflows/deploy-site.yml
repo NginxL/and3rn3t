@@ -110,12 +110,15 @@ jobs:
 
       - name: Check the live site
         run: |
-          for path in / /api/health /posts/ /status/; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "https://andernet.dev$path")
-            echo "$path $code"
+          failed=0
+          for check in '/ 200' '/status/ 200' '/offline 200' '/api/health 200' '/nope 404'; do
+            set -- $check
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://andernet.dev$1")
+            echo "$1 $code (want $2)"
+            [ "$code" = "$2" ] || failed=1
           done
-          curl -sf -o /dev/null https://andernet.dev/ && curl -sf -o /dev/null https://andernet.dev/api/health
           pnpm check:worker-deployed
+          exit $failed
 
   # Audit the live site once the new build is up. Push deploys only: the daily data-refresh run
   # changes JSON, not anything Lighthouse scores.

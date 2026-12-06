@@ -23,8 +23,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { RULE_PREFIX, headerRules, inlineHashes } from './zone-headers.mjs';
-import { cacheRules } from './zone-cache.mjs';
+import { RULE_PREFIX, zoneHeaderRules } from './zone-headers.mjs';
 import { configRules } from './zone-config.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -68,14 +67,16 @@ export const GROUPS = {
   headers: {
     kind: 'ruleset',
     phase: 'http_response_headers_transform',
-    why: 'Send a Link header to agents, the security headers, and a report-only CSP (apex host only).',
-    values: () => headerRules(inlineHashes(ROOT)),
+    why: "The security headers on the Worker's own responses (apex host only). The Link header and the CSP ship in _headers with the pages.",
+    values: () => zoneHeaderRules(),
   },
   cache: {
     kind: 'ruleset',
     phase: 'http_request_cache_settings',
-    why: 'Cache the site at the edge for an hour (apex host only); pages.yml purges it on every deploy.',
-    values: () => cacheRules(),
+    // Retired (#414): the Worker answers in front of the cache, and each deploy is a new version,
+    // so there is nothing to cache or purge. Kept, empty, so an apply removes the old rule.
+    why: 'None: the site is Workers Static Assets, served in front of the cache (the old rule is removed).',
+    values: () => ({}),
   },
   config: {
     kind: 'ruleset',

@@ -170,7 +170,19 @@ const rule = (ref, description, expression, headers) => ({
 });
 
 /**
- * The rules, keyed by ref.
+ * What the zone still sends (#414): the security headers only, for the Worker's own responses
+ * (/api/*, /mcp), which `_headers` does not reach. The Link header and the CSP ship in
+ * `_headers` with the pages (scripts/build-site.mjs). A CSP set here would override that one,
+ * with hashes only as fresh as the last zone apply.
+ */
+export function zoneHeaderRules() {
+  return rule('security-headers', 'Security headers for the site', ON_SITE, SECURITY_HEADERS);
+}
+
+/**
+ * All the rules the zone sent while GitHub Pages served the site. Only the `pages.yml` rollback
+ * needs these again, along with the commit from before the cut-over; `_headers` is built from the
+ * same parts.
  * @param {{ scripts: string[], styles: string[] }} hashes
  */
 export function headerRules(hashes) {

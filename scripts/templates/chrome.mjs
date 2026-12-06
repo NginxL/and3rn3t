@@ -17,8 +17,8 @@ export const jsonLd = data => JSON.stringify(data, null, 2).replaceAll('<', '\\u
  * The inline blocks every page's <head> shares: index.html carries them in its gen:head and
  * gen:analytics regions (written by `pnpm generate:site`, checked by `check:generated`), and
  * renderHead() puts the same text in every generated page. The policy allows inline code by the
- * hash of its exact text, so one copy means one hash, and a change to any of these needs
- * `pnpm zone --only headers --apply` (the csp-reviewer agent says which).
+ * hash of its exact text, so one copy means one hash. The build writes the hashes into _headers
+ * (scripts/build-site.mjs), so a change ships with the next deploy.
  *
  * The text is laid out as Prettier formats index.html, at the head's indentation: keep it that
  * way, or the hash changes along with the formatting.

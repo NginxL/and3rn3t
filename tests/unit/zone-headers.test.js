@@ -27,6 +27,7 @@ import {
     buildCsp,
     cspHash,
     headerRules,
+    zoneHeaderRules,
     inlineBlocks,
     inlineHashes,
     pageFiles,
@@ -249,6 +250,17 @@ describe('the rules', () => {
         expect(describeRule(rules['andernet-security-headers'])).toMatch(
             /^when http\.host eq "andernet\.dev" -> set x-content-type-options, /
         );
+    });
+});
+
+describe('what the zone still sends (#414)', () => {
+    it('is only the security headers: the Link header and the CSP ship in _headers', () => {
+        expect(Object.keys(GROUPS.headers.values())).toEqual([`${RULE_PREFIX}security-headers`]);
+        expect(GROUPS.headers.values()).toEqual(zoneHeaderRules());
+    });
+
+    it('so the CSP has one source, the build', () => {
+        expect(JSON.stringify(GROUPS.headers.values())).not.toContain('content-security-policy');
     });
 });
 
