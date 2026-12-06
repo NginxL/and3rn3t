@@ -241,6 +241,49 @@ export function formatVital(vital, value) {
     return vital.unit === 'ms' ? formatMs(value) : String(value);
 }
 
+/** The real-browser check's pages, as the page names them (worker/browser-check.js). */
+export const BROWSER_PAGE_NAMES = { home: 'Home page', post: 'Newest post', status: 'This page' };
+/** A daily check older than this has missed a run, which is worth saying. */
+const STALE_BROWSER_CHECK_MS = 36 * 60 * 60 * 1000;
+const LCP_LIMIT_MS = VITALS.find(vital => vital.key === 'lcpMs').limit;
+const CLS_LIMIT = VITALS.find(vital => vital.key === 'cls').limit;
+
+const plural = (n, noun) => `${formatCount(n)} ${noun}${n === 1 ? '' : 's'}`;
+
+/**
+ * What went wrong on one page of the real-browser check, in words; empty when nothing did.
+ * scripts/check-browser.mjs applies the same rules before it opens an issue.
+ * @param {{ ok: boolean, csp: number, errors: number, lcpMs: number | null, cls: number | null, bfcache: boolean | null }} page
+ * @returns {string[]}
+ */
+export function browserPageProblems(page) {
+    if (!page.ok) return ['did not load'];
+    const problems = [];
+    if (page.csp > 0) problems.push(plural(page.csp, 'policy violation'));
+    if (page.errors > 0) problems.push(plural(page.errors, 'console error'));
+    if (page.lcpMs > LCP_LIMIT_MS) problems.push(`slow main content (${formatMs(page.lcpMs)})`);
+    if (page.cls > CLS_LIMIT) problems.push(`layout shift ${page.cls}`);
+    if (page.bfcache === false) problems.push('not restored from the back/forward cache');
+    return problems;
+}
+
+/**
+ * The headline of the real-browser check: passed, how many problems, or a dash, and when it ran.
+ * @param {{ at: string | null, pages: object[] } | null | undefined} check
+ * @returns {{ value: string, note: string }}
+ */
+export function browserCheckStatus(check, now = new Date()) {
+    if (!check) return { value: DASH, note: 'Not available right now.' };
+    const at = parseTime(check.at);
+    if (!at || !check.pages.length) return { value: DASH, note: 'No check in the last 7 days.' };
+    const problems = check.pages.reduce((sum, page) => sum + browserPageProblems(page).length, 0);
+    const stale = now.getTime() - at.getTime() > STALE_BROWSER_CHECK_MS;
+    return {
+        value: problems === 0 ? 'Passed' : plural(problems, 'problem'),
+        note: `${stale ? 'Last ran' : 'Ran'} ${relativeTime(at, now)}${stale ? ': a daily run was missed' : ''}`,
+    };
+}
+
 // ── Drawing ──────────────────────────────────────────────────────────────────
 
 /** @returns {HTMLElement} an element with a class and text, written as text */
@@ -391,6 +434,37 @@ function renderClientErrors(root, clientErrors) {
               }))
             : null,
         'None in the last 7 days.'
+    );
+}
+
+/** The latest real-browser check: the headline, then one row per page with its LCP. */
+function renderBrowserCheck(root, check, now) {
+    const { value, note } = browserCheckStatus(check, now);
+    setText(root, '[data-stat="browser-check"]', value);
+    setText(root, '[data-stat="browser-check-note"]', note);
+    const list = $(root, '[data-browser-check]');
+    if (!list) return;
+    list.replaceChildren(
+        ...(check?.pages ?? []).map(page => {
+            const name = BROWSER_PAGE_NAMES[page.page] ?? page.page;
+            const problems = browserPageProblems(page);
+            const restored = page.bfcache === true ? ', restored from the back/forward cache' : '';
+            const hint = problems.length
+                ? problems.join(', ')
+                : `no policy violations or console errors${restored}`;
+            if (!page.ok || page.lcpMs === null) {
+                return meterRow({ name, hint, fill: 0, figure: DASH, rating: 'over' });
+            }
+            const { fill } = rateVital(page.lcpMs, LCP_LIMIT_MS);
+            return meterRow({
+                name,
+                hint,
+                fill,
+                figure: formatMs(page.lcpMs),
+                note: `main content; layout shift ${page.cls}`,
+                rating: problems.length ? 'over' : 'good',
+            });
+        })
     );
 }
 
@@ -593,6 +667,7 @@ export function renderStatus(root, stats, now = new Date()) {
     renderEdge(root, stats.edge);
     renderCsp(root, stats.csp, now);
     renderClientErrors(root, stats.clientErrors);
+    renderBrowserCheck(root, stats.browserCheck, now);
     renderAgents(root, stats);
     const generated = parseTime(stats.generatedAt);
     setText(
@@ -611,6 +686,7 @@ const NO_STATS = {
     crawlers: null,
     csp: null,
     clientErrors: null,
+    browserCheck: null,
     edge: null,
 };
 

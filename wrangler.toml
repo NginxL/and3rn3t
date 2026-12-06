@@ -71,9 +71,14 @@ binding = "CF_VERSION"
 [analytics]
 binding = "ANALYTICS_SQL"
 
-# The uptime probe (worker/probe.js) runs every five minutes.
+# The uptime probe (worker/probe.js) runs every five minutes; the real-browser check
+# (worker/browser-check.js, BROWSER_CHECK_CRON) once a day at 06:30 UTC, before Site Check reads it.
 [triggers]
-crons = ["*/5 * * * *"]
+crons = ["*/5 * * * *", "30 6 * * *"]
+
+# Cloudflare Browser Run, for the daily real-browser check (worker/browser-check.js).
+[browser]
+binding = "BROWSER"
 
 # What the Worker reports about itself (worker/telemetry.js documents the layout). Queried
 # through the SQL API; data is kept three months.

@@ -16,6 +16,9 @@
  *   tool:    index1 tool;  blob1 "tool",    blob2 "ok" | "error";                  double1 0,      double2 ms
  *   csp:     index1 directive; blob1 "csp", blob2 blocked host or keyword, blob3 page path; double1 1
  *   probe:   index1 "home"; blob1 "probe",   blob2 "ok" | "fail";                  double1 status, double2 ms
+ *   browser: index1 "home" | "post" | "status"; blob1 "browser", blob2 "ok" | "fail", blob3 back/forward
+ *            cache "yes" | "no" | "n/a"; double1 policy violations, double2 console errors, double3 LCP ms,
+ *            double4 layout shift total (browser-check.js, once a day)
  *
  * Workers-compatible: no Node built-ins.
  */
@@ -138,6 +141,28 @@ export function recordClientError(env, { name, kind, file, line, page }) {
             indexes: [name],
             blobs: ['client-error', kind, file, page],
             doubles: [1, line],
+        });
+    } catch {
+        // Telemetry must never break a response.
+    }
+}
+
+/**
+ * One page of the daily real-browser check (browser-check.js).
+ * @param {{ METRICS?: { writeDataPoint: (point: object) => void } }} env
+ * @param {{ page: string, ok: boolean, csp: number, errors: number, lcpMs: number, cls: number,
+ *   bfcache: boolean | null }} point
+ */
+export function recordBrowserCheck(env, { page, ok, csp, errors, lcpMs, cls, bfcache }) {
+    try {
+        env.METRICS?.writeDataPoint({
+            indexes: [page],
+            blobs: [
+                'browser',
+                ok ? 'ok' : 'fail',
+                bfcache === null ? 'n/a' : bfcache ? 'yes' : 'no',
+            ],
+            doubles: [csp, errors, lcpMs, cls],
         });
     } catch {
         // Telemetry must never break a response.

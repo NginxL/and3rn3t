@@ -227,6 +227,13 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   five minutes (`worker/probe.js`, the cron in `wrangler.toml`), and has traces and Issues on. `/api/stats`
   (`worker/stats.js`, cached five minutes, fixed queries, any section `null` when it cannot be read) feeds `/status/` and
   the MCP tool `get_site_stats`. Nothing published counts visitors over time or says where they are.
+  - **Real-browser check** (`worker/browser-check.js`, #415): a second cron (06:30 UTC) opens `/`, the newest post and
+    `/status/` in real Chrome through Browser Run (the `BROWSER` binding) and writes one `browser` point per page: policy
+    violations, console errors (failed requests to other origins are left out), LCP, layout shift, and for `/` whether going
+    back restores it from the back/forward cache (`n/a` when the browser has the cache off, as Puppeteer does by default).
+    Details per page go to Workers Logs as `browser_check_page`. The check page answers its own view-count POST so it is
+    never a view. `scripts/check-browser.mjs` (Site Check, daily) opens one issue on a regression or a stopped check; its
+    rules must match `browserPageProblems` in `modules/status-page.js` (a unit test compares them).
   - **Signed agents** (`worker/web-bot-auth.js`): a request carrying a Web Bot Auth signature (RFC 9421, tag `web-bot-auth`,
     `Signature-Agent` naming the agent's key directory) is checked after the response is sent and recorded as `blob5` of its
     `request` point: `valid`, `invalid` or `unchecked` (`unsigned` for everything else; points before 2026-11 have none).

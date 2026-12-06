@@ -47,7 +47,8 @@
     "test:unit:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "test:e2e:debug": "playwright test --debug"
+    "test:e2e:debug": "playwright test --debug",
+    "check:browser": "node scripts/check-browser.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.3",
@@ -87,6 +88,7 @@
     "pnpm": ">=11.8.0"
   },
   "dependencies": {
+    "@cloudflare/puppeteer": "2.0.1",
     "@modelcontextprotocol/ext-apps": "2.0.4",
     "@modelcontextprotocol/server": "2.4.0",
     "agents": "0.34.1",

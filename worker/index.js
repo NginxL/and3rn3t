@@ -32,6 +32,7 @@
 import { pickEvent, buildActivity } from '../modules/utils/activity.js';
 import { discoveryResponse } from './discovery.js';
 import { handleViewsRequest } from './engagement.js';
+import { BROWSER_CHECK_CRON, runBrowserCheck } from './browser-check.js';
 import { cacheableJson, guardGet, jsonResponse } from './http.js';
 import { handleMcp } from './mcp.js';
 import { handleClientError } from './client-error.js';
@@ -110,7 +111,12 @@ export default {
     // The cron trigger in wrangler.toml, every five minutes: the uptime probe (probe.js), then
     // the snapshots of the two slow routes (snapshot.js). Each step has its own try, so one that
     // fails does not stop the others, and a failed refresh leaves the last good snapshot in place.
-    async scheduled(_controller, env, _ctx) {
+    async scheduled(controller, env, _ctx) {
+        // The daily real-browser check has its own cron, so it never slows the five-minute one
+        if (controller?.cron === BROWSER_CHECK_CRON) {
+            await runBrowserCheck(env);
+            return;
+        }
         await runProbe(env);
         await Promise.allSettled([refreshActivity(env), refreshStats(env)]).then(results => {
             for (const result of results) {

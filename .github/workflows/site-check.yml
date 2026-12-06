@@ -59,6 +59,24 @@ jobs:
           persist-credentials: false
       - run: node scripts/follow-ups.mjs https://andernet.dev --create
 
+  # Opens an issue when the Worker's daily real-browser check (06:30 UTC, worker/browser-check.js)
+  # found a regression or has stopped running. One at a time: nothing new while one is open.
+  browser-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          sparse-checkout: scripts/check-browser.mjs
+          persist-credentials: false
+      - run: node scripts/check-browser.mjs https://andernet.dev --create
+
   # Report only: a Worker change is merged and the deploy waits for Matt's go, so "behind" is a
   # normal state for a while. This makes it visible. The live version is tagged with the commit
   # it was deployed from (pnpm deploy:worker); full history lets the script place that tag.
