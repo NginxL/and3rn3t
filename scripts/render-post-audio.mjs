@@ -40,11 +40,22 @@ const decode = text =>
     .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(Number.parseInt(code, 16)))
     .replace(/&([a-z]+);/gi, (match, name) => ENTITIES[name.toLowerCase()] ?? match);
 
-/** Text of an HTML fragment: tags dropped, entities decoded, white space collapsed. */
-const plain = html =>
-  decode(html.replace(/<[^>]+>/g, ''))
-    .replace(/\s+/g, ' ')
-    .trim();
+/** An HTML fragment without its tags, removed until none is left (`<<b>p>` leaves no `<p>`). */
+function stripTags(html) {
+  let text = html;
+  let previous;
+  do {
+    previous = text;
+    text = text.replace(/<[^<>]*>/g, '');
+  } while (text !== previous);
+  return text;
+}
+
+/**
+ * Text of an HTML fragment: tags dropped, entities decoded, white space collapsed. The result is
+ * spoken, never put in a page, so a decoded `&lt;` may stay a `<`.
+ */
+const plain = html => decode(stripTags(html)).replace(/\s+/g, ' ').trim();
 
 /** A sentence ends with a stop, so a heading or list item does not run into what follows. */
 const sentence = text => (/[.!?:]$/.test(text) ? text : `${text}.`);
