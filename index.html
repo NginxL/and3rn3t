@@ -3,9 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- gen:head -->
     <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
          this must come before any other style. Keep it identical to the statement at the top of
-         styles/core.css and in scripts/templates/chrome.mjs. -->
+         styles/core.css. -->
     <style>
       @layer scale, reset, tokens, base, components, sections, utilities;
       /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
@@ -21,6 +22,30 @@
         }
       }
     </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <!-- /gen:head -->
     <meta
       name="description"
       content="Matthew Anderson (@and3rn3t) — Software engineer at Deere &amp; Company. Building health tech, home automation, and data projects in my spare time."
@@ -221,33 +246,6 @@
     </script>
     <title>Matthew Anderson | Software Engineer</title>
 
-    <!-- Prerender a project or post page on hover. Identical to SPECULATION_RULES in
-         scripts/templates/chrome.mjs (a unit test checks); the policy lists its hash, so
-         a change needs `pnpm zone --only headers --apply`. -->
-    <script type="speculationrules">
-      {
-        "prerender": [
-          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
-        ]
-      }
-    </script>
-
-    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
-         design tokens in styles/core.css resolve with light-dark(). With no script, the OS
-         preference applies on its own. -->
-    <script>
-      (function () {
-        var theme = null;
-        try {
-          theme = localStorage.getItem('theme');
-        } catch (e) {}
-        var dark =
-          theme === 'dark' ||
-          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      })();
-    </script>
-
     <!-- Names a project card's image and title for the transition to its page. A classic
          script in the head: it must listen before the page first renders. -->
     <script src="modules/page-transitions.js"></script>
@@ -271,8 +269,9 @@
       type="font/woff2"
       crossorigin
     />
-    <!-- Cloudflare Web Analytics, loaded after first paint. Failure is harmless. Its address goes through
-         its own Trusted Types policy (named in the CSP): an inline script cannot import html.js without delay. -->
+    <!-- Cloudflare Web Analytics, loaded after first paint (renderAnalyticsLoader in
+         scripts/templates/chrome.mjs, where the beacon token lives). -->
+    <!-- gen:analytics -->
     <script>
       setTimeout(() => {
         const script = document.createElement('script');
@@ -295,6 +294,7 @@
         document.head.appendChild(script);
       }, 500);
     </script>
+    <!-- /gen:analytics -->
 
     <!-- No preconnect for the Worker: on andernet.dev it is same-origin (/api), so the connection
          is already open. See WORKER_BASE in modules/config.js. -->
