@@ -20,6 +20,51 @@ test.describe('the status page', () => {
         await expect(page.locator('[data-rank="tools"]')).toContainText('1 failed');
     });
 
+    test('draws the Lighthouse trend from lighthouse-history.json', async ({ page }) => {
+        await page.route('**/lighthouse-history.json', route =>
+            route.fulfill({
+                json: {
+                    runs: [
+                        {
+                            date: '2026-12-01',
+                            runId: 1,
+                            sha: 'aaaaaaa',
+                            formFactor: 'desktop',
+                            performance: 99,
+                            accessibility: 100,
+                            bestPractices: 100,
+                            seo: 92,
+                            lcpMs: 700,
+                            cls: 0,
+                            tbtMs: 0,
+                        },
+                        {
+                            date: '2026-12-02',
+                            runId: 2,
+                            sha: 'bbbbbbb',
+                            formFactor: 'desktop',
+                            performance: 85,
+                            accessibility: 100,
+                            bestPractices: 100,
+                            seo: 92,
+                            lcpMs: 900,
+                            cls: 0,
+                            tbtMs: 10,
+                        },
+                    ],
+                },
+            })
+        );
+        await page.goto('/status/');
+        const box = page.locator('[data-lighthouse]');
+        await expect(box.getByRole('heading', { name: 'Desktop' })).toBeVisible();
+        await expect(box.locator('.meter')).toHaveCount(4);
+        await expect(box.locator('.meter').first()).toHaveAttribute('data-rating', 'over');
+        await expect(box.locator('.meter').first()).toContainText('Lowest 85 in the last 2 runs');
+        await expect(box).toContainText('Last run 2026-12-02 (bbbbbbb)');
+        await expect(box.getByRole('heading', { name: 'Phone' })).toHaveCount(0);
+    });
+
     test('INP, which few visits measure, shows no number rather than an invented one', async ({
         page,
     }) => {

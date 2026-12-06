@@ -191,10 +191,22 @@
         <section class="status-section" aria-labelledby="edge-title">
           <h2 class="status-section__title" id="edge-title">Served from the edge</h2>
           <p class="status-note">
-            The site is hosted on GitHub Pages. Cloudflare keeps a copy of each page for up to an
-            hour, so most requests never reach it.
+            The pages are static files that Cloudflare serves from the location nearest the visitor,
+            so most requests are answered without running any code.
           </p>
           <ul class="meter-list" data-edge></ul>
+        </section>
+
+        <section class="status-section" aria-labelledby="lighthouse-title">
+          <h2 class="status-section__title" id="lighthouse-title">Lighthouse over time</h2>
+          <p class="status-note">
+            Google's Lighthouse audits the home page after every deploy and once a week, three times
+            each; this is the middle run. The line beside each score is its recent history, oldest
+            on the left, so a slow slide shows before it fails the build's limit of 90.
+          </p>
+          <div data-lighthouse>
+            <p class="status-note" data-lighthouse-empty>Loading…</p>
+          </div>
         </section>
 
         <section class="status-section" aria-labelledby="csp-title">
