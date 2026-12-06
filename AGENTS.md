@@ -1,6 +1,6 @@
 # AGENTS.md — and3rn3t portfolio
 
-Matt's personal portfolio site. Static-first (vanilla JS `main.js` + `modules/`, `index.html`), served as raw source by GitHub Pages (no bundler), plus a Cloudflare Worker (`worker/index.js`) for the dynamic parts (API, MCP server, uptime probe, telemetry).
+Matt's personal portfolio site. Static-first (vanilla JS `main.js` + `modules/`, `index.html`), served as raw source (no bundler) by one Cloudflare Worker: the pages as Workers Static Assets, copied as-is into `dist-site/` by `pnpm build:site`, and the Worker's own code (`worker/index.js`) for the dynamic parts (API, MCP server, uptime probe, telemetry). GitHub Pages is kept as a dispatch-only rollback (`pages.yml`) for two weeks after the cut-over (#414).
 
 ## Stack
 
@@ -42,7 +42,8 @@ Matt's personal portfolio site. Static-first (vanilla JS `main.js` + `modules/`,
 - CI workflows (`.github/workflows/`):
   - `e2e.yml` (PRs only): Playwright + axe on two shards, only when a change can affect it (published files, specs, config, dependencies, or a non-site file a spec loads: `scripts/zone-headers.mjs`, `worker/csp-report.js` and the `worker/telemetry.js` it imports). A spec, or a file it imports, that pulls in a new outside file needs that file added to `E2E_PATTERNS` (`tests/unit/pages-workflow.test.js` follows imports transitively and fails otherwise). The workflow starts on every PR and filters inside (a `changes` job), so its `E2E result` job always reports: green when the tests passed or did not apply, red when they failed. Require `E2E result` on `main`, never the shard jobs (a skipped one reports nothing)
   - `quality.yml` (PRs only): `pnpm validate && pnpm check:generated` in one job. `check:generated` (`scripts/check-generated.mjs`) is the single list of generated paths, and it also rebuilds `modules/wasm/hero-core.wasm` from `assembly/hero-sim.ts` (run `pnpm build:wasm` after editing the source)
-  - `pages.yml`: a `verify` job (the same command as Quality) gates the deploy, which then publishes the allowlisted source to GitHub Pages and runs Lighthouse, desktop and mobile (push only). It triggers only on a change to a published path (`on.push.paths`, kept in step with `sparse-checkout` by `tests/unit/pages-workflow.test.js`), so worker, test, tooling and dependency merges do not redeploy or purge the cache. Add any new root asset to both lists or it 404s in production (or never deploys)
+  - `deploy-site.yml`: a `verify` job (the same command as Quality) gates the deploy, which runs `pnpm deploy:worker`: it builds `dist-site/` (the files in `PUBLISHED`, `scripts/site-files.mjs`; the service worker's build id; `_headers` with the security headers, the Link header and the CSP and its hashes) and uploads the site and the Worker as one version tagged with the commit. Then Lighthouse, desktop and mobile (push only). It triggers on a change to a published path or to the Worker, its config or the build (`on.push.paths`, kept in step with `PUBLISHED` by `tests/unit/pages-workflow.test.js`), so a merge to main deploys the Worker too. Needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Add any new root asset to `PUBLISHED` and to the trigger or it 404s in production (or never deploys)
+  - `pages.yml`: the GitHub Pages rollback, dispatch-only, with its own copy of the allowlist (the same test keeps it equal to `PUBLISHED`). Delete it and the Pages site two weeks after the cut-over
   - `lighthouse.yml`: weekly and manual Lighthouse runs. Configs: `.lighthouserc.cjs` (desktop) and `.lighthouserc.mobile.cjs`; performance is an `error` at 0.9. Measure with the build served gzipped (an uncompressed static server under-scores mobile badly).
   - `update-github-data.yml`: daily refresh of `github-data.json`, the README featured projects and the OG card (it renders only when `.github/og-inputs.sha256` changes; the card shows contributions as "4.6k", and the hash rounds the same way, so the render happens about once in four days, not daily), then dispatches `pages.yml`
   - `site-check.yml` (daily live-site checks, including the `uptime-probe` job), `snake.yml` (README snake on the `output` branch), `codeql.yml`, `gitleaks.yml`, `dependency-review.yml`, `actionlint.yml`, `consistency.yml`, `labeler.yml`, `label-sync.yml`. Release Drafter and Stale were removed (listed in `.consistency-ignore` so workspace sync does not re-create them)
@@ -54,13 +55,14 @@ pnpm install
 pnpm dev             # vite dev server (production ships raw source, there is no build)
 pnpm validate        # lint + lint:css + format:check + test:unit + check:refs + check:copy + build:worker (dry run) ← done-gate
 pnpm lint:css        # stylelint: spacing/type must use design-system tokens
-pnpm check:refs      # every file the site references exists and is in the pages.yml publish allowlist
+pnpm check:refs      # every file the site references exists and is published (PUBLISHED, scripts/site-files.mjs)
 pnpm check:copy      # copy rule: no gendered pronouns about Matt in the data files, worker text or llms.txt
 pnpm test            # unit + e2e
 pnpm test:coverage   # unit and worker coverage report (text summary + coverage/ html); a report, not a gate
 pnpm worker:dev      # wrangler dev worker/index.js
 pnpm build:worker    # wrangler deploy --dry-run
-pnpm deploy:worker   # only when asked; tags the version with the short SHA, which /api/edge then reports
+pnpm build:site      # dist-site/: what the Worker serves as static assets, with _headers
+pnpm deploy:worker   # deploy-site.yml runs it on merge; by hand only when asked. Builds the site, tags the version with the short SHA (/api/edge reports it)
 pnpm check:agent-ready # report-only scan of the live site (isitagentready.com); never fails
 pnpm check:worker-deployed # report-only: is the live Worker's tagged commit at or past the last worker/ change? (daily in site-check.yml)
 pnpm eval:ask --serve # by hand (recommended): prints a localhost page; open it in your own Chrome and click Run, to run the on-device ask over questions with known answers with your own model
@@ -83,7 +85,7 @@ pnpm zone --apply    # only when asked; `--only tls` limits it to one group
   the starred-repo list in `github-data.json`; CI fails on a diff and the daily data workflow
   re-runs it. Edit the data files or `scripts/templates/`, not the generated HTML. Only stable
   facts are baked in (the cards and project pages show no live numbers),
-  because `pages.yml` hashes every `*.html` into the service worker's cache id. The same run writes
+  because `pnpm build:site` hashes every `*.html` into the service worker's cache id. The same run writes
   `images/projects/<name>-cover-{light,dark}.svg` for projects without a screenshot. `projects/<slug>/` pages
   are pre-rendered by `scripts/templates/project-page.mjs`; the `@view-transition` opt-in must stay an inline
   `<style>` in each page's `<head>` (`VIEW_TRANSITION_CSS`, see `scripts/templates/chrome.mjs`).
@@ -152,12 +154,11 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   assurance. Check first: `curl -sI https://andernet.dev/ | grep -i report-only` must show `report-uri /api/csp-report`.
   `tests/e2e/csp-report.spec.js` puts the real policy on the local pages, so a page that breaks it fails there.
   `security-txt` publishes `/.well-known/security.txt` through Cloudflare.
-  The `cache` group (`scripts/zone-cache.mjs`) makes the site cacheable at the edge for an hour (GitHub Pages
-  sends `max-age=600` and Cloudflare does not cache HTML or JSON by default). It skips `/api/`, `/mcp`,
-  `/.well-known/` and any request with `Accept: text/markdown`. **`pages.yml` purges `andernet.dev` by hostname
-  after every deploy** (job `purge-cache`, twice, 60 s apart, using the repository secret
-  `CLOUDFLARE_PURGE_TOKEN`, a token with only Zone > Cache Purge); a new deploy path must keep that job. After a
-  deploy that did not purge, a page can be an hour old. Check with `curl -sI https://andernet.dev/ | grep cf-cache-status`.
+  The `cache` group (`scripts/zone-cache.mjs`) made the GitHub Pages origin cacheable at the edge for an hour,
+  with `pages.yml` purging the host after every deploy (`CLOUDFLARE_PURGE_TOKEN`). On Workers Static Assets the
+  Worker answers in front of the cache and each deploy is a new version, so there is nothing to purge; the
+  `cache` and `headers` groups (the headers now ship in `_headers`) retire once the cut-over has held, with a
+  zone apply on Matt's go. Until then they only matter for the `pages.yml` rollback.
   Zone tracing (Cloudflare Traces) is a dashboard toggle (Observability > Traces for the domain), not scripted:
   set the default sample rate to about 10% and add a trace rule at 100% for `/api/*` and `/mcp`.
 - **Prerender on hover**: every generated page and `index.html` carry the same inline `<script type="speculationrules">`

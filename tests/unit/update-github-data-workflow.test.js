@@ -53,7 +53,7 @@ describe('update-github-data.yml', () => {
             expect(workflow).toContain('gh pr merge "$PR" --auto --merge');
         });
 
-        it('leaves the deploy to pages.yml, which the merge starts', () => {
+        it('leaves the deploy to deploy-site.yml, which the merge starts', () => {
             // A dispatch here would deploy main before the PR has merged
             expect(workflow).not.toContain('gh workflow run');
             expect(workflow).not.toContain('actions: write');

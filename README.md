@@ -1,7 +1,7 @@
 # Hi, I'm Matt 👋
 
 [![Quality](https://github.com/and3rn3t/and3rn3t/actions/workflows/quality.yml/badge.svg?event=pull_request)](https://github.com/and3rn3t/and3rn3t/actions/workflows/quality.yml)
-[![Deploy](https://github.com/and3rn3t/and3rn3t/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/and3rn3t/and3rn3t/actions/workflows/pages.yml)
+[![Deploy](https://github.com/and3rn3t/and3rn3t/actions/workflows/deploy-site.yml/badge.svg?branch=main)](https://github.com/and3rn3t/and3rn3t/actions/workflows/deploy-site.yml)
 [![Lighthouse](https://github.com/and3rn3t/and3rn3t/actions/workflows/lighthouse.yml/badge.svg?branch=main)](https://github.com/and3rn3t/and3rn3t/actions/workflows/lighthouse.yml)
 [![CodeQL](https://github.com/and3rn3t/and3rn3t/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/and3rn3t/and3rn3t/actions/workflows/codeql.yml)
 [![MIT license](https://img.shields.io/github/license/and3rn3t/and3rn3t)](LICENSE)
@@ -16,7 +16,7 @@ I'm Matthew Anderson (@and3rn3t), a software engineer at Deere & Company. On my 
 
 This repo is both my GitHub profile and the source of that site.
 
-- **No framework.** Plain ES modules, served as-is by GitHub Pages. There's no build step.
+- **No framework.** Plain ES modules, served as-is by a Cloudflare Worker (static assets). The only "build" copies the published files and writes the headers.
 - **A WebAssembly hero.** The particle background is written in AssemblyScript and compiled to WebAssembly.
 - **A small Cloudflare Worker** handles the parts a static site can't: view counts, the recent-activity feed, the `/status/` page and a read-only MCP server for AI agents.
 - **Pre-rendered pages.** The project and post pages are generated from JSON files, so they read fine without JavaScript.

@@ -1,6 +1,17 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join, posix } from 'node:path';
+import {
+    existsSync,
+    mkdirSync,
+    mkdtempSync,
+    readdirSync,
+    readFileSync,
+    rmSync,
+    writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, posix } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { buildId } from '../../scripts/build-site.mjs';
+import { PUBLISHED, publishedGlobs } from '../../scripts/site-files.mjs';
 
 // jsdom replaces URL, so build the path with join rather than fileURLToPath(new URL(...))
 const read = file => readFileSync(join(import.meta.dirname, '..', '..', file), 'utf8');
@@ -20,35 +31,65 @@ const e2ePatterns = () =>
         .map(line => line.trim())
         .filter(Boolean);
 
-/** The sparse-checkout allowlist, rewritten as the equivalent trigger globs. */
-const publishedGlobs = () =>
+/** The rollback workflow's own copy of the allowlist (pages.yml sparse-checkout). */
+const pagesAllowlist = () =>
     (
         read('.github/workflows/pages.yml')
             .match(/sparse-checkout: \|\n([\s\S]*?)\n\s*sparse-checkout-cone-mode/)?.[1]
             .match(/^\s+\S+\s*$/gm) ?? []
-    )
-        .map(line => line.trim().replace(/^\//, ''))
-        .map(pattern => (pattern.endsWith('/') ? `${pattern}**` : pattern));
+    ).map(line => line.trim());
 
-describe('deploy trigger (pages.yml)', () => {
+describe('deploy trigger (deploy-site.yml)', () => {
+    const DEPLOY = '.github/workflows/deploy-site.yml';
+
     it('reads the publish allowlist', () => {
         expect(publishedGlobs().length).toBeGreaterThan(10);
     });
 
     // A file the site publishes but the trigger misses would merge without ever going live.
     it('deploys on a change to every published path', () => {
-        const triggers = pushPaths('.github/workflows/pages.yml');
+        const triggers = pushPaths(DEPLOY);
         for (const glob of publishedGlobs()) {
             expect(triggers, `${glob} is published but does not trigger a deploy`).toContain(glob);
         }
     });
 
-    it('re-deploys when the workflow itself changes', () => {
-        expect(pushPaths('.github/workflows/pages.yml')).toContain('.github/workflows/pages.yml');
+    // The Worker ships in the same version as the pages, so a change to it deploys too
+    it('deploys on a change to the Worker, its config, the build and the workflow itself', () => {
+        const triggers = pushPaths(DEPLOY);
+        for (const file of [
+            'worker/mcp.js',
+            'wrangler.toml',
+            'scripts/build-site.mjs',
+            'scripts/site-files.mjs',
+            'scripts/zone-headers.mjs',
+            'pnpm-lock.yaml',
+            DEPLOY,
+        ]) {
+            expect(triggeredBy(triggers, file), file).toBe(true);
+        }
     });
 
     it('gates the deploy on the fast checks', () => {
-        expect(read('.github/workflows/pages.yml')).toMatch(/deploy:\n\s+needs: verify/);
+        expect(read(DEPLOY)).toMatch(/deploy:\n\s+needs: verify/);
+    });
+
+    it('deploys with the script that builds the site first and tags the version', () => {
+        expect(read(DEPLOY)).toContain('run: pnpm deploy:worker');
+        const scripts = JSON.parse(read('package.json')).scripts;
+        expect(scripts['deploy:worker']).toMatch(/^pnpm build:site && wrangler deploy --tag /);
+    });
+});
+
+describe('rollback (pages.yml)', () => {
+    it('only runs when dispatched by hand', () => {
+        const on = read('.github/workflows/pages.yml').match(/^on:\n([\s\S]*?)\n\S/m)?.[1] ?? '';
+        expect(on.trim()).toBe('workflow_dispatch:');
+    });
+
+    // A rollback must publish the same files the Worker serves
+    it('publishes the same files as the Worker', () => {
+        expect(pagesAllowlist()).toEqual(PUBLISHED);
     });
 });
 
@@ -137,19 +178,39 @@ describe('E2E trigger (e2e.yml)', () => {
     });
 });
 
-describe('service worker build id (pages.yml)', () => {
-    const workflow = read('.github/workflows/pages.yml');
-    const hashed = workflow.match(/BUILD_ID=\$\(find[\s\S]*?cut -c1-12\)/)?.[0] ?? '';
-
-    it('finds the step that hashes the build id', () => {
-        expect(hashed).not.toBe('');
-    });
-
+describe('service worker build id (scripts/build-site.mjs)', () => {
     // sw.js serves these cache-first, under a cache named by the build id. If a changed file
     // does not change the id, returning visitors keep the old copy.
-    it.each(['fonts', 'icons', 'images'])('covers files under %s/', directory => {
-        expect(hashed).toContain(`-path './${directory}/*'`);
+    it.each([
+        'fonts/inter-variable.woff2',
+        'icons/sprite.svg',
+        'images/x.png',
+        'main.js',
+        'index.html',
+    ])('changes when %s changes', file => {
+        const root = mkdtempSync(join(tmpdir(), 'build-id-'));
+        mkdirSync(join(root, dirname(file)), { recursive: true });
+        writeFileSync(join(root, file), 'one');
+        const before = buildId(root);
+        writeFileSync(join(root, file), 'two');
+        expect(buildId(root)).not.toBe(before);
+        rmSync(root, { recursive: true, force: true });
     });
+
+    // The daily data refresh must not make every visitor re-download the site
+    it.each(['posts/x/index.html', 'og/x.png', 'github-data.json'])(
+        'stays when %s changes',
+        file => {
+            const root = mkdtempSync(join(tmpdir(), 'build-id-'));
+            mkdirSync(join(root, dirname(file)), { recursive: true });
+            writeFileSync(join(root, 'main.js'), 'code');
+            writeFileSync(join(root, file), 'one');
+            const before = buildId(root);
+            writeFileSync(join(root, file), 'two');
+            expect(buildId(root)).toBe(before);
+            rmSync(root, { recursive: true, force: true });
+        }
+    );
 
     it('serves those file types cache-first', () => {
         const sw = read('sw.js');

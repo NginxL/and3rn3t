@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { renderLlmsTxt } from '../../scripts/templates/llms.mjs';
+import { PUBLISHED } from '../../scripts/site-files.mjs';
 
 // jsdom replaces URL, so build the path with join rather than fileURLToPath(new URL(...))
 const read = file => readFileSync(join(import.meta.dirname, '..', '..', file), 'utf8');
@@ -133,8 +134,8 @@ describe('llms.txt', () => {
 });
 
 describe('what the site publishes for agents', () => {
-    it.each(['/robots.txt', '/llms.txt', '/sitemap.xml'])('pages.yml publishes %s', path => {
-        expect(read('.github/workflows/pages.yml')).toMatch(new RegExp(`^\\s+${path}$`, 'm'));
+    it.each(['/robots.txt', '/llms.txt', '/sitemap.xml'])('the site publishes %s', path => {
+        expect(PUBLISHED).toContain(path);
     });
 
     // The Markdown an agent gets follows the source, so the page must come before the dialogs

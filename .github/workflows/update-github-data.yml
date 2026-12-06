@@ -14,7 +14,7 @@ on:
 # requires the checks `verify`, `guard`, `scan` and `E2E result`, and GitHub does not start
 # workflows for anything GITHUB_TOKEN pushes or opens, so with it the PR could never turn green.
 # With the token the PR runs the same checks as any other, GitHub merges it when they pass
-# (`--auto`), and that merge is an ordinary push to main, which starts pages.yml by itself.
+# (`--auto`), and that merge is an ordinary push to main, which starts deploy-site.yml by itself.
 # The token expires: scripts/follow-ups.mjs opens an issue a month before, to renew it.
 concurrency:
   group: update-github-data

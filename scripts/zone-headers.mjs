@@ -65,8 +65,8 @@ export function inlineBlocks(html) {
 export const cspHash = text => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
 
 /**
- * The pages the site publishes: every .html file at the root (index, 404 and offline; pages.yml
- * publishes `/*.html`), and every project and post page.
+ * The pages the site publishes: every .html file at the root (index, 404 and offline; PUBLISHED in
+ * scripts/site-files.mjs lists `/*.html`), and every project and post page.
  */
 export function pageFiles(root) {
   const files = readdirSync(root)

@@ -147,7 +147,11 @@ async function route(request, env, ctx) {
     if (url.pathname === '/mcp') return serveMcp(request, env, ctx);
 
     const handler = ROUTES.get(path);
-    return handler ? handler(request, env) : new Response('Not found', { status: 404 });
+    if (handler) return handler(request, env);
+    // A path the Worker runs first for (run_worker_first in wrangler.toml) that is not one of its
+    // own is the site's file, or its 404 page
+    if (env.ASSETS) return env.ASSETS.fetch(request);
+    return new Response('Not found', { status: 404 });
 }
 
 /** The routes under /api (and at the same paths on workers.dev). Each takes (request, env). */
