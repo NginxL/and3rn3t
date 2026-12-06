@@ -38,6 +38,7 @@ on:
       - 'projects/**'
       - 'status/**'
       - 'lab/**'
+      - 'year/**'
       - 'worker/**'
       - 'wrangler.toml'
       - 'scripts/build-site.mjs'

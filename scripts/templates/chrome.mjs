@@ -5,6 +5,7 @@
 
 import { escapeHtml as esc } from '../../modules/utils/html.js';
 import { icon } from '../../modules/utils/icon.js';
+import { reviewYears, yearPath } from './years.mjs';
 
 export const SITE = 'https://andernet.dev';
 export const AUTHOR = 'Matthew Anderson';
@@ -252,8 +253,20 @@ export function renderPagerLink(link, direction) {
           </a>`;
 }
 
+/**
+ * The footer's link to the newest year-in-review page (#448), or nothing before there is one.
+ * @param {number[]} [years] - newest first
+ * @returns {string}
+ */
+export function renderYearLink(years = reviewYears()) {
+  return years.length
+    ? `<li><a class="link" href="${yearPath(years[0])}">${years[0]} in review</a></li>`
+    : '';
+}
+
 /** @returns {string} */
 export function renderFooter() {
+  const yearLink = renderYearLink();
   return `<footer class="site-footer">
       <div class="wrap site-footer__inner">
         <p class="site-footer__note">${AUTHOR} &middot; <a class="link" href="/">andernet.dev</a></p>
@@ -264,7 +277,7 @@ export function renderFooter() {
               <span data-presence hidden></span>
             </span>
           </li>
-          <li><a class="link" href="/status/">Status</a></li>
+          <li><a class="link" href="/status/">Status</a></li>${yearLink ? `\n          ${yearLink}` : ''}
           <li><a class="link" href="/#projects">All projects</a></li>
           <li>
             <a class="link" href="https://github.com/and3rn3t/and3rn3t" target="_blank" rel="noopener noreferrer">Source</a>

@@ -1,0 +1,114 @@
+name: Year in review
+
+# Collects a year of GitHub numbers into data/years/<yyyy>.json, renders /year/<yyyy>/ and its share
+# card, and opens a pull request (#448). The PR is never merged automatically: Matt reads the
+# numbers first, and the merge deploys the page like any other change.
+#
+# On 1 January it collects the year that just ended; that file is final and later runs leave it
+# alone unless `force` is set. Run it by hand at any time for a preview of the year so far (the
+# page then says which day the numbers run to), or to back-fill an earlier year.
+#
+# The branch and the PR are made with DATA_REFRESH_TOKEN, as in update-github-data.yml: GitHub
+# starts no checks for a PR that GITHUB_TOKEN opens, and main requires them.
+on:
+  schedule:
+    - cron: '0 6 1 1 *' # 1 January, 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      year:
+        description: The year to collect (defaults to this year, or last year in January)
+        required: false
+        type: string
+      force:
+        description: Collect again even if the year is final
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: year-review
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  year-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check that the token is set
+        env:
+          DATA_REFRESH_TOKEN: ${{ secrets.DATA_REFRESH_TOKEN }}
+        run: |
+          if [ -z "$DATA_REFRESH_TOKEN" ]; then
+            echo "::error::DATA_REFRESH_TOKEN is not set (see update-github-data.yml)"
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          token: ${{ secrets.DATA_REFRESH_TOKEN }}
+          ref: main
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # GITHUB_TOKEN reads public contribution data only, so a private repository's name can
+      # never reach the file (the script filters them as well).
+      - name: Collect the year
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          YEAR: ${{ inputs.year }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=()
+          [ -n "$YEAR" ] && args+=(--year "$YEAR")
+          [ "$FORCE" = "true" ] && args+=(--force)
+          node scripts/year-review.mjs "${args[@]}"
+
+      - name: Render the page
+        run: node scripts/generate-site.mjs
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Render the share cards
+        run: pnpm generate:og
+
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ secrets.DATA_REFRESH_TOKEN }}
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data/years og/ year sitemap.xml index.html \
+            posts projects status lab 404.html
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+            exit 0
+          fi
+          YEAR_DONE=$(git diff --cached --name-only -- data/years | sed -n 's#data/years/\([0-9]*\)\.json#\1#p' | head -1)
+          BRANCH="automation/year-review-${YEAR_DONE:-update}"
+          git checkout -B "$BRANCH"
+          git commit -m "feat(year): ${YEAR_DONE} in review"
+          git push --force origin "$BRANCH"
+          PR=$(gh pr list --head "$BRANCH" --base main --json number -q '.[0].number')
+          if [ -z "$PR" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "feat(year): ${YEAR_DONE} in review" \
+              --body "Collected by the Year in review workflow (#448). Check the numbers on /year/${YEAR_DONE}/, then merge to deploy it."
+          else
+            echo "Updated PR #$PR"
+          fi

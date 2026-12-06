@@ -11,6 +11,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { projectPages } from '../modules/utils/projects.js';
+import { reviewYears, yearCardPath } from './templates/years.mjs';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -59,6 +60,21 @@ export function pageCards(root) {
       title: view.displayName,
       description: view.description,
       address: `andernet.dev${view.pageUrl}`,
+    });
+  }
+  // One per year-in-review page (#448)
+  for (const year of reviewYears(root)) {
+    const review = read(`data/years/${year}.json`);
+    const { totals } = review;
+    const n = value => value.toLocaleString('en-US');
+    cards.push({
+      path: yearCardPath(year),
+      kicker: review.final
+        ? 'YEAR IN REVIEW'
+        : `YEAR IN REVIEW · TO ${cardDate(review.asOf).toUpperCase()}`,
+      title: `${year} in code`,
+      description: `${n(totals.contributions)} contributions, ${n(totals.commits)} commits and ${n(totals.pullRequests)} pull requests across ${n(totals.repositories)} public repositories.`,
+      address: `andernet.dev/year/${year}/`,
     });
   }
   return cards;

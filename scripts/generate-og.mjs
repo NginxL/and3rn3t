@@ -7,6 +7,7 @@
  *   og/default.png            — portfolio overview card (the home page, and any page without its own)
  *   og/posts/<slug>.png       — one card per post (scripts/og-pages.mjs)
  *   og/projects/<slug>.png    — one per project page without a screenshot card of its own
+ *   og/years/<yyyy>.png       — one per year-in-review page (data/years/)
  *
  * Rasterization uses Playwright's bundled Chromium (already a devDependency
  * for e2e tests) with the site's own Inter variable font, so the card matches
@@ -75,7 +76,7 @@ await renderPng(page, renderPortfolioCard(ghData), join(OUT_DIR, 'default.png'))
 // One card per post and project page. A folder's cards are rewritten as a set, so a page that is
 // gone takes its card with it.
 const cards = pageCards(ROOT);
-for (const folder of ['posts', 'projects']) {
+for (const folder of ['posts', 'projects', 'years']) {
   const dir = join(OUT_DIR, folder);
   mkdirSync(dir, { recursive: true });
   const wanted = new Set(cards.map(card => card.path.replace(`/og/${folder}/`, '')));

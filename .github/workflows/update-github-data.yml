@@ -79,7 +79,9 @@ jobs:
             # curated files, which hold the titles, summaries and which projects have pages
             jq -S '[.repositories[] | {name, language}] | sort_by(.name)' github-data.json
             cat posts-data.json projects-data.json
-            cat scripts/generate-og.mjs scripts/og-card.mjs scripts/og-pages.mjs scripts/brand-mark.mjs \
+            # The year-in-review cards (data/years/, written by year-review.yml)
+            cat data/years/*.json 2>/dev/null || true
+            cat scripts/generate-og.mjs scripts/og-card.mjs scripts/og-pages.mjs scripts/templates/years.mjs scripts/brand-mark.mjs \
                 modules/utils/projects.js modules/utils/html.js \
                 fonts/inter-variable.woff2 fonts/jetbrains-mono-500.woff2
           } | sha256sum | cut -d' ' -f1)
@@ -132,7 +134,7 @@ jobs:
           # Everything generate-site.mjs writes from this data, matching the generated-files check
           # in quality.yml (tests/unit/generated-files.test.js keeps the two in step)
           git add github-data.json README.md og/ .github/og-inputs.sha256 \
-            posts projects status lab feed.xml sitemap.xml llms.txt index.html 404.html images/projects \
+            posts projects status lab year feed.xml sitemap.xml llms.txt index.html 404.html images/projects \
             modules/wasm/hero-core.wasm
           if git diff --cached --quiet; then
             echo "No changes to GitHub data"

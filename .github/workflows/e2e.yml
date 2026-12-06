@@ -70,6 +70,7 @@ jobs:
             projects/**
             status/**
             lab/**
+            year/**
             tests/e2e/**
             scripts/zone-headers.mjs
             worker/csp-report.js
