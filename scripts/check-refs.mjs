@@ -32,6 +32,9 @@ function addRef(target, from) {
   const base = clean.startsWith('/') ? ROOT : dirname(join(ROOT, from));
   let path = relative(ROOT, resolve(base, clean.replace(/^\//, '')));
   if (clean.endsWith('/') || path === '') path = join(path, 'index.html');
+  // A clean address (/offline): both hosts serve offline.html for it
+  else if (!/\.[a-z0-9]+$/i.test(path) && existsSync(join(ROOT, `${path}.html`)))
+    path = `${path}.html`;
   if (!refs.has(path)) refs.set(path, new Set());
   refs.get(path).add(from);
 }
