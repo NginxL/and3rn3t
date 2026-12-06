@@ -61,6 +61,14 @@ export const renderMedia = (view, size, eager = false) =>
             ${renderPicture(view, 'dark', SHOT_SIZES[size], eager)}`;
 
 /** Language first, then up to three more, as neutral mono tags. */
+/**
+ * An empty line that modules/project-health.js fills from repo-health.json (#449): CI on the latest
+ * commit, the latest release and the last push. Live numbers stay out of the HTML (see the top of
+ * this file), and the line keeps its height while empty, so filling it moves nothing.
+ */
+export const renderHealthSlot = view =>
+  view.slug ? `<p class="project-health" data-health="${esc(view.slug)}"></p>` : '';
+
 const renderTags = view =>
   `<ul class="tag-list">${[view.language, ...view.secondaryTags]
     .map(tag => `<li class="tag">${esc(tag)}</li>`)
@@ -100,6 +108,7 @@ export function renderLeadCard(view) {
             ${view.category ? `<p class="eyebrow">${esc(view.category)}</p>` : ''}
             <h3 class="lead-card__title" data-vt="title">${renderTitleLink(view)}</h3>
             <p class="lead-card__desc">${esc(view.description)}</p>
+            ${renderHealthSlot(view)}
             ${firstHighlight ? `<p class="lead-card__lead">→ ${esc(firstHighlight)}</p>` : ''}
             ${renderTags(view)}
             <div class="lead-card__actions">
@@ -132,6 +141,7 @@ export function renderWorkCard(view) {
             ${view.category ? `<p class="eyebrow">${esc(view.category)}</p>` : ''}
             <h3 class="work-card__title" data-vt="title">${renderTitleLink(view)}</h3>
             <p class="work-card__desc">${esc(view.description)}</p>
+            ${renderHealthSlot(view)}
             ${renderTags(view)}
             <div class="work-card__actions">
               ${caseStudy}

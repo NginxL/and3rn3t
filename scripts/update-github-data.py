@@ -1,4 +1,4 @@
-import json, os, sys, urllib.request, urllib.error
+import json, os, sys, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timezone
 
 token = os.environ['GITHUB_TOKEN']
@@ -236,6 +236,94 @@ with open('github-data.json', 'w', encoding='utf-8') as fh:
     fh.write('\n')
 
 print(f'github-data.json written ({len(repos)} repos, lastUpdated={output["lastUpdated"]})')
+
+# ── repo-health.json (#449): CI, latest release and last push for each curated or starred repo ──
+# The project cards and pages read this small file in the browser, and the MCP project tools
+# return it. It holds no run time and no run id, so it only changes when a result changes:
+# a repo that passes every day leaves the file (and the daily commit) alone.
+print('Collecting repository health (CI and latest release)...')
+FAILING = {'failure', 'timed_out', 'startup_failure'}
+
+try:
+    with open('repo-health.json', encoding='utf-8') as fh:
+        previous_health = json.load(fh).get('repos', {})
+except (OSError, ValueError):
+    previous_health = {}
+
+try:
+    with open('projects-data.json', encoding='utf-8') as fh:
+        curated = [
+            p['github_repo'].split('/')[-1]
+            for p in json.load(fh).get('projects', [])
+            if p.get('github_repo', '').lower().startswith(f'{USERNAME}/')
+        ]
+except (OSError, ValueError):
+    curated = []
+wanted = {name.lower() for name in curated + self_starred}
+
+def ci_result(r):
+    """'passing', 'failing' or None: the CI result of the newest commit on the default branch
+    that ran any. Only push runs count (the build of the code itself; a nightly data job or a
+    weekly scan failing says nothing about it), and only that commit's, so a workflow that no
+    longer runs on push cannot hold an old failure. Cancelled and skipped runs are passed over,
+    and GitHub's own dynamic workflows (Dependabot, Pages builds) are left out."""
+    branch = urllib.parse.quote(r.get('default_branch') or 'main', safe='')
+    runs = gh_get(
+        f"{BASE}/repos/{r['full_name']}/actions/runs"
+        f"?branch={branch}&event=push&status=completed&per_page=50"
+    ).get('workflow_runs', [])
+    runs = [
+        run for run in runs
+        if not str(run.get('path', '')).startswith('dynamic/')
+        and run.get('conclusion') in FAILING | {'success'}
+    ]
+    if not runs:
+        return None, []
+    head = runs[0]['head_sha']  # the API lists the newest first
+    newest = {}
+    for run in runs:
+        if run['head_sha'] == head:
+            newest.setdefault(run['workflow_id'], run)
+    failing = sorted({run['name'] for run in newest.values() if run['conclusion'] in FAILING})
+    return ('failing' if failing else 'passing'), failing
+
+def latest_release(r):
+    try:
+        rel = gh_get(f"{BASE}/repos/{r['full_name']}/releases/latest")
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return None
+        raise
+    return {
+        'tag': rel['tag_name'],
+        'date': (rel.get('published_at') or '')[:10],
+        'url': rel['html_url'],
+    }
+
+health = {}
+for r in repos:
+    if r['name'].lower() not in wanted or r.get('fork'):
+        continue
+    before = previous_health.get(r['name'], {})
+    entry = {'pushed': (r.get('pushed_at') or '')[:10]}
+    # A failed lookup keeps the last known value, so one bad API call is not published as news
+    try:
+        entry['ci'], entry['failing'] = ci_result(r)
+    except Exception as exc:
+        print(f"  CI for {r['name']} unavailable: {exc}")
+        entry['ci'], entry['failing'] = before.get('ci'), before.get('failing', [])
+    try:
+        entry['release'] = latest_release(r)
+    except Exception as exc:
+        print(f"  release for {r['name']} unavailable: {exc}")
+        entry['release'] = before.get('release')
+    health[r['name']] = entry
+
+with open('repo-health.json', 'w', encoding='utf-8') as fh:
+    json.dump({'repos': dict(sorted(health.items()))}, fh, indent=2, ensure_ascii=False, sort_keys=True)
+    fh.write('\n')
+failing_repos = [name for name, h in health.items() if h['ci'] == 'failing']
+print(f'  repo-health.json written ({len(health)} repos, failing: {failing_repos or "none"})')
 
 print('Rendering Featured Projects section into README.md...')
 EMOJI_BY_LANGUAGE = {

@@ -545,6 +545,27 @@
     line-height: var(--line-height-normal);
   }
 
+  /* Project health (#449): keeps its height while empty, so filling it moves nothing */
+  .project-health {
+    min-block-size: 1lh;
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+  }
+
+  .project-health__ci::before {
+    content: '● ' / '';
+  }
+
+  .project-health__ci[data-ci='passing']::before {
+    color: var(--accent);
+  }
+
+  .project-health__ci[data-ci='failing'] {
+    color: var(--danger);
+  }
+
   /* --- Forms: fields, errors, status, and the busy state of a button ---------------- */
   .form {
     display: grid;

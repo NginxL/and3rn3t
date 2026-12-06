@@ -23,6 +23,7 @@ export const PUBLISHED = [
   '/github-data.json',
   '/posts-data.json',
   '/projects-data.json',
+  '/repo-health.json',
   '/fonts/',
   '/icons/',
   '/images/',

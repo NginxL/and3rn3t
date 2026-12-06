@@ -48,6 +48,10 @@ export const GENERATED = [
     source: '`scripts/generate-site.mjs` (covers for projects without a screenshot)',
   },
   {
+    test: p => p === 'repo-health.json',
+    source: '`update-github-data.yml` / `scripts/update-github-data.py` (written by CI)',
+  },
+  {
     test: p => p === 'github-data.json',
     source: '`update-github-data.yml` / `scripts/update-github-data.py` (written by CI)',
   },

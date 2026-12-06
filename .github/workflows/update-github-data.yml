@@ -133,7 +133,7 @@ jobs:
 
           # Everything generate-site.mjs writes from this data, matching the generated-files check
           # in quality.yml (tests/unit/generated-files.test.js keeps the two in step)
-          git add github-data.json README.md og/ .github/og-inputs.sha256 \
+          git add github-data.json repo-health.json README.md og/ .github/og-inputs.sha256 \
             posts projects status lab year feed.xml sitemap.xml llms.txt index.html 404.html images/projects \
             modules/wasm/hero-core.wasm
           if git diff --cached --quiet; then

@@ -43,7 +43,7 @@ Matthew Anderson's portfolio. Everything on it is public and read-only.
 Connect an MCP client to \`${SITE_ORIGIN}/mcp\` (Streamable HTTP, no authentication). Tools:
 
 - \`get_profile\`: who Matthew is, current role, links
-- \`list_projects\` (optional \`category\`, \`technology\`) and \`get_project\` (\`name\`): the projects and their write-ups
+- \`list_projects\` (optional \`category\`, \`technology\`) and \`get_project\` (\`name\`): the projects and their write-ups, each with its health (CI on the latest commit, latest release, last push)
 - \`show_project\` (\`name\`): one project as a card, in clients that display MCP Apps
 - \`show_status\`: the site's health as a panel, in clients that display MCP Apps (same data as \`get_site_stats\`)
 - \`list_experience\`: work history and education

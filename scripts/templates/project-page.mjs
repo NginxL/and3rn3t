@@ -18,7 +18,7 @@ import {
   renderNav,
   renderPagerLink,
 } from './chrome.mjs';
-import { renderMedia } from './projects.mjs';
+import { renderHealthSlot, renderMedia } from './projects.mjs';
 import { projectCardPath } from '../og-pages.mjs';
 
 /**
@@ -149,6 +149,7 @@ export function renderProjectPage({ view, prev, next, image }) {
           ${view.category ? `<p class="eyebrow">${esc(view.category)}</p>` : ''}
           <h1 class="project-head__title" data-vt="title">${esc(view.displayName)}</h1>
           <p class="project-head__lede">${esc(view.description)}</p>
+          ${renderHealthSlot(view)}
           <div class="project-head__actions">
             ${demo}
             ${source}

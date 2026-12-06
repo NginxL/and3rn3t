@@ -11,7 +11,7 @@ import {
     registerAppTool,
 } from '@modelcontextprotocol/ext-apps/server';
 import { z } from 'zod';
-import { loadProjects } from '../site-data.js';
+import { loadProjects, loadRepoHealth } from '../site-data.js';
 import { PROJECT_VIEW_HTML } from '../mcp-app-view.js';
 import {
     OUTPUT,
@@ -66,7 +66,7 @@ export function registerProjects({ server, env, registerTool }) {
         {
             title: 'Get a project',
             description:
-                'The full write-up of one project: overview, highlights, technologies, metrics where there are any, and links to the page, the source and a live demo.',
+                'The full write-up of one project: overview, highlights, technologies, metrics where there are any, links to the page, the source and a live demo, and its health (CI on the latest commit, latest release, last push).',
             outputSchema: OUTPUT.project,
             inputSchema: {
                 name: z
@@ -75,13 +75,13 @@ export function registerProjects({ server, env, registerTool }) {
             },
         },
         async ({ name }) => {
-            const projects = await loadProjects(env);
+            const [projects, health] = await Promise.all([loadProjects(env), loadRepoHealth(env)]);
             const found = findProject(projects, name);
             if (!found) {
                 const known = projects.map(({ metadata }) => metadata.name).join(', ');
                 return asNotFound(`No project called "${name}". Projects: ${known}.`);
             }
-            return asData(projectDetail(found));
+            return asData(projectDetail(found, health));
         }
     );
 
@@ -100,9 +100,10 @@ export function registerProjects({ server, env, registerTool }) {
             _meta: { ui: { resourceUri: PROJECT_VIEW_URI } },
         },
         async ({ name }) => {
-            const found = findProject(await loadProjects(env), name);
+            const [projects, health] = await Promise.all([loadProjects(env), loadRepoHealth(env)]);
+            const found = findProject(projects, name);
             if (!found) return asNotFound(`No project called "${name}".`);
-            return asData(projectDetail(found));
+            return asData(projectDetail(found, health));
         }
     );
     registerAppResource(

@@ -50,7 +50,8 @@ const whenIdle = (task, timeout = 1500) => globalThis.requestIdleCallback(task, 
 /**
  * Run `task` once, as soon as `element` is within `margin` of the viewport, or after `timeout` ms,
  * whichever comes first. For features that serve a part of the page the visitor may never scroll
- * to.
+ * to. `timeout: null` waits for the element only (a browser without IntersectionObserver still
+ * gets the timer), for a feature that is worth nothing off screen.
  */
 function whenNear(element, task, { margin = '800px', timeout = 4000 } = {}) {
     let done = false;
@@ -69,7 +70,7 @@ function whenNear(element, task, { margin = '800px', timeout = 4000 } = {}) {
     observer?.observe(element);
     // A real timer, not requestIdleCallback's `timeout`: that is a deadline, so the task would run
     // at the first idle moment even with the section nowhere near. `done` stops a second run.
-    setTimeout(run, timeout);
+    if (timeout !== null || !observer) setTimeout(run, timeout ?? 4000);
 }
 
 /**
@@ -80,6 +81,20 @@ function startFeatures(uiManager) {
     // The live numbers (the projects, experience and writing are already in the page): only
     // when the About band is close, or after a while
     whenNear(document.getElementById('github-band'), () => uiManager?.loadGitHubStats());
+
+    // Each project card's health line (CI, latest release, last push), from repo-health.json:
+    // only once the cards are near, never on a timer (it is worth nothing off screen)
+    whenNear(
+        document.getElementById('projects'),
+        () => {
+            startOptional(
+                'Project health',
+                () => import('./modules/project-health.js'),
+                m => m.initProjectHealth()
+            );
+        },
+        { timeout: null }
+    );
 
     // The contact form. Until its script runs it is a plain POST, which works.
     whenNear(document.getElementById('contact'), () => {
