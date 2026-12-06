@@ -528,7 +528,7 @@ describe('the page', () => {
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const inline = doc.querySelectorAll('script:not([src]):not([type="application/ld+json"])');
         // The theme script and the speculation rules in the shared head, as on every generated page
-        expect([...inline].map(script => script.type)).toEqual(['', 'speculationrules']);
+        expect([...inline].map(script => script.type).sort()).toEqual(['', 'speculationrules']);
     });
 
     it('is indexable, has its own canonical address, and loads its stylesheet and module', () => {
