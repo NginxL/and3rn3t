@@ -42,6 +42,9 @@ run_worker_first = [
   "/client-error",
   "/views",
   "/openapi.json",
+  # The post readings (#456): Static Assets answers a Range request with the whole file, and
+  # Safari plays no audio without ranges, so the Worker serves them (worker/ranges.js)
+  "/audio/*",
 ]
 
 # Settings. CSP_REPORTING_SINCE is the day (YYYY-MM-DD) `pnpm zone --only headers --apply` added

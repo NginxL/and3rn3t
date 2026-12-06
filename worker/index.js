@@ -42,6 +42,7 @@ import { runProbe } from './probe.js';
 import { loadStats, refreshStats } from './stats.js';
 import { readSnapshot, writeSnapshot } from './snapshot.js';
 import { clientKind, log, nameRootSpan, recordRequest, routeLabel } from './telemetry.js';
+import { isRangedPath, serveRanged } from './ranges.js';
 import { claimsSignature, classifySignature } from './web-bot-auth.js';
 
 const GITHUB_USERNAME = 'and3rn3t';
@@ -79,7 +80,8 @@ export default {
         const ms = Date.now() - started;
         // A presence handshake is not recorded: "N here now" keeps nothing about who joined, and a
         // data point would carry the visitor's Cloudflare location and a browser/agent guess
-        if (!UNRECORDED_ROUTES.has(routeName)) {
+        // Nor is a post reading: a player asks for many ranges a play, and none is an API call
+        if (!UNRECORDED_ROUTES.has(routeName) && !isRangedPath(pathname)) {
             const point = {
                 route: routeName,
                 method: request.method,
@@ -154,6 +156,8 @@ async function route(request, env, ctx) {
 
     const handler = ROUTES.get(path);
     if (handler) return handler(request, env);
+    // A post reading, with the byte ranges Static Assets does not serve (ranges.js)
+    if (env.ASSETS && isRangedPath(url.pathname)) return serveRanged(request, env.ASSETS);
     // A path the Worker runs first for (run_worker_first in wrangler.toml) that is not one of its
     // own is the site's file, or its 404 page
     if (env.ASSETS) return env.ASSETS.fetch(request);
