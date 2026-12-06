@@ -75,6 +75,10 @@
   color: 'ededed'
   description: Opened by a bot or scheduled workflow
 
+- name: digest
+  color: 'c5def5'
+  description: The weekly "week in review" issue (weekly-digest.yml)
+
 # ---- Community ----
 
 - name: good first issue

@@ -1,0 +1,55 @@
+name: Weekly digest
+
+# Every Monday, one "Week in review" issue with the state of the site (#452): the live numbers,
+# the week's deploys, red runs on main, re-run PR checks, the scheduled checks, open Renovate PRs
+# and the plans' progress (scripts/weekly-digest.mjs). Last week's digest is closed when the new
+# one opens, so there is only ever one open. Plain data, no model: a first step toward #422.
+on:
+  schedule:
+    - cron: '0 9 * * 1' # Mondays, 09:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: weekly-digest
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+      pull-requests: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+
+      # No install: the script uses only Node and fetch
+      - name: Collect the week
+        id: digest
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/weekly-digest.mjs > "$RUNNER_TEMP/digest.md"
+
+      - name: Open this week's issue and close last week's
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.digest.outputs.title }}
+        run: |
+          gh label create digest --color c5def5 \
+            --description 'The weekly "week in review" issue (weekly-digest.yml)' 2>/dev/null || true
+          previous=$(gh issue list --label digest --state open --json number --jq '.[].number')
+          url=$(gh issue create --title "$TITLE" --label digest --body-file "$RUNNER_TEMP/digest.md")
+          echo "Opened $url"
+          for number in $previous; do
+            gh issue close "$number" --comment "Superseded by $url"
+          done
