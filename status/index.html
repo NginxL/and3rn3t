@@ -229,6 +229,24 @@
           <ol class="rank" data-rank="client-errors"></ol>
         </section>
 
+        <section class="status-section" aria-labelledby="browser-title">
+          <h2 class="status-section__title" id="browser-title">Real-browser check</h2>
+          <p class="status-note">
+            Once a day the site opens its home page, its newest post and this page in real Chrome
+            on Cloudflare's network, and records what the browser saw: policy violations, console
+            errors, when the main content appeared, how much the page jumped, and whether going back
+            to the home page restores it instantly from the back/forward cache.
+          </p>
+          <dl class="stat-grid stat-grid--single">
+            <div class="stat">
+              <dt>Last real-browser check</dt>
+              <dd class="stat__value" data-stat="browser-check">—</dd>
+              <dd class="stat__sub" data-stat="browser-check-note">&nbsp;</dd>
+            </div>
+          </dl>
+          <ul class="meter-list" data-browser-check></ul>
+        </section>
+
         <section class="status-section" aria-labelledby="agents-title">
           <h2 class="status-section__title" id="agents-title">Crawlers and AI agents</h2>
           <p class="status-note">
