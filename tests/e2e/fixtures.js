@@ -61,7 +61,8 @@ export async function mockWorker(target) {
     await target.routeWebSocket(/\/presence$/, ws => ws.send(JSON.stringify({ count: 1 })));
     await target.route(`${WORKER_BASE}/**`, route => {
         const request = route.request();
-        const { pathname } = new URL(request.url());
+        // The route under /api, as the Worker sees it (routePath in worker/index.js)
+        const pathname = new URL(request.url()).pathname.replace(/^\/api(?=\/)/, '');
         if (request.method() === 'OPTIONS') return json(route, {}, 204);
         if (pathname === '/edge') {
             return json(route, {

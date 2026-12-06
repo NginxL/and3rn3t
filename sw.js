@@ -12,10 +12,12 @@ const RUNTIME_CACHE = `portfolio-runtime-${BUILD_ID}`;
 // can hang for tens of seconds; past this the cached page is shown and the cache still updates.
 const NAVIGATION_TIMEOUT_MS = 3000;
 
-// Assets to cache immediately on install
+// Assets to cache immediately on install. Pages by their clean address: Workers Static Assets
+// redirects /offline.html to /offline (and /index.html to /), and a navigation cannot be answered
+// with a redirected response, so a cached redirect would break the offline page. GitHub Pages
+// serves both forms.
 const PRECACHE_ASSETS = [
     '/',
-    '/index.html',
     '/styles/core.css',
     '/styles/home.css',
     '/fonts/jetbrains-mono-500.woff2',
@@ -30,7 +32,7 @@ const PRECACHE_ASSETS = [
     '/icons/sprite.svg',
     '/projects-data.json',
     '/manifest.json',
-    '/offline.html',
+    '/offline',
 ];
 
 // Install event - cache critical assets
@@ -286,7 +288,7 @@ async function getOfflineFallback(request) {
 
     // Return offline page for navigation requests
     if (request.mode === 'navigate') {
-        const offlinePage = await cache.match('/offline.html');
+        const offlinePage = await cache.match('/offline');
         if (offlinePage) {
             return offlinePage;
         }
