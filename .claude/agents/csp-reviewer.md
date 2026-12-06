@@ -9,7 +9,7 @@ You review one change for its effect on andernet.dev's Content-Security-Policy. 
 ## How the policy works here
 
 - `scripts/zone-headers.mjs` builds the CSP. Inline `<script>` and `<style>` blocks are allowed **by hash**: `inlineHashes(root)` hashes every inline block on every HTML page, exactly as a browser does. Change one character of an inline block and its hash changes.
-- The policy is applied to the live zone by `pnpm zone --only headers --apply`. Until that runs, the live header holds the old hashes. Today the policy is report-only (`Content-Security-Policy-Report-Only`), so a stale hash shows up as a report on `/status/`, not a broken page. If Matt has switched it to enforcing, a stale hash blocks the block outright.
+- The policy ships in `_headers` (`scripts/build-site.mjs`), built from the pages in the same deploy, so a changed hash goes live with the change: no zone apply. The zone's `headers` group sets only the security headers; a CSP there would override `_headers` with stale hashes, so flag any change that adds one back. Today the policy is report-only (`Content-Security-Policy-Report-Only`); a hash missing from the policy shows up as a report on `/status/`. If Matt has switched it to enforcing, it blocks the block outright.
 - `style-src-attr 'unsafe-inline'` is deliberate (the heatmap's inline style attributes and Cloudflare's injected hidden link). Do not report it.
 - Generated pages (`posts/`, `projects/`, `index.html`, `404.html`, `status/`) come from `scripts/templates/` via `pnpm generate:site`. Inline blocks in those templates are the usual source of a changed hash.
 
@@ -20,8 +20,8 @@ You review one change for its effect on andernet.dev's Content-Security-Policy. 
    `node --input-type=module -e "import { inlineHashes } from '<repo>/scripts/zone-headers.mjs'; console.log(JSON.stringify(inlineHashes('<root>')))"`
    Remove the worktree when done. Report which script and style hashes were added or removed.
 3. Look for anything new the policy would block: a new `<script src>` or `<link>` to another origin, a `fetch` to a new host (needs `connect-src`), an inline event handler attribute (`onclick=`), `eval` or `new Function`, a new image or font origin. Read the directives in `buildCsp` and compare.
-4. If hashes changed, say whether the generated output is committed (`pnpm check:generated` must pass) and that `pnpm zone --only headers` needs a dry run and then an explicit apply from Matt.
+4. If hashes changed, say whether the generated output is committed (`pnpm check:generated` must pass). The deploy rebuilds `_headers` from it, so nothing else is needed. Check `scripts/build-site.mjs` still writes the CSP, and that the `_headers` line stays under 2,000 characters (`tests/unit/build-site.test.js`).
 
 ## Report
 
-One of: **no CSP impact**, **hashes changed (re-apply needed)** with the before/after hashes and the file each came from, or **would be blocked** with the exact line. Say what you could not check. Do not pad.
+One of: **no CSP impact**, **hashes changed (ships with the deploy)** with the before/after hashes and the file each came from, or **would be blocked** with the exact line. Say what you could not check. Do not pad.

@@ -129,12 +129,14 @@ pnpm zone --apply    # only when asked; `--only tls` limits it to one group
   The `config` group (`scripts/zone-config.mjs`) is a configuration rule that turns Scrape Shield's Email Address
   Obfuscation off for `andernet.dev` only: it hid nothing (the address is in the JSON-LD) and its `email-decode` script
   was the only live source of Trusted Types reports (#396). The token needs **Zone > Config Rules > Edit** for it.
-  The `headers` group (`scripts/zone-headers.mjs`) sets the `Link` header, the security headers and a
-  **report-only** CSP as response header rules, all scoped to `http.host eq "andernet.dev"` (the zone carries
-  ~20 other apps). The CSP allows inline scripts and `<style>` elements by hash, computed from the generated
-  pages when the script runs: **after changing an inline `<script>` or `<style>` in `index.html` or the
-  templates, run `pnpm zone --only headers --apply`** or the page reports a violation. The script owns only rules
-  whose ref starts with `andernet-`; a PUT replaces a whole phase, so it sends the others back unchanged.
+  **The CSP and the `Link` header ship in `_headers`** (`pnpm build:site`, from `scripts/zone-headers.mjs`), with
+  the pages they cover. The CSP is **report-only** and allows inline scripts and `<style>` elements by hash,
+  computed from the pages at build time, so a changed inline block is covered by the same deploy: no zone apply.
+  The zone's `headers` group now sets only the security headers (`zoneHeaderRules`), for the Worker's own
+  responses (`/api/*`, `/mcp`) that `_headers` does not reach; it must never set a CSP again, or its hashes
+  (as old as the last apply) override the build's. Everything is scoped to `http.host eq "andernet.dev"` (the
+  zone carries ~20 other apps). The script owns only rules whose ref starts with `andernet-`; a PUT replaces a
+  whole phase, so it sends the others back unchanged.
   **Trusted Types** (Phase 15.10, report-only like the rest): `require-trusted-types-for 'script'` and `trusted-types andernet
 andernet-loader`. Every first-party `innerHTML =` and script `src =` goes through `modules/utils/html.js`
   (`trustedHtml`, `trustedScriptUrl`; its `createHTML` passes markup through, so the call sites must build it from
@@ -142,29 +144,27 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   loader in `index.html` makes its own `andernet-loader` policy. A new bare `innerHTML =` fails
   `tests/e2e/csp-report.spec.js`, which browses every page in both themes plus the palette and
   easter egg under the real policy and expects zero reports. The Worker records a Trusted Types report as the directive and
-  `sink:<name>` (`sinkName`, a fixed list; never the value). Changing the inline loader or the directives means
-  `pnpm zone --only headers --apply`, and deploying the Worker first so the new directives are counted, not folded into "other".
+  `sink:<name>` (`sinkName`, a fixed list; never the value). Changing the inline loader or the directives ships with the
+  next deploy (the Worker that counts the new directives is in the same version).
   The CSP is report-only and has `report-uri /api/csp-report`: browsers post what it would have blocked to
   `worker/csp-report.js`, which keeps only a directive, a blocked host or keyword and a page path (no query,
   address or user agent; reports about other sites are ignored; always a 204). `/status/` shows the count for the
   last 7 days; a steady zero over a couple of weeks is the evidence for enforcing the policy (a separate decision).
-  **After `pnpm zone --only headers --apply` adds `report-uri`, set `CSP_REPORTING_SINCE` (`wrangler.toml` `[vars]`) to
-  that day (YYYY-MM-DD) and redeploy the Worker.** It ships empty on purpose: until it is set, `/status/` shows a dash and
-  "reporting is not switched on yet" instead of a zero, because a zero from before anything could report looks like
-  assurance. Check first: `curl -sI https://andernet.dev/ | grep -i report-only` must show `report-uri /api/csp-report`.
+  `CSP_REPORTING_SINCE` (`wrangler.toml` `[vars]`) is the day reporting started (2026-11-13). If the CSP or its
+  `report-uri` is ever taken out, empty it: `/status/` then shows a dash and "reporting is not switched on yet"
+  instead of a zero, because a zero from before anything could report looks like assurance. Check first: `curl -sI https://andernet.dev/ | grep -i report-only` must show `report-uri /api/csp-report`.
   `tests/e2e/csp-report.spec.js` puts the real policy on the local pages, so a page that breaks it fails there.
   `security-txt` publishes `/.well-known/security.txt` through Cloudflare.
-  The `cache` group (`scripts/zone-cache.mjs`) made the GitHub Pages origin cacheable at the edge for an hour,
-  with `pages.yml` purging the host after every deploy (`CLOUDFLARE_PURGE_TOKEN`). On Workers Static Assets the
-  Worker answers in front of the cache and each deploy is a new version, so there is nothing to purge; the
-  `cache` and `headers` groups (the headers now ship in `_headers`) retire once the cut-over has held, with a
-  zone apply on Matt's go. Until then they only matter for the `pages.yml` rollback.
+  The `cache` group is retired (empty, so an apply removes the old rule): on Workers Static Assets the Worker
+  answers in front of the cache and each deploy is a new version, so there is nothing to cache or purge.
+  `cacheRules()` (`scripts/zone-cache.mjs`) and `headerRules()` stay only for the `pages.yml` rollback, which
+  needs them re-applied from the commit before the cut-over.
   Zone tracing (Cloudflare Traces) is a dashboard toggle (Observability > Traces for the domain), not scripted:
   set the default sample rate to about 10% and add a trace rule at 100% for `/api/*` and `/mcp`.
 - **Prerender on hover**: every generated page and `index.html` carry the same inline `<script type="speculationrules">`
   (`SPECULATION_RULES` in `scripts/templates/chrome.mjs`, a unit test keeps `index.html` identical): hovering a project or post link
   prerenders it in Chromium (Cloudflare's Speed Brain adds its own conservative prefetch). The rules are hashed into the CSP
-  like any inline script, so **after changing them run `pnpm zone --only headers --apply`**. A prerendered page runs its scripts
+  like any inline script; the build puts the new hash in `_headers`, so no zone apply is needed. A prerendered page runs its scripts
   early: anything that counts a visit or times a request waits for `whenActivated()` (`modules/utils/activation.js`; the view
   counter and the edge receipt do; presence already waits for the tab to be visible). `tests/e2e/prerender.spec.js` cannot see a
   prerender succeed (Chromium turns prerendering off while DevTools is attached, which Playwright always is); it checks the browser
