@@ -73,6 +73,7 @@ jobs:
             /lab/
             /year/
             /changelog/
+            /radar/
           sparse-checkout-cone-mode: false
 
       - name: Check published files

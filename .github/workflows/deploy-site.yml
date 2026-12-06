@@ -42,6 +42,7 @@ on:
       - 'lab/**'
       - 'year/**'
       - 'changelog/**'
+      - 'radar/**'
       - 'worker/**'
       - 'wrangler.toml'
       - 'scripts/build-site.mjs'
