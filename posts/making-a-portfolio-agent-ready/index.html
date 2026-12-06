@@ -3,10 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
+         this must come before any other style. Keep it identical to the statement at the top of
+         styles/core.css. -->
     <style>
       @layer scale, reset, tokens, base, components, sections, utilities;
-      @view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+      /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
+         (a unit test checks); it must be inline, see the note there. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
     </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
     <title>Making a Portfolio Agent-Ready: llms.txt, MCP and WebMCP | Matthew Anderson</title>
     <meta name="description" content="What I changed so AI assistants can read and query this site: a generated llms.txt, a clear crawl policy, a read-only MCP server on the Worker, in-page tools, and the traps along the way." />
     <meta name="author" content="Matthew Anderson" />
@@ -24,13 +61,13 @@
     <meta property="og:url" content="https://andernet.dev/posts/making-a-portfolio-agent-ready/" />
     <meta property="og:title" content="Making a Portfolio Agent-Ready: llms.txt, MCP and WebMCP | Matthew Anderson" />
     <meta property="og:description" content="What I changed so AI assistants can read and query this site: a generated llms.txt, a clear crawl policy, a read-only MCP server on the Worker, in-page tools, and the traps along the way." />
-    <meta property="og:image" content="https://andernet.dev/og/default.png" />
+    <meta property="og:image" content="https://andernet.dev/og/posts/making-a-portfolio-agent-ready.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Making a Portfolio Agent-Ready: llms.txt, MCP and WebMCP | Matthew Anderson" />
     <meta name="twitter:description" content="What I changed so AI assistants can read and query this site: a generated llms.txt, a clear crawl policy, a read-only MCP server on the Worker, in-page tools, and the traps along the way." />
-    <meta name="twitter:image" content="https://andernet.dev/og/default.png" />
+    <meta name="twitter:image" content="https://andernet.dev/og/posts/making-a-portfolio-agent-ready.png" />
     <meta property="article:published_time" content="2026-11-13" />
     <meta property="article:author" content="Matthew Anderson" />
     <meta property="article:tag" content="MCP" />
@@ -38,20 +75,6 @@
     <meta property="article:tag" content="Cloudflare Workers" />
     <meta property="article:tag" content="Architecture" />
 
-    <script>
-      (function () {
-        var theme = null;
-        try {
-          theme = localStorage.getItem('theme');
-        } catch (e) {}
-        var dark =
-          theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      })();
-    </script>
-    <script type="speculationrules">
-      {"prerender":[{"where":{"href_matches":["/projects/*","/posts/*"]},"eagerness":"moderate"}]}
-    </script>
     <!-- Names a project's image and title for the transition between its card and its page.
          A classic script in the head: it must listen before the page first renders. -->
     <script src="/modules/page-transitions.js"></script>
@@ -65,6 +88,7 @@
     />
     <link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/listen.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,7 +99,7 @@
   "dateModified": "2026-11-13",
   "url": "https://andernet.dev/posts/making-a-portfolio-agent-ready/",
   "mainEntityOfPage": "https://andernet.dev/posts/making-a-portfolio-agent-ready/",
-  "image": "https://andernet.dev/og/default.png",
+  "image": "https://andernet.dev/og/posts/making-a-portfolio-agent-ready.png",
   "keywords": "MCP, AI Agents, Cloudflare Workers, Architecture",
   "inLanguage": "en-US",
   "author": {
@@ -156,6 +180,13 @@
             <h1 class="post-head__title">Making a Portfolio Agent-Ready: llms.txt, MCP and WebMCP</h1>
             <ul class="tag-list" aria-label="Tags"><li class="tag">MCP</li><li class="tag">AI Agents</li><li class="tag">Cloudflare Workers</li><li class="tag">Architecture</li></ul>
           </header>
+          <figure class="post-listen">
+            <figcaption>
+              Listen &middot; 4 min &middot; a generated reading, not my voice &middot;
+              <a class="link" href="/posts/podcast.xml">podcast feed</a>
+            </figcaption>
+            <audio controls preload="none" src="/audio/posts/making-a-portfolio-agent-ready.mp3" aria-label="Listen to Making a Portfolio Agent-Ready: llms.txt, MCP and WebMCP"></audio>
+          </figure>
           <div class="prose"><p>A visitor to this site is no longer always a person with a browser. Sometimes it is an assistant that wants to answer "what has this engineer built?" without scraping a page. In November 2026 I spent a week making the site easier for those readers, and this is what changed and what surprised me.</p>
 
 <h3>Where it started</h3>
@@ -185,7 +216,10 @@
         </article>
 
         <nav class="pager" aria-label="More posts">
-          <span></span>
+          <a class="pager__link pager__link--prev" href="/posts/the-back-forward-cache-was-already-working/" rel="prev">
+            <span class="eyebrow">Newer post</span>
+            <span class="pager__title">The Back/Forward Cache Was Already Working</span>
+          </a>
           <a class="pager__link pager__link--next" href="/posts/how-this-site-works/" rel="next">
             <span class="eyebrow">Older post</span>
             <span class="pager__title">How This Site Works: Vanilla JS, WebAssembly, and a Cloudflare Worker</span>
@@ -204,10 +238,13 @@
             </span>
           </li>
           <li><a class="link" href="/status/">Status</a></li>
+          <li><a class="link" href="/year/2026/">2026 in review</a></li>
           <li><a class="link" href="/#projects">All projects</a></li>
           <li>
             <a class="link" href="https://github.com/and3rn3t/and3rn3t" target="_blank" rel="noopener noreferrer">Source</a>
           </li>
+          <li><a class="link" href="/radar/">Tech radar</a></li>
+          <li><a class="link" href="/changelog/">Changelog</a></li>
           <li><a class="link" href="/feed.xml">RSS</a></li>
         </ul>
       </div>

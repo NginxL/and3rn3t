@@ -3,10 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
+         this must come before any other style. Keep it identical to the statement at the top of
+         styles/core.css. -->
     <style>
       @layer scale, reset, tokens, base, components, sections, utilities;
-      @view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+      /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
+         (a unit test checks); it must be inline, see the note there. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
     </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
     <title>Status | Matthew Anderson</title>
     <meta name="description" content="Live numbers for andernet.dev: uptime, API speed and errors, how fast it feels to real visitors, and how much of the traffic is crawlers and AI agents." />
     <meta name="author" content="Matthew Anderson" />
@@ -32,20 +69,6 @@
     <meta name="twitter:description" content="Live numbers for andernet.dev: uptime, API speed and errors, how fast it feels to real visitors, and how much of the traffic is crawlers and AI agents." />
     <meta name="twitter:image" content="https://andernet.dev/og/default.png" />
 
-    <script>
-      (function () {
-        var theme = null;
-        try {
-          theme = localStorage.getItem('theme');
-        } catch (e) {}
-        var dark =
-          theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      })();
-    </script>
-    <script type="speculationrules">
-      {"prerender":[{"where":{"href_matches":["/projects/*","/posts/*"]},"eagerness":"moderate"}]}
-    </script>
     <!-- Names a project's image and title for the transition between its card and its page.
          A classic script in the head: it must listen before the page first renders. -->
     <script src="/modules/page-transitions.js"></script>
@@ -168,10 +191,22 @@
         <section class="status-section" aria-labelledby="edge-title">
           <h2 class="status-section__title" id="edge-title">Served from the edge</h2>
           <p class="status-note">
-            The site is hosted on GitHub Pages. Cloudflare keeps a copy of each page for up to an
-            hour, so most requests never reach it.
+            The pages are static files that Cloudflare serves from the location nearest the visitor,
+            so most requests are answered without running any code.
           </p>
           <ul class="meter-list" data-edge></ul>
+        </section>
+
+        <section class="status-section" aria-labelledby="lighthouse-title">
+          <h2 class="status-section__title" id="lighthouse-title">Lighthouse over time</h2>
+          <p class="status-note">
+            Google's Lighthouse audits the home page after every deploy and once a week, three times
+            each; this is the middle run. The line beside each score is its recent history, oldest
+            on the left, so a slow slide shows before it fails the build's limit of 90.
+          </p>
+          <div data-lighthouse>
+            <p class="status-note" data-lighthouse-empty>Loading…</p>
+          </div>
         </section>
 
         <section class="status-section" aria-labelledby="csp-title">
@@ -189,6 +224,39 @@
             </div>
           </dl>
           <ol class="rank" data-rank="csp"></ol>
+        </section>
+
+        <section class="status-section" aria-labelledby="errors-title">
+          <h2 class="status-section__title" id="errors-title">Script errors</h2>
+          <p class="status-note">
+            When one of the site's own scripts throws for a visitor, the page says so: only the kind
+            of error and which script, never the message or anything about the visitor.
+          </p>
+          <dl class="stat-grid stat-grid--single">
+            <div class="stat">
+              <dt>Errors, last 7 days</dt>
+              <dd class="stat__value" data-stat="client-errors-7d">—</dd>
+            </div>
+          </dl>
+          <ol class="rank" data-rank="client-errors"></ol>
+        </section>
+
+        <section class="status-section" aria-labelledby="browser-title">
+          <h2 class="status-section__title" id="browser-title">Real-browser check</h2>
+          <p class="status-note">
+            Once a day the site opens its home page, its newest post and this page in real Chrome
+            on Cloudflare's network, and records what the browser saw: policy violations, console
+            errors, when the main content appeared, how much the page jumped, and whether going back
+            to the home page restores it instantly from the back/forward cache.
+          </p>
+          <dl class="stat-grid stat-grid--single">
+            <div class="stat">
+              <dt>Last real-browser check</dt>
+              <dd class="stat__value" data-stat="browser-check">—</dd>
+              <dd class="stat__sub" data-stat="browser-check-note">&nbsp;</dd>
+            </div>
+          </dl>
+          <ul class="meter-list" data-browser-check></ul>
         </section>
 
         <section class="status-section" aria-labelledby="agents-title">
@@ -251,10 +319,13 @@
             </span>
           </li>
           <li><a class="link" href="/status/">Status</a></li>
+          <li><a class="link" href="/year/2026/">2026 in review</a></li>
           <li><a class="link" href="/#projects">All projects</a></li>
           <li>
             <a class="link" href="https://github.com/and3rn3t/and3rn3t" target="_blank" rel="noopener noreferrer">Source</a>
           </li>
+          <li><a class="link" href="/radar/">Tech radar</a></li>
+          <li><a class="link" href="/changelog/">Changelog</a></li>
           <li><a class="link" href="/feed.xml">RSS</a></li>
         </ul>
       </div>

@@ -58,6 +58,20 @@
     <priority>0.3</priority>
   </url>
 
+  <!-- Changelog -->
+  <url>
+    <loc>https://andernet.dev/changelog/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- Tech Radar -->
+  <url>
+    <loc>https://andernet.dev/radar/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
   <!-- Project Pages -->
   <url>
     <loc>https://andernet.dev/projects/health/</loc>
@@ -161,7 +175,35 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- Year in Review -->
+  <url>
+    <loc>https://andernet.dev/year/2026/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
   <!-- Blog Posts -->
+  <url>
+    <loc>https://andernet.dev/posts/drawing-a-project-card-inside-claude/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://andernet.dev/posts/asking-the-browsers-own-model-about-this-site/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://andernet.dev/posts/the-back-forward-cache-was-already-working/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <url>
     <loc>https://andernet.dev/posts/making-a-portfolio-agent-ready/</loc>
     <lastmod>2026-11-13</lastmod>

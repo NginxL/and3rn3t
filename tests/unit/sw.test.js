@@ -101,6 +101,15 @@ describe('service worker routing', () => {
         expect(fetchMock).not.toHaveBeenCalled();
     });
 
+    it('leaves the post readings to the network', async () => {
+        const { listeners, fetchMock } = loadServiceWorker();
+        const { handled } = await dispatch(listeners, `${ORIGIN}/audio/posts/a-post.mp3`, {
+            headers: { Range: 'bytes=0-' },
+        });
+        expect(handled).toBe(false);
+        expect(fetchMock).not.toHaveBeenCalled();
+    });
+
     // The agent view fetches a page's own URL with `Accept: text/markdown`; cached by URL it would
     // come back later as that page's HTML
     it.each([
@@ -138,5 +147,21 @@ describe('service worker routing', () => {
             method: 'POST',
         });
         expect(handled).toBe(false);
+    });
+});
+
+describe('the precached pages', () => {
+    // Workers Static Assets (#414) redirects /offline.html to /offline and /index.html to /. A
+    // navigation cannot be answered with a cached redirect, so the offline page would fail.
+    const precache = source.match(/const PRECACHE_ASSETS = \[([\s\S]*?)\];/)[1];
+
+    it('are listed by their clean address, never as .html', () => {
+        expect(precache).toContain("'/offline'");
+        expect(precache).not.toMatch(/\.html'/);
+    });
+
+    it('answer offline navigations with /offline', () => {
+        expect(source).toContain("cache.match('/offline')");
+        expect(source).not.toContain("cache.match('/offline.html')");
     });
 });

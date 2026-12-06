@@ -3,10 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
+         this must come before any other style. Keep it identical to the statement at the top of
+         styles/core.css. -->
     <style>
       @layer scale, reset, tokens, base, components, sections, utilities;
-      @view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+      /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
+         (a unit test checks); it must be inline, see the note there. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
     </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
     <title>Weather for iOS 26 | Matthew Anderson</title>
     <meta name="description" content="A SwiftUI weather app for iOS 26 with Liquid Glass design, widgets and Live Activities, plus an Android companion in Jetpack Compose." />
     <meta name="author" content="Matthew Anderson" />
@@ -24,28 +61,14 @@
     <meta property="og:url" content="https://andernet.dev/projects/weather-app/" />
     <meta property="og:title" content="Weather for iOS 26 | Matthew Anderson" />
     <meta property="og:description" content="A SwiftUI weather app for iOS 26 with Liquid Glass design, widgets and Live Activities, plus an Android companion in Jetpack Compose." />
-    <meta property="og:image" content="https://andernet.dev/og/default.png" />
+    <meta property="og:image" content="https://andernet.dev/og/projects/weather-app.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Weather for iOS 26 | Matthew Anderson" />
     <meta name="twitter:description" content="A SwiftUI weather app for iOS 26 with Liquid Glass design, widgets and Live Activities, plus an Android companion in Jetpack Compose." />
-    <meta name="twitter:image" content="https://andernet.dev/og/default.png" />
+    <meta name="twitter:image" content="https://andernet.dev/og/projects/weather-app.png" />
 
-    <script>
-      (function () {
-        var theme = null;
-        try {
-          theme = localStorage.getItem('theme');
-        } catch (e) {}
-        var dark =
-          theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      })();
-    </script>
-    <script type="speculationrules">
-      {"prerender":[{"where":{"href_matches":["/projects/*","/posts/*"]},"eagerness":"moderate"}]}
-    </script>
     <!-- Names a project's image and title for the transition between its card and its page.
          A classic script in the head: it must listen before the page first renders. -->
     <script src="/modules/page-transitions.js"></script>
@@ -66,7 +89,7 @@
   "name": "Weather for iOS 26",
   "description": "A SwiftUI weather app for iOS 26 with Liquid Glass design, widgets and Live Activities, plus an Android companion in Jetpack Compose.",
   "url": "https://andernet.dev/projects/weather-app/",
-  "image": "https://andernet.dev/og/default.png",
+  "image": "https://andernet.dev/og/projects/weather-app.png",
   "codeRepository": "https://github.com/and3rn3t/weather-app",
   "programmingLanguage": "Swift",
   "keywords": "Swift, SwiftUI, SwiftData, Kotlin, iOS 26",
@@ -138,6 +161,7 @@
           <p class="eyebrow">Mobile Applications</p>
           <h1 class="project-head__title" data-vt="title">Weather for iOS 26</h1>
           <p class="project-head__lede">A SwiftUI weather app for iOS 26 with Liquid Glass design, widgets and Live Activities, plus an Android companion in Jetpack Compose.</p>
+          <p class="project-health" data-health="weather-app"></p>
           <div class="project-head__actions">
             
             <a class="button button--primary" href="https://github.com/and3rn3t/weather-app" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#github"></use></svg> Source on GitHub</a>
@@ -200,10 +224,13 @@
             </span>
           </li>
           <li><a class="link" href="/status/">Status</a></li>
+          <li><a class="link" href="/year/2026/">2026 in review</a></li>
           <li><a class="link" href="/#projects">All projects</a></li>
           <li>
             <a class="link" href="https://github.com/and3rn3t/and3rn3t" target="_blank" rel="noopener noreferrer">Source</a>
           </li>
+          <li><a class="link" href="/radar/">Tech radar</a></li>
+          <li><a class="link" href="/changelog/">Changelog</a></li>
           <li><a class="link" href="/feed.xml">RSS</a></li>
         </ul>
       </div>

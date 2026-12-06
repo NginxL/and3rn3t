@@ -21,8 +21,8 @@ describe('workerBase', () => {
         'www.andernet.dev',
         '',
         undefined,
-    ])('is the Worker address on %s', host => {
-        expect(workerBase(host)).toBe(WORKER_ORIGIN);
+    ])('is /api on the Worker address on %s', host => {
+        expect(workerBase(host)).toBe(`${WORKER_ORIGIN}/api`);
     });
 
     it('has no trailing slash, so `${base}/views` is a single slash', () => {
@@ -33,7 +33,7 @@ describe('workerBase', () => {
 
 describe('WORKER_BASE', () => {
     // jsdom's page is localhost
-    it('is the Worker address when the page is not on the site', () => {
-        expect(WORKER_BASE).toBe(WORKER_ORIGIN);
+    it('is /api on the Worker address when the page is not on the site', () => {
+        expect(WORKER_BASE).toBe(`${WORKER_ORIGIN}/api`);
     });
 });

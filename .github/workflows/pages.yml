@@ -1,39 +1,10 @@
-name: Deploy to GitHub Pages
+name: Deploy to GitHub Pages (rollback)
 
+# ROLLBACK ONLY (#414). The site is served by Workers Static Assets and deployed by
+# deploy-site.yml. This workflow is kept, dispatch-only, for two weeks after the cut-over: to go
+# back to GitHub Pages, run it, then point the Worker's route back at /api/* etc. (git history of
+# wrangler.toml). Delete it, and the Pages site, once the two weeks are up.
 on:
-  push:
-    branches:
-      - main
-    # Only what the site publishes: the sparse-checkout allowlist below, as push-trigger globs.
-    # tests/unit/pages-workflow.test.js keeps the two lists in step. A merge that touches none of
-    # these (worker, tests, tooling, docs, dependencies) has nothing to deploy.
-    paths:
-      - '*.html'
-      - 'main.js'
-      - 'sw.js'
-      - 'manifest.json'
-      - 'favicon.svg'
-      - 'robots.txt'
-      - 'sitemap.xml'
-      - 'feed.xml'
-      - 'llms.txt'
-      - 'resume.pdf'
-      - 'CNAME'
-      - 'experience-data.json'
-      - 'github-data.json'
-      - 'posts-data.json'
-      - 'projects-data.json'
-      - 'fonts/**'
-      - 'icons/**'
-      - 'images/**'
-      - 'styles/**'
-      - 'modules/**'
-      - 'og/**'
-      - 'posts/**'
-      - 'projects/**'
-      - 'status/**'
-      - 'lab/**'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -88,6 +59,10 @@ jobs:
             /github-data.json
             /posts-data.json
             /projects-data.json
+            /repo-health.json
+            /lighthouse-history.json
+            /data/changelog.json
+            /data/radar.json
             /fonts/
             /icons/
             /images/
@@ -98,6 +73,10 @@ jobs:
             /projects/
             /status/
             /lab/
+            /year/
+            /changelog/
+            /radar/
+            /audio/
           sparse-checkout-cone-mode: false
 
       - name: Check published files

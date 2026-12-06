@@ -1,0 +1,188 @@
+/*
+ * The tech radar page (scripts/templates/radar-page.mjs, #454). Chrome, tokens and primitives are
+ * in core.css; the page shell is in article.css. A ring's colour runs from the accent (adopt) to
+ * the muted text (hold), on the drawing and on the lists alike.
+ */
+
+@layer sections {
+  .radar {
+    --ring-adopt: var(--accent);
+    --ring-trial: color-mix(in srgb, var(--accent) 60%, var(--surface));
+    --ring-assess: color-mix(in srgb, var(--accent) 30%, var(--muted));
+    --ring-hold: var(--muted);
+    /* Text in a ring's colour: the light trial fill is too faint to read, so text takes a darker mix */
+    --ring-trial-ink: color-mix(in srgb, var(--accent) 65%, var(--muted));
+  }
+
+  [data-ring='adopt'] {
+    --ring: var(--ring-adopt);
+    --ring-ink: var(--ring-adopt);
+  }
+
+  [data-ring='trial'] {
+    --ring: var(--ring-trial);
+    --ring-ink: var(--ring-trial-ink);
+  }
+
+  [data-ring='assess'] {
+    --ring: var(--ring-assess);
+    --ring-ink: var(--ring-assess);
+  }
+
+  [data-ring='hold'] {
+    --ring: var(--ring-hold);
+    --ring-ink: var(--ring-hold);
+  }
+
+  .radar-head {
+    max-width: 46rem;
+    margin-bottom: var(--space-8);
+  }
+
+  .radar-title {
+    margin: var(--space-2) 0 var(--space-4);
+    font-size: var(--font-size-title);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  .radar-lede,
+  .radar-asof {
+    margin: 0;
+    color: var(--muted);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .radar-legend {
+    display: grid;
+    gap: var(--space-2);
+    margin: var(--space-4) 0;
+  }
+
+  .radar-legend div {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: var(--space-3);
+  }
+
+  .radar-legend dt,
+  .radar-ring-title {
+    color: var(--ring-ink);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+  }
+
+  .radar-legend dd {
+    margin: 0;
+  }
+
+  /* The drawing: ring bands on the surface, numbered blips in the ring's colour */
+  .radar-figure {
+    max-width: 40rem;
+    margin: 0 auto var(--space-10);
+  }
+
+  .radar-drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .radar-ring {
+    fill: color-mix(in srgb, var(--ring) 6%, var(--surface));
+    stroke: var(--border-strong);
+  }
+
+  .radar-axis {
+    stroke: var(--border-strong);
+  }
+
+  .radar-ring-label,
+  .radar-quadrant-label {
+    fill: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+  }
+
+  .radar-quadrant-label {
+    fill: var(--text);
+    font-size: var(--font-size-sm);
+  }
+
+  .radar-blip circle {
+    fill: var(--ring);
+  }
+
+  .radar-blip text {
+    fill: var(--surface);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .radar-caption {
+    margin-top: var(--space-2);
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+    text-align: center;
+  }
+
+  /* The lists: two quadrants side by side when there is room */
+  .radar-quadrants {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-8) var(--space-10);
+  }
+
+  .radar-quadrant__title {
+    margin: 0 0 var(--space-2);
+    font-size: var(--font-size-xl);
+  }
+
+  .radar-ring-title {
+    margin: var(--space-4) 0 var(--space-2);
+  }
+
+  .radar-list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding-left: var(--space-8);
+  }
+
+  .radar-entry::marker {
+    color: var(--ring-ink);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .radar-entry__name {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .radar-entry__repos {
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+  }
+
+  .radar-entry__repos summary {
+    width: fit-content;
+    cursor: pointer;
+  }
+
+  .radar-entry__repos p {
+    margin: var(--space-1) 0 0;
+  }
+
+  .radar-repo {
+    white-space: nowrap;
+  }
+
+  .radar-empty {
+    color: var(--muted);
+  }
+}

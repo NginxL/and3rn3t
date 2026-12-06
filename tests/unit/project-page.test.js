@@ -133,11 +133,14 @@ describe('shareImage', () => {
         );
     });
 
-    it("falls back to the site's card when there is no crop, or no screenshot", () => {
-        expect(shareImage(view(), () => false)).toBe('https://andernet.dev/og/default.png');
-        expect(shareImage(view({ screenshot: undefined }), () => true)).toBe(
-            'https://andernet.dev/og/default.png'
+    it("is the page's own card when there is no crop and the card has been rendered", () => {
+        expect(shareImage(view(), path => path === '/og/projects/alpha.png')).toBe(
+            'https://andernet.dev/og/projects/alpha.png'
         );
+    });
+
+    it("falls back to the site's card when there is neither", () => {
+        expect(shareImage(view(), () => false)).toBe('https://andernet.dev/og/default.png');
     });
 });
 

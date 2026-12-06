@@ -5,6 +5,7 @@
 
 import { escapeHtml as esc } from '../../modules/utils/html.js';
 import { icon } from '../../modules/utils/icon.js';
+import { reviewYears, yearPath } from './years.mjs';
 
 export const SITE = 'https://andernet.dev';
 export const AUTHOR = 'Matthew Anderson';
@@ -13,19 +14,16 @@ export const CF_BEACON_TOKEN = '883fb1c6a2c744d4b745475d92f474bf';
 /** JSON for an inline <script>: keep "<" from ever closing the tag. */
 export const jsonLd = data => JSON.stringify(data, null, 2).replaceAll('<', '\\u003c');
 
-/**
- * The theme, before first paint: sets <html data-theme>, which styles/core.css resolves with
- * light-dark(). The same script as index.html's.
+/*
+ * The inline blocks every page's <head> shares: index.html carries them in its gen:head and
+ * gen:analytics regions (written by `pnpm generate:site`, checked by `check:generated`), and
+ * renderHead() puts the same text in every generated page. The policy allows inline code by the
+ * hash of its exact text, so one copy means one hash. The build writes the hashes into _headers
+ * (scripts/build-site.mjs), so a change ships with the next deploy.
+ *
+ * The text is laid out as Prettier formats index.html, at the head's indentation: keep it that
+ * way, or the hash changes along with the formatting.
  */
-const THEME_SCRIPT = `(function () {
-        var theme = null;
-        try {
-          theme = localStorage.getItem('theme');
-        } catch (e) {}
-        var dark =
-          theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      })();`;
 
 /**
  * Cross-document view transitions: opt in, and switch the animation off for reduced motion.
@@ -34,23 +32,109 @@ const THEME_SCRIPT = `(function () {
  * the page is revealed, and with an external stylesheet it sometimes does that before the sheet
  * is applied and aborts the transition ("opt-in disabled", an unhandled rejection in the
  * console). Measured: the rule in styles/core.css aborted 8 of 15 card-to-page navigations;
- * inline, 0 of 15. Both pages of a navigation must opt in, so index.html carries an identical
- * copy (a unit test keeps them the same) and so do the post pages.
+ * inline, 0 of 15. Both pages of a navigation must opt in, so every page carries it.
  */
-export const VIEW_TRANSITION_CSS =
-  '@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }';
+export const VIEW_TRANSITION_CSS = `@view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }`;
+
+/**
+ * The cascade layer order, lowest priority first, then the view transition opt-in. Layers are
+ * ordered by first appearance, so this must come before any other style.
+ */
+const HEAD_STYLE = `
+      @layer scale, reset, tokens, base, components, sections, utilities;
+      /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
+         (a unit test checks); it must be inline, see the note there. */
+      ${VIEW_TRANSITION_CSS}
+    `;
 
 /**
  * Prerender a project or post page when the visitor hovers its link (Chromium; other browsers
- * ignore it). The script is inline, so the policy lists its hash like any inline script's: after a
- * change to the rules, run `pnpm zone --only headers --apply`.
- * Cloudflare's Speed Brain adds a conservative prefetch of every link on top. index.html carries an
- * identical copy (a unit test keeps them the same). A prerendered page runs its scripts early:
- * see modules/utils/activation.js.
+ * ignore it). Cloudflare's Speed Brain adds a conservative prefetch of every link on top. A
+ * prerendered page runs its scripts early: see modules/utils/activation.js.
  */
-export const SPECULATION_RULES = {
-  prerender: [{ where: { href_matches: ['/projects/*', '/posts/*'] }, eagerness: 'moderate' }],
-};
+const SPECULATION_RULES_JSON = `
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    `;
+export const SPECULATION_RULES = JSON.parse(SPECULATION_RULES_JSON);
+
+/**
+ * The theme, before first paint: sets <html data-theme>, which styles/core.css resolves with
+ * light-dark(). With no script, the OS preference applies on its own.
+ */
+const THEME_SCRIPT = `
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    `;
+
+/**
+ * The shared blocks, as they sit in a <head> indented by four spaces (the first line's indent is
+ * the caller's). index.html's gen:head region and renderHead() both use this.
+ * @returns {string}
+ */
+export function renderHeadBlocks() {
+  return `<!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
+         this must come before any other style. Keep it identical to the statement at the top of
+         styles/core.css. -->
+    <style>${HEAD_STYLE}</style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         \`pnpm zone --only headers --apply\`. -->
+    <script type="speculationrules">${SPECULATION_RULES_JSON}</script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>${THEME_SCRIPT}</script>`;
+}
+
+/**
+ * Cloudflare Web Analytics on the home page, loaded after first paint. Failure is harmless. Its
+ * address goes through its own Trusted Types policy (named in the CSP): an inline script cannot
+ * import html.js without delay. The generated pages load the beacon directly (PAGE_SCRIPTS).
+ * @returns {string} index.html's gen:analytics region
+ */
+export function renderAnalyticsLoader() {
+  return `<script>
+      setTimeout(() => {
+        const script = document.createElement('script');
+        const url = 'https://static.cloudflareinsights.com/beacon.min.js';
+        let policy = null;
+        try {
+          policy = window.trustedTypes?.createPolicy('andernet-loader', {
+            createScriptURL: u => {
+              if (u !== url) throw new TypeError('Unexpected script address');
+              return u;
+            },
+          });
+        } catch {}
+        script.defer = true;
+        script.src = policy ? policy.createScriptURL(url) : url;
+        script.setAttribute(
+          'data-cf-beacon',
+          '{"token": "${CF_BEACON_TOKEN}", "spa": true}'
+        );
+        document.head.appendChild(script);
+      }, 500);
+    </script>`;
+}
 
 /**
  * @param {object} page
@@ -81,10 +165,7 @@ export function renderHead({
   return `<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <style>
-      @layer scale, reset, tokens, base, components, sections, utilities;
-      ${VIEW_TRANSITION_CSS}
-    </style>
+    ${renderHeadBlocks()}
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
     <meta name="author" content="${AUTHOR}" />
@@ -108,12 +189,6 @@ ${url ? `    <meta property="og:url" content="${url}" />\n` : ''}    <meta prope
     <meta name="twitter:description" content="${esc(description)}" />
     <meta name="twitter:image" content="${image}" />
 ${extraMeta ? `${extraMeta}\n` : ''}
-    <script>
-      ${THEME_SCRIPT}
-    </script>
-    <script type="speculationrules">
-      ${JSON.stringify(SPECULATION_RULES)}
-    </script>
     <!-- Names a project's image and title for the transition between its card and its page.
          A classic script in the head: it must listen before the page first renders. -->
     <script src="/modules/page-transitions.js"></script>
@@ -178,8 +253,20 @@ export function renderPagerLink(link, direction) {
           </a>`;
 }
 
+/**
+ * The footer's link to the newest year-in-review page (#448), or nothing before there is one.
+ * @param {number[]} [years] - newest first
+ * @returns {string}
+ */
+export function renderYearLink(years = reviewYears()) {
+  return years.length
+    ? `<li><a class="link" href="${yearPath(years[0])}">${years[0]} in review</a></li>`
+    : '';
+}
+
 /** @returns {string} */
 export function renderFooter() {
+  const yearLink = renderYearLink();
   return `<footer class="site-footer">
       <div class="wrap site-footer__inner">
         <p class="site-footer__note">${AUTHOR} &middot; <a class="link" href="/">andernet.dev</a></p>
@@ -190,11 +277,13 @@ export function renderFooter() {
               <span data-presence hidden></span>
             </span>
           </li>
-          <li><a class="link" href="/status/">Status</a></li>
+          <li><a class="link" href="/status/">Status</a></li>${yearLink ? `\n          ${yearLink}` : ''}
           <li><a class="link" href="/#projects">All projects</a></li>
           <li>
             <a class="link" href="https://github.com/and3rn3t/and3rn3t" target="_blank" rel="noopener noreferrer">Source</a>
           </li>
+          <li><a class="link" href="/radar/">Tech radar</a></li>
+          <li><a class="link" href="/changelog/">Changelog</a></li>
           <li><a class="link" href="/feed.xml">RSS</a></li>
         </ul>
       </div>

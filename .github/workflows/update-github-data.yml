@@ -14,7 +14,7 @@ on:
 # requires the checks `verify`, `guard`, `scan` and `E2E result`, and GitHub does not start
 # workflows for anything GITHUB_TOKEN pushes or opens, so with it the PR could never turn green.
 # With the token the PR runs the same checks as any other, GitHub merges it when they pass
-# (`--auto`), and that merge is an ordinary push to main, which starts pages.yml by itself.
+# (`--auto`), and that merge is an ordinary push to main, which starts deploy-site.yml by itself.
 # The token expires: scripts/follow-ups.mjs opens an issue a month before, to renew it.
 concurrency:
   group: update-github-data
@@ -27,6 +27,8 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
+      # The Lighthouse artifacts (update-lighthouse-history.mjs)
+      actions: read
     steps:
       # First, so a missing or expired token fails in seconds and not after the Chromium install.
       - name: Check that the token is set
@@ -53,7 +55,8 @@ jobs:
         run: python3 scripts/update-github-data.py
 
       # The OG cards only depend on a few fields of the data (repo names and star/fork
-      # counts, language bytes, contribution total) plus the generator and its inputs.
+      # counts, language bytes, contribution total, each repo's language), the curated posts and
+      # projects, plus the generator and its inputs.
       # Most days none of that changes, so skip the Chromium install and rendering.
       # The hash is committed so the next run can compare against it.
       - name: Check whether OG images need regenerating
@@ -74,8 +77,15 @@ jobs:
               # below 1000, else floored to a hundred. Hash the same value, not the exact total.
               contributions: ((.contributions.total // 0) | if . < 1000 then . else (. / 100 | floor) end)
             }' github-data.json
-            cat scripts/generate-og.mjs scripts/og-card.mjs \
-                modules/utils/html.js fonts/inter-variable.woff2 fonts/jetbrains-mono-500.woff2
+            # The post and project cards (scripts/og-pages.mjs): each repo's language, and the
+            # curated files, which hold the titles, summaries and which projects have pages
+            jq -S '[.repositories[] | {name, language}] | sort_by(.name)' github-data.json
+            cat posts-data.json projects-data.json
+            # The year-in-review cards (data/years/, written by year-review.yml)
+            cat data/years/*.json 2>/dev/null || true
+            cat scripts/generate-og.mjs scripts/og-card.mjs scripts/og-pages.mjs scripts/templates/years.mjs scripts/brand-mark.mjs \
+                modules/utils/projects.js modules/utils/html.js \
+                fonts/inter-variable.woff2 fonts/jetbrains-mono-500.woff2
           } | sha256sum | cut -d' ' -f1)
           if [ "$HASH" = "$(cat .github/og-inputs.sha256 2>/dev/null)" ]; then
             echo "OG inputs unchanged"
@@ -113,6 +123,32 @@ jobs:
       # The project cards in index.html are pre-rendered from the starred-repo list in
       # github-data.json, so a newly starred repo changes the page. The generator needs
       # only Node (no packages), and most days it leaves index.html untouched.
+      # The Lighthouse trend on /status/ (#453): a row per new Lighthouse run, from its artifact
+      - name: Update the Lighthouse history
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-lighthouse-history.mjs
+
+      # The site's changelog (#451): every merged PR worth telling a visitor about
+      - name: Update the changelog
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-changelog.mjs
+
+      # The tech radar (#454): what every public repository depends on, one GraphQL query a page
+      - name: Update the tech radar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-radar.mjs
+
+      # A generated reading of each post (#456), only for posts whose words changed. Does nothing
+      # until the WORKERS_AI_TOKEN secret exists (a token with Workers AI access only)
+      - name: Read new or changed posts aloud
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WORKERS_AI_TOKEN: ${{ secrets.WORKERS_AI_TOKEN }}
+        run: node scripts/render-post-audio.mjs
+
       - name: Pre-render index.html
         run: node scripts/generate-site.mjs
 
@@ -125,8 +161,8 @@ jobs:
 
           # Everything generate-site.mjs writes from this data, matching the generated-files check
           # in quality.yml (tests/unit/generated-files.test.js keeps the two in step)
-          git add github-data.json README.md og/ .github/og-inputs.sha256 \
-            posts projects status lab feed.xml sitemap.xml llms.txt index.html 404.html images/projects \
+          git add github-data.json repo-health.json lighthouse-history.json README.md og/ .github/og-inputs.sha256 \
+            posts projects status lab year changelog data/changelog.json radar data/radar.json audio feed.xml sitemap.xml llms.txt index.html 404.html images/projects \
             modules/wasm/hero-core.wasm
           if git diff --cached --quiet; then
             echo "No changes to GitHub data"

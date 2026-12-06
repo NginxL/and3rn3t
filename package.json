@@ -17,9 +17,10 @@
     "serve": "python3 -m http.server 8000",
     "build:wasm": "asc assembly/hero-sim.ts --config asconfig.json --target release && node -e \"const { rmSync } = require('node:fs'); rmSync('modules/wasm/hero-core.js', { force: true }); rmSync('modules/wasm/hero-core.d.ts', { force: true });\"",
     "build:wasm:debug": "asc assembly/hero-sim.ts --config asconfig.json --target debug",
-    "build:worker": "wrangler deploy --dry-run --outdir dist-worker",
-    "deploy:worker": "wrangler deploy --tag \"$(git rev-parse --short=7 HEAD)\" --message \"$(git log -1 --format=%s)\"",
-    "worker:dev": "wrangler dev worker/index.js",
+    "build:site": "node scripts/build-site.mjs",
+    "build:worker": "pnpm build:site && wrangler deploy --dry-run --outdir dist-worker",
+    "deploy:worker": "pnpm build:site && wrangler deploy --tag \"$(git rev-parse --short=7 HEAD)\" --message \"$(git log -1 --format=%s)\"",
+    "worker:dev": "pnpm build:site && wrangler dev worker/index.js",
     "generate:og": "node scripts/generate-og.mjs",
     "build:icons": "node scripts/build-icons.mjs",
     "build:brand": "node scripts/build-brand.mjs",
@@ -46,7 +47,8 @@
     "test:unit:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "test:e2e:debug": "playwright test --debug"
+    "test:e2e:debug": "playwright test --debug",
+    "check:browser": "node scripts/check-browser.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.3",
@@ -86,6 +88,7 @@
     "pnpm": ">=11.8.0"
   },
   "dependencies": {
+    "@cloudflare/puppeteer": "2.0.1",
     "@modelcontextprotocol/ext-apps": "2.0.4",
     "@modelcontextprotocol/server": "2.4.0",
     "agents": "0.34.1",

@@ -3,9 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- gen:head -->
     <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
          this must come before any other style. Keep it identical to the statement at the top of
-         styles/core.css and in scripts/templates/chrome.mjs. -->
+         styles/core.css. -->
     <style>
       @layer scale, reset, tokens, base, components, sections, utilities;
       /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
@@ -21,6 +22,30 @@
         }
       }
     </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <!-- /gen:head -->
     <meta
       name="description"
       content="Matthew Anderson (@and3rn3t) — Software engineer at Deere &amp; Company. Building health tech, home automation, and data projects in my spare time."
@@ -221,33 +246,6 @@
     </script>
     <title>Matthew Anderson | Software Engineer</title>
 
-    <!-- Prerender a project or post page on hover. Identical to SPECULATION_RULES in
-         scripts/templates/chrome.mjs (a unit test checks); the policy lists its hash, so
-         a change needs `pnpm zone --only headers --apply`. -->
-    <script type="speculationrules">
-      {
-        "prerender": [
-          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
-        ]
-      }
-    </script>
-
-    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
-         design tokens in styles/core.css resolve with light-dark(). With no script, the OS
-         preference applies on its own. -->
-    <script>
-      (function () {
-        var theme = null;
-        try {
-          theme = localStorage.getItem('theme');
-        } catch (e) {}
-        var dark =
-          theme === 'dark' ||
-          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      })();
-    </script>
-
     <!-- Names a project card's image and title for the transition to its page. A classic
          script in the head: it must listen before the page first renders. -->
     <script src="modules/page-transitions.js"></script>
@@ -271,8 +269,9 @@
       type="font/woff2"
       crossorigin
     />
-    <!-- Cloudflare Web Analytics, loaded after first paint. Failure is harmless. Its address goes through
-         its own Trusted Types policy (named in the CSP): an inline script cannot import html.js without delay. -->
+    <!-- Cloudflare Web Analytics, loaded after first paint (renderAnalyticsLoader in
+         scripts/templates/chrome.mjs, where the beacon token lives). -->
+    <!-- gen:analytics -->
     <script>
       setTimeout(() => {
         const script = document.createElement('script');
@@ -295,6 +294,7 @@
         document.head.appendChild(script);
       }, 500);
     </script>
+    <!-- /gen:analytics -->
 
     <!-- No preconnect for the Worker: on andernet.dev it is same-origin (/api), so the connection
          is already open. See WORKER_BASE in modules/config.js. -->
@@ -538,6 +538,7 @@
             <p class="eyebrow">Health &amp; Wellness</p>
             <h3 class="lead-card__title" data-vt="title"><a href="/projects/health/">VitalSense</a></h3>
             <p class="lead-card__desc">Apple Health insights, fall-risk scoring and caregiver alerts: a native iOS app feeding a web dashboard on Cloudflare Workers.</p>
+            <p class="project-health" data-health="health"></p>
             <p class="lead-card__lead">→ Live at health.andernet.dev</p>
             <ul class="tag-list"><li class="tag">TypeScript</li><li class="tag">Swift</li><li class="tag">HealthKit</li><li class="tag">LiDAR</li></ul>
             <div class="lead-card__actions">
@@ -561,6 +562,7 @@
             <p class="eyebrow">IoT &amp; Home Automation</p>
             <h3 class="work-card__title" data-vt="title"><a href="/projects/homehub/">HomeHub</a></h3>
             <p class="work-card__desc">An iOS-inspired smart home dashboard: Philips Hue control, live Arlo camera streaming, scenes and automations. A React 19 PWA on Cloudflare.</p>
+            <p class="project-health" data-health="homehub"></p>
             <ul class="tag-list"><li class="tag">TypeScript</li><li class="tag">React</li><li class="tag">Cloudflare Workers</li><li class="tag">PWA</li></ul>
             <div class="work-card__actions">
               <a class="link" href="/projects/homehub/">Case study</a>
@@ -584,6 +586,7 @@
             <p class="eyebrow">Game Development</p>
             <h3 class="work-card__title" data-vt="title"><a href="/projects/guess/">Andernator</a></h3>
             <p class="work-card__desc">An Akinator-style guessing game that shows its reasoning: Bayesian scoring over 53,000+ characters, with every question explained.</p>
+            <p class="project-health" data-health="guess"></p>
             <ul class="tag-list"><li class="tag">TypeScript</li><li class="tag">React</li><li class="tag">Cloudflare D1</li><li class="tag">Cloudflare Workers</li></ul>
             <div class="work-card__actions">
               <a class="link" href="/projects/guess/">Case study</a>
@@ -601,6 +604,7 @@
             <p class="eyebrow">Tools &amp; Automation</p>
             <h3 class="work-card__title" data-vt="title"><a href="/projects/and3rn3t/">andernet.dev — This Portfolio</a></h3>
             <p class="work-card__desc">The site you&#39;re on: plain ES modules on GitHub Pages, pages pre-rendered from JSON, a WebAssembly particle hero, and a Cloudflare Worker for the live parts.</p>
+            <p class="project-health" data-health="and3rn3t"></p>
             <ul class="tag-list"><li class="tag">JavaScript</li><li class="tag">WebAssembly</li><li class="tag">Cloudflare Workers</li><li class="tag">GitHub Actions</li></ul>
             <div class="work-card__actions">
               <a class="link" href="/projects/and3rn3t/">Case study</a>
@@ -618,6 +622,7 @@
             <p class="eyebrow">DevOps &amp; Infrastructure</p>
             <h3 class="work-card__title" data-vt="title"><a href="/projects/minecraft/">Minecraft Server for Raspberry Pi 5</a></h3>
             <p class="work-card__desc">A Minecraft server stack for the Raspberry Pi 5: Docker deployment, automated and offsite backups, a Flask REST API and a React admin panel.</p>
+            <p class="project-health" data-health="minecraft"></p>
             <ul class="tag-list"><li class="tag">Python</li><li class="tag">Docker</li><li class="tag">React</li><li class="tag">Bash</li></ul>
             <div class="work-card__actions">
               <a class="link" href="/projects/minecraft/">Case study</a>
@@ -635,6 +640,7 @@
             <p class="eyebrow">Mobile Applications</p>
             <h3 class="work-card__title" data-vt="title"><a href="/projects/weather-app/">Weather for iOS 26</a></h3>
             <p class="work-card__desc">A SwiftUI weather app for iOS 26 with Liquid Glass design, widgets and Live Activities, plus an Android companion in Jetpack Compose.</p>
+            <p class="project-health" data-health="weather-app"></p>
             <ul class="tag-list"><li class="tag">Swift</li><li class="tag">SwiftUI</li><li class="tag">SwiftData</li><li class="tag">Kotlin</li></ul>
             <div class="work-card__actions">
               <a class="link" href="/projects/weather-app/">Case study</a>
@@ -782,7 +788,31 @@
           <!-- prettier-ignore -->
           <div class="post-list" id="blog-posts" role="group" aria-label="Blog posts">
             <!-- gen:writing -->
-            <article class="post-row" data-slug="making-a-portfolio-agent-ready">
+            <article class="post-row" data-slug="drawing-a-project-card-inside-claude">
+          <time class="post-row__date" datetime="2026-12-06">Dec 6, 2026</time>
+          <div class="post-row__main">
+            <h3 class="post-row__title"><a href="/posts/drawing-a-project-card-inside-claude/">Drawing a Project Card Inside Claude with MCP Apps</a></h3>
+            <p class="post-row__summary">This site&#39;s MCP server can now draw a project card and a status panel inside Claude. What MCP Apps took, a stale tool list, and why you can&#39;t ask the model whether the card appeared.</p>
+          </div>
+          <p class="post-row__time">3 min read</p>
+        </article>
+        <article class="post-row" data-slug="asking-the-browsers-own-model-about-this-site">
+          <time class="post-row__date" datetime="2026-12-06">Dec 6, 2026</time>
+          <div class="post-row__main">
+            <h3 class="post-row__title"><a href="/posts/asking-the-browsers-own-model-about-this-site/">Asking the Browser&#39;s Own Model About This Site</a></h3>
+            <p class="post-row__summary">An opt-in experiment where Chrome&#39;s built-in model picks which pages of this site answer a question. How it was kept from inventing pages, how it learned to decline, and why automation could not measure it.</p>
+          </div>
+          <p class="post-row__time">3 min read</p>
+        </article>
+        <article class="post-row" data-slug="the-back-forward-cache-was-already-working">
+          <time class="post-row__date" datetime="2026-12-06">Dec 6, 2026</time>
+          <div class="post-row__main">
+            <h3 class="post-row__title"><a href="/posts/the-back-forward-cache-was-already-working/">The Back/Forward Cache Was Already Working</a></h3>
+            <p class="post-row__summary">I set out to get this site into the browser&#39;s back/forward cache and found it was already there. What I measured, what has changed in Chrome, and the guard I shipped instead of a fix.</p>
+          </div>
+          <p class="post-row__time">3 min read</p>
+        </article>
+        <article class="post-row" data-slug="making-a-portfolio-agent-ready">
           <time class="post-row__date" datetime="2026-11-13">Nov 13, 2026</time>
           <div class="post-row__main">
             <h3 class="post-row__title"><a href="/posts/making-a-portfolio-agent-ready/">Making a Portfolio Agent-Ready: llms.txt, MCP and WebMCP</a></h3>
@@ -990,6 +1020,9 @@
             </span>
           </li>
           <li><a class="link" href="/status/">Status</a></li>
+          <!-- gen:year -->
+          <li><a class="link" href="/year/2026/">2026 in review</a></li>
+          <!-- /gen:year -->
           <li>
             <span class="site-footer__views" data-view-widget hidden>
               <span data-view-count>0</span> views
@@ -1004,6 +1037,8 @@
               >Source</a
             >
           </li>
+          <li><a class="link" href="/radar/">Tech radar</a></li>
+          <li><a class="link" href="/changelog/">Changelog</a></li>
           <li><a class="link" href="/feed.xml">RSS</a></li>
           <li><a class="link" href="#home">Back to top</a></li>
         </ul>

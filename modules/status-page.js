@@ -241,6 +241,49 @@ export function formatVital(vital, value) {
     return vital.unit === 'ms' ? formatMs(value) : String(value);
 }
 
+/** The real-browser check's pages, as the page names them (worker/browser-check.js). */
+export const BROWSER_PAGE_NAMES = { home: 'Home page', post: 'Newest post', status: 'This page' };
+/** A daily check older than this has missed a run, which is worth saying. */
+const STALE_BROWSER_CHECK_MS = 36 * 60 * 60 * 1000;
+const LCP_LIMIT_MS = VITALS.find(vital => vital.key === 'lcpMs').limit;
+const CLS_LIMIT = VITALS.find(vital => vital.key === 'cls').limit;
+
+const plural = (n, noun) => `${formatCount(n)} ${noun}${n === 1 ? '' : 's'}`;
+
+/**
+ * What went wrong on one page of the real-browser check, in words; empty when nothing did.
+ * scripts/check-browser.mjs applies the same rules before it opens an issue.
+ * @param {{ ok: boolean, csp: number, errors: number, lcpMs: number | null, cls: number | null, bfcache: boolean | null }} page
+ * @returns {string[]}
+ */
+export function browserPageProblems(page) {
+    if (!page.ok) return ['did not load'];
+    const problems = [];
+    if (page.csp > 0) problems.push(plural(page.csp, 'policy violation'));
+    if (page.errors > 0) problems.push(plural(page.errors, 'console error'));
+    if (page.lcpMs > LCP_LIMIT_MS) problems.push(`slow main content (${formatMs(page.lcpMs)})`);
+    if (page.cls > CLS_LIMIT) problems.push(`layout shift ${page.cls}`);
+    if (page.bfcache === false) problems.push('not restored from the back/forward cache');
+    return problems;
+}
+
+/**
+ * The headline of the real-browser check: passed, how many problems, or a dash, and when it ran.
+ * @param {{ at: string | null, pages: object[] } | null | undefined} check
+ * @returns {{ value: string, note: string }}
+ */
+export function browserCheckStatus(check, now = new Date()) {
+    if (!check) return { value: DASH, note: 'Not available right now.' };
+    const at = parseTime(check.at);
+    if (!at || !check.pages.length) return { value: DASH, note: 'No check in the last 7 days.' };
+    const problems = check.pages.reduce((sum, page) => sum + browserPageProblems(page).length, 0);
+    const stale = now.getTime() - at.getTime() > STALE_BROWSER_CHECK_MS;
+    return {
+        value: problems === 0 ? 'Passed' : plural(problems, 'problem'),
+        note: `${stale ? 'Last ran' : 'Ran'} ${relativeTime(at, now)}${stale ? ': a daily run was missed' : ''}`,
+    };
+}
+
 // ── Drawing ──────────────────────────────────────────────────────────────────
 
 /** @returns {HTMLElement} an element with a class and text, written as text */
@@ -359,6 +402,68 @@ function renderCsp(root, csp, now) {
                 el('span', 'rank__value', formatCount(row.count))
             );
             return item;
+        })
+    );
+}
+
+/**
+ * How a script error is named on the page: its class, and which of the site's scripts ("TypeError
+ * in ui.js"). The Worker sends "unknown" when a rejection carried no script.
+ * @param {{ name: string, file: string }} row
+ */
+export function clientErrorLabel(row) {
+    const file = row.file && row.file !== 'unknown' ? row.file.split('/').pop() : '';
+    return file ? `${row.name} in ${file}` : row.name;
+}
+
+/** The script errors the site's pages reported in 7 days, and the most frequent kinds. */
+function renderClientErrors(root, clientErrors) {
+    setText(
+        root,
+        '[data-stat="client-errors-7d"]',
+        clientErrors ? formatCount(clientErrors.last7d) : DASH
+    );
+    renderRank(
+        root,
+        'client-errors',
+        clientErrors
+            ? clientErrors.top.map(row => ({
+                  name: clientErrorLabel(row),
+                  value: row.count,
+                  label: formatCount(row.count),
+              }))
+            : null,
+        'None in the last 7 days.'
+    );
+}
+
+/** The latest real-browser check: the headline, then one row per page with its LCP. */
+function renderBrowserCheck(root, check, now) {
+    const { value, note } = browserCheckStatus(check, now);
+    setText(root, '[data-stat="browser-check"]', value);
+    setText(root, '[data-stat="browser-check-note"]', note);
+    const list = $(root, '[data-browser-check]');
+    if (!list) return;
+    list.replaceChildren(
+        ...(check?.pages ?? []).map(page => {
+            const name = BROWSER_PAGE_NAMES[page.page] ?? page.page;
+            const problems = browserPageProblems(page);
+            const restored = page.bfcache === true ? ', restored from the back/forward cache' : '';
+            const hint = problems.length
+                ? problems.join(', ')
+                : `no policy violations or console errors${restored}`;
+            if (!page.ok || page.lcpMs === null) {
+                return meterRow({ name, hint, fill: 0, figure: DASH, rating: 'over' });
+            }
+            const { fill } = rateVital(page.lcpMs, LCP_LIMIT_MS);
+            return meterRow({
+                name,
+                hint,
+                fill,
+                figure: formatMs(page.lcpMs),
+                note: `main content; layout shift ${page.cls}`,
+                rating: problems.length ? 'over' : 'good',
+            });
         })
     );
 }
@@ -548,6 +653,125 @@ function renderUptime(root, uptime, now) {
     host.replaceChildren(table);
 }
 
+// ========================================
+// Lighthouse over time (#453), from /lighthouse-history.json
+// ========================================
+
+const LIGHTHOUSE_CATEGORIES = [
+    ['performance', 'Performance'],
+    ['accessibility', 'Accessibility'],
+    ['bestPractices', 'Best practices'],
+    ['seo', 'SEO'],
+];
+const FORM_FACTORS = [
+    ['desktop', 'Desktop'],
+    ['mobile', 'Phone'],
+];
+export const TREND_POINTS = 20;
+
+/**
+ * Per form factor, the latest row and the last TREND_POINTS scores of each category, oldest first.
+ * @param {{ runs?: object[] } | null} history
+ */
+export function lighthouseTrends(history) {
+    const runs = Array.isArray(history?.runs) ? history.runs : [];
+    return FORM_FACTORS.map(([key, label]) => {
+        const rows = runs.filter(row => row.formFactor === key).slice(-TREND_POINTS);
+        const latest = rows.at(-1) ?? null;
+        return {
+            key,
+            label,
+            latest,
+            categories: LIGHTHOUSE_CATEGORIES.map(([field, name]) => ({
+                field,
+                name,
+                value: latest?.[field] ?? null,
+                points: rows.map(row => row[field]).filter(Number.isFinite),
+            })),
+        };
+    }).filter(form => form.latest);
+}
+
+/** A small line of scores 0-100, oldest on the left: drawn with SVG attributes, no style. */
+function sparkline(points) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const width = 96;
+    const height = 20;
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.setAttribute('width', String(width));
+    svg.setAttribute('height', String(height));
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', 'meter__hint');
+    if (points.length < 2) return svg;
+    // 50 to 100 fills the height: the scores that matter live up there
+    const y = score => height - 1 - ((Math.max(50, score) - 50) / 50) * (height - 2);
+    const step = width / (points.length - 1);
+    const line = document.createElementNS(NS, 'polyline');
+    line.setAttribute(
+        'points',
+        points.map((p, i) => `${(i * step).toFixed(1)},${y(p).toFixed(1)}`).join(' ')
+    );
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke', 'currentColor');
+    line.setAttribute('stroke-width', '1.5');
+    svg.append(line);
+    return svg;
+}
+
+function renderLighthouse(root, history) {
+    const box = $(root, '[data-lighthouse]');
+    if (!box) return;
+    const forms = lighthouseTrends(history);
+    if (!forms.length) {
+        const empty = el('p', 'status-note', 'No Lighthouse runs recorded yet.');
+        box.replaceChildren(empty);
+        return;
+    }
+    box.replaceChildren(
+        ...forms.flatMap(form => {
+            const { latest } = form;
+            const heading = el('h3', 'status-subtitle', form.label);
+            const facts = el(
+                'p',
+                'status-note',
+                `Last run ${latest.date} (${latest.sha}): largest paint ${formatMs(latest.lcpMs)}, layout shift ${latest.cls}, blocking ${formatMs(latest.tbtMs)}.`
+            );
+            const list = el('ul', 'meter-list');
+            list.append(
+                ...form.categories.map(category => {
+                    const row = meterRow({
+                        name: category.name,
+                        fill: category.value ?? 0,
+                        figure: category.value === null ? DASH : String(category.value),
+                        note:
+                            category.points.length > 1
+                                ? `Lowest ${Math.min(...category.points)} in the last ${category.points.length} runs`
+                                : 'One run so far',
+                        rating: category.value !== null && category.value < 90 ? 'over' : undefined,
+                    });
+                    row.querySelector('.meter__label').append(sparkline(category.points));
+                    return row;
+                })
+            );
+            return [heading, facts, list];
+        })
+    );
+}
+
+/** The history is a published file that changes once a day: loaded once, never refreshed. */
+async function loadLighthouse(root) {
+    try {
+        const response = await fetch('/lighthouse-history.json', {
+            signal: AbortSignal.timeout(15_000),
+        });
+        renderLighthouse(root, response.ok ? await response.json() : null);
+    } catch (err) {
+        debug.warn('[Status] Could not load the Lighthouse history:', err.message);
+        renderLighthouse(root, null);
+    }
+}
+
 /**
  * Draw everything from one /stats answer.
  * @param {Element} root
@@ -561,6 +785,8 @@ export function renderStatus(root, stats, now = new Date()) {
     renderVitals(root, stats.vitals);
     renderEdge(root, stats.edge);
     renderCsp(root, stats.csp, now);
+    renderClientErrors(root, stats.clientErrors);
+    renderBrowserCheck(root, stats.browserCheck, now);
     renderAgents(root, stats);
     const generated = parseTime(stats.generatedAt);
     setText(
@@ -578,6 +804,8 @@ const NO_STATS = {
     vitals: null,
     crawlers: null,
     csp: null,
+    clientErrors: null,
+    browserCheck: null,
     edge: null,
 };
 
@@ -616,7 +844,7 @@ export async function initStatusPage() {
     const root = document.querySelector('[data-status-root]');
     if (!root) return;
     root.setAttribute('aria-busy', 'true');
-    await loadStatus(root);
+    await Promise.all([loadStatus(root), loadLighthouse(root)]);
     root.removeAttribute('aria-busy');
     setInterval(() => {
         if (!document.hidden) loadStatus(root);

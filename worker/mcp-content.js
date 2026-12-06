@@ -64,8 +64,8 @@ export const PROMPTS = [
         args: {},
         text: () =>
             `Summarise what is new at ${SITE_ORIGIN}.\n\n` +
-            'Call get_recent_activity for the latest public GitHub activity and list_posts for the newest posts. ' +
-            'Report the newest post and the latest activity with their dates and links, in a few sentences. ' +
+            'Call get_recent_activity for the latest public GitHub activity, list_posts for the newest posts and recent_changes (limit 5) for what changed on the site itself. ' +
+            'Report the newest post, the latest activity and the site changes with their dates and links, in a few sentences. ' +
             'State nothing the tools did not return.',
     },
 ];

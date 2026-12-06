@@ -31,12 +31,53 @@ export const GENERATED = [
     test: p => p.startsWith('lab/'),
     source: '`lab-data.json` or `scripts/templates/lab-page.mjs`',
   },
+  {
+    test: p => p.startsWith('year/'),
+    source:
+      '`data/years/<yyyy>.json` (run `node scripts/year-review.mjs`) or `scripts/templates/year-page.mjs`',
+  },
+  {
+    test: p => p.startsWith('changelog/'),
+    source:
+      '`data/changelog.json` (run `node scripts/update-changelog.mjs`) or `scripts/templates/changelog-page.mjs`',
+  },
+  {
+    test: p => p.startsWith('radar/'),
+    source:
+      '`data/radar.json` (run `node scripts/update-radar.mjs`; hand edits go in `data/radar-overrides.json`) or `scripts/templates/radar-page.mjs`',
+  },
+  {
+    test: p => p === 'data/radar.json',
+    source:
+      '`scripts/update-radar.mjs` (the daily data workflow runs it); hand edits go in `data/radar-overrides.json`',
+  },
+  {
+    test: p => p.startsWith('audio/posts/'),
+    source:
+      '`scripts/render-post-audio.mjs` (the daily data workflow runs it; it reads `posts-data.json`)',
+  },
+  {
+    test: p => p === 'data/changelog.json',
+    source: '`scripts/update-changelog.mjs` (the daily data workflow runs it)',
+  },
+  {
+    test: p => p.startsWith('data/years/'),
+    source: '`scripts/year-review.mjs` (run it, or the year-review.yml workflow)',
+  },
   { test: p => p === 'feed.xml', source: '`posts-data.json` and `scripts/generate-site.mjs`' },
   { test: p => p === 'llms.txt', source: '`scripts/templates/llms.mjs` and the data files' },
   { test: p => p === '404.html', source: '`scripts/templates/`' },
   {
     test: p => /^images\/projects\/.+-cover-(light|dark)\.svg$/.test(p),
     source: '`scripts/generate-site.mjs` (covers for projects without a screenshot)',
+  },
+  {
+    test: p => p === 'lighthouse-history.json',
+    source: '`scripts/update-lighthouse-history.mjs` (the daily data workflow runs it)',
+  },
+  {
+    test: p => p === 'repo-health.json',
+    source: '`update-github-data.yml` / `scripts/update-github-data.py` (written by CI)',
   },
   {
     test: p => p === 'github-data.json',

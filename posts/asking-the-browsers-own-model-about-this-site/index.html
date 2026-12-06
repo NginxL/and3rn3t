@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
+         this must come before any other style. Keep it identical to the statement at the top of
+         styles/core.css. -->
+    <style>
+      @layer scale, reset, tokens, base, components, sections, utilities;
+      /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
+         (a unit test checks); it must be inline, see the note there. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
+    </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <title>Asking the Browser&#39;s Own Model About This Site | Matthew Anderson</title>
+    <meta name="description" content="An opt-in experiment where Chrome&#39;s built-in model picks which pages of this site answer a question. How it was kept from inventing pages, how it learned to decline, and why automation could not measure it." />
+    <meta name="author" content="Matthew Anderson" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d0b" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://andernet.dev/posts/asking-the-browsers-own-model-about-this-site/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Matthew Anderson's Blog" href="/feed.xml" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Matthew Anderson Portfolio" />
+    <meta property="og:url" content="https://andernet.dev/posts/asking-the-browsers-own-model-about-this-site/" />
+    <meta property="og:title" content="Asking the Browser&#39;s Own Model About This Site | Matthew Anderson" />
+    <meta property="og:description" content="An opt-in experiment where Chrome&#39;s built-in model picks which pages of this site answer a question. How it was kept from inventing pages, how it learned to decline, and why automation could not measure it." />
+    <meta property="og:image" content="https://andernet.dev/og/posts/asking-the-browsers-own-model-about-this-site.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Asking the Browser&#39;s Own Model About This Site | Matthew Anderson" />
+    <meta name="twitter:description" content="An opt-in experiment where Chrome&#39;s built-in model picks which pages of this site answer a question. How it was kept from inventing pages, how it learned to decline, and why automation could not measure it." />
+    <meta name="twitter:image" content="https://andernet.dev/og/posts/asking-the-browsers-own-model-about-this-site.png" />
+    <meta property="article:published_time" content="2026-12-06" />
+    <meta property="article:author" content="Matthew Anderson" />
+    <meta property="article:tag" content="AI" />
+    <meta property="article:tag" content="Browsers" />
+    <meta property="article:tag" content="JavaScript" />
+    <meta property="article:tag" content="Experiments" />
+
+    <!-- Names a project's image and title for the transition between its card and its page.
+         A classic script in the head: it must listen before the page first renders. -->
+    <script src="/modules/page-transitions.js"></script>
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles/core.css" />
+    <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/listen.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Asking the Browser's Own Model About This Site",
+  "description": "An opt-in experiment where Chrome's built-in model picks which pages of this site answer a question. How it was kept from inventing pages, how it learned to decline, and why automation could not measure it.",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "url": "https://andernet.dev/posts/asking-the-browsers-own-model-about-this-site/",
+  "mainEntityOfPage": "https://andernet.dev/posts/asking-the-browsers-own-model-about-this-site/",
+  "image": "https://andernet.dev/og/posts/asking-the-browsers-own-model-about-this-site.png",
+  "keywords": "AI, Browsers, JavaScript, Experiments",
+  "inLanguage": "en-US",
+  "author": {
+    "@type": "Person",
+    "name": "Matthew Anderson",
+    "url": "https://andernet.dev",
+    "@id": "https://andernet.dev/#person"
+  },
+  "publisher": {
+    "@id": "https://andernet.dev/#person"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://andernet.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Writing",
+      "item": "https://andernet.dev/#writing"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Asking the Browser's Own Model About This Site",
+      "item": "https://andernet.dev/posts/asking-the-browsers-own-model-about-this-site/"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <div class="reading-progress" aria-hidden="true"></div>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <nav class="site-nav scrolled" aria-label="Main navigation">
+      <div class="wrap site-nav__inner">
+        <a href="/" class="site-nav__logo">@and3rn3t</a>
+        <div class="site-nav__actions">
+          <a class="link site-nav__back" href="/#writing">All posts</a>
+          <button
+            type="button"
+            class="icon-button"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme (T)"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#moon"></use></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main" class="article">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/#writing">Writing</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Asking the Browser&#39;s Own Model About This Site</span>
+        </nav>
+
+        <article class="post">
+          <header class="post-head">
+            <p class="eyebrow">
+              <time datetime="2026-12-06">December 6, 2026</time>
+              <span aria-hidden="true">&middot;</span>
+              <span class="post-head__reading"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#clock"></use></svg> 3 min read</span>
+            </p>
+            <h1 class="post-head__title">Asking the Browser&#39;s Own Model About This Site</h1>
+            <ul class="tag-list" aria-label="Tags"><li class="tag">AI</li><li class="tag">Browsers</li><li class="tag">JavaScript</li><li class="tag">Experiments</li></ul>
+          </header>
+          <figure class="post-listen">
+            <figcaption>
+              Listen &middot; 3 min &middot; a generated reading, not my voice &middot;
+              <a class="link" href="/posts/podcast.xml">podcast feed</a>
+            </figcaption>
+            <audio controls preload="none" src="/audio/posts/asking-the-browsers-own-model-about-this-site.mp3" aria-label="Listen to Asking the Browser&#39;s Own Model About This Site"></audio>
+          </figure>
+          <div class="prose"><p>This site has a rule that no AI model runs on my servers for visitors. Some browsers now ship a model of their own, though. Chrome's Prompt API runs it on the visitor's device, so nothing leaves the machine and nothing costs me anything. That made a small experiment possible: ask the portfolio a question in plain words and let the browser's model point at the right pages.</p>
+
+<h3>The model chooses, the site speaks</h3>
+<p>The most important decision was what the model is allowed to produce. It never writes an answer. It gets the site's list of projects and posts, about 1,100 tokens, and may only reply with page ids from that list. The reply is constrained by a JSON schema in which the ids are an enum, so it cannot name a page that does not exist. The search palette then shows the chosen pages using their own copy, with a note that a model picked them and might be wrong.</p>
+
+<h3>How well it worked</h3>
+<p>I measured it with the real model on 15 questions made from the site's own data, in desktop Chrome, one run each:</p>
+<ul>
+<li>For 13 questions with a right page, that page came first 12 times.</li>
+<li>It declined both questions the site cannot answer.</li>
+<li>Across three runs, it never named a page that is not on the site.</li>
+<li>The first answer took about 9 seconds while the model loaded; later ones took under 2.</li>
+</ul>
+<p>That is a small sample on one machine, and it measures whether the right page was found, not how many wrong ones came with it. It is good enough to keep as an experiment, not to make the default.</p>
+
+<h3>Teaching it to say no</h3>
+<p>The first version picked a page for every question, including "What is the capital of Australia?". Two changes fixed it: the answer now has to start by saying whether anything fits, and the prompt shows the model one example where nothing does. After that it declined both questions it should, at the cost of one answer it had been getting right.</p>
+<p>My first test of declining was a question about the weather, and the model picked a page. That was fair: the site has a weather app. A test of "no" has to ask about something the site is genuinely not about.</p>
+
+<h3>Why automation couldn't test it</h3>
+<p>I expected to run the measurements from a test script. In Playwright's browser the model reported itself unavailable, because the launch flags switch it off. A plain Chrome with a fresh profile sat at "downloading" for ten minutes without fetching anything. The model only installed and ran in my own Chrome, started from a real click. So the evaluation became a page I open myself, which runs the questions and reports the results.</p>
+
+<h3>Try it</h3>
+<p>The experiment is off by default and listed on the <a href="/lab/">lab page</a>. Turn it on there, or open the site with <code>?lab=ask</code>, then press Ctrl or Cmd K, type a question and choose "Ask". It needs desktop Chrome with the Prompt API, plenty of disk space and a capable GPU, so most visitors won't see the option. That is fine for an experiment.</p></div>
+        </article>
+
+        <nav class="pager" aria-label="More posts">
+          <a class="pager__link pager__link--prev" href="/posts/drawing-a-project-card-inside-claude/" rel="prev">
+            <span class="eyebrow">Newer post</span>
+            <span class="pager__title">Drawing a Project Card Inside Claude with MCP Apps</span>
+          </a>
+          <a class="pager__link pager__link--next" href="/posts/the-back-forward-cache-was-already-working/" rel="next">
+            <span class="eyebrow">Older post</span>
+            <span class="pager__title">The Back/Forward Cache Was Already Working</span>
+          </a>
+        </nav>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p class="site-footer__note">Matthew Anderson &middot; <a class="link" href="/">andernet.dev</a></p>
+        <ul class="site-footer__links">
+          <li>
+            <span class="site-footer__views" data-edge-widget hidden>
+              <a class="link" href="/status/" data-edge-receipt></a>
+              <span data-presence hidden></span>
+            </span>
+          </li>
+          <li><a class="link" href="/status/">Status</a></li>
+          <li><a class="link" href="/year/2026/">2026 in review</a></li>
+          <li><a class="link" href="/#projects">All projects</a></li>
+          <li>
+            <a class="link" href="https://github.com/and3rn3t/and3rn3t" target="_blank" rel="noopener noreferrer">Source</a>
+          </li>
+          <li><a class="link" href="/radar/">Tech radar</a></li>
+          <li><a class="link" href="/changelog/">Changelog</a></li>
+          <li><a class="link" href="/feed.xml">RSS</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script type="module" src="/modules/post-page.js"></script>
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "883fb1c6a2c744d4b745475d92f474bf"}'
+    ></script>
+  </body>
+</html>

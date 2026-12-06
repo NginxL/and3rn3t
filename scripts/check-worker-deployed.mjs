@@ -2,12 +2,12 @@
 /**
  * Report when the live Worker is older than the last commit that changed it.
  *
- * Worker deploys wait for an explicit go (the ship-worker skill), so a merge to main can sit
- * undeployed with nothing to show for it. `pnpm deploy:worker` tags each Worker version with the
- * short SHA it was deployed from, /api/edge reports that tag, and this compares it with the
- * history: the deploy is current when its commit contains the newest commit that touched
- * worker/ or wrangler.toml. Report only (a `::warning::`), because "merged, not yet deployed" is
- * a normal state between a merge and a go.
+ * deploy-site.yml deploys the Worker with the site on every merge that changes either, but a
+ * failed or skipped run leaves main undeployed with nothing to show for it. `pnpm deploy:worker`
+ * tags each version with the short SHA it was deployed from, /api/edge reports that tag, and this
+ * compares it with the history: the deploy is current when its commit contains the newest commit
+ * that touched worker/ or wrangler.toml. Report only (a `::warning::`), because "merged, not yet
+ * deployed" is a normal state while the deploy runs.
  *
  * Needs the full git history (a shallow clone cannot place the tag).
  * Usage: pnpm check:worker-deployed [url]

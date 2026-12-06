@@ -5,7 +5,7 @@
     <link>https://andernet.dev/#writing</link>
     <description>Technical posts on health tech, IoT, data engineering, and whatever else captures my attention.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 13 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
     <managingEditor>and3rn3t@icloud.com (Matthew Anderson)</managingEditor>
     <webMaster>and3rn3t@icloud.com (Matthew Anderson)</webMaster>
     <atom:link href="https://andernet.dev/feed.xml" rel="self" type="application/rss+xml"/>
@@ -14,6 +14,118 @@
       <title>Matthew Anderson</title>
       <link>https://andernet.dev</link>
     </image>
+
+    <item>
+      <title>Drawing a Project Card Inside Claude with MCP Apps</title>
+      <link>https://andernet.dev/posts/drawing-a-project-card-inside-claude/</link>
+      <guid isPermaLink="false">https://andernet.dev/posts/drawing-a-project-card-inside-claude</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>This site&#39;s MCP server can now draw a project card and a status panel inside Claude. What MCP Apps took, a stale tool list, and why you can&#39;t ask the model whether the card appeared.</description>
+      <category>MCP</category>
+      <category>AI Agents</category>
+      <category>Claude</category>
+      <category>Cloudflare Workers</category>
+      <content:encoded><![CDATA[
+        <p>This site's MCP server at <code>/mcp</code> already let an assistant read my projects, posts and site stats as text. MCP Apps go one step further: a tool can come with a small interface that the client draws in the conversation. I added two. <code>show_project</code> draws a project card, and <code>show_status</code> draws the status panel with the uptime strip, Web Vitals and API latency.</p>
+
+<h3>What it took</h3>
+<ul>
+<li><strong>A view per tool.</strong> Each app tool points to an HTML resource built with the <code>@modelcontextprotocol/ext-apps</code> SDK. The card and the panel draw from the same data the text tools return, so there is one source of truth.</li>
+<li><strong>Typed results.</strong> Every tool now declares an <code>outputSchema</code> and returns <code>structuredContent</code>. The card reads those typed fields instead of parsing text.</li>
+<li><strong>A stable origin.</strong> Claude serves each app's view from its own sandboxed origin, derived from the server's address. The resource declares that domain and the one CDN its script loads from, so the sandbox's Content-Security-Policy lets it run.</li>
+<li><strong>Not much weight.</strong> The first app added about 4.3 KiB to the Worker.</li>
+</ul>
+<p>No directory listing was needed. Added as a custom connector, the cards render in Claude marked "Unverified", which is honest for a server nobody has reviewed.</p>
+
+<h3>The stale tool list</h3>
+<p>The second app was a tenth tool, and Claude Desktop kept listing nine after I reconnected. The server was right; the client was holding on to the old list. I had added the tool without changing the server's version. Bumping the version to 1.2.0 and starting a new chat fixed it. A test now ties the version to the tool list, so adding a tool without a bump fails the build.</p>
+
+<h3>The model can't see the card</h3>
+<p>The model in the chat never sees the interface it triggers. Whatever Claude says about the card is not evidence that it appeared, because the model only sees the tool's data. The only test is to look at the screen.</p>
+<p>The same blind spot made answers repetitive: Claude would draw the card and then restate everything on it. The tool's description now tells the model that where the client shows the card, the user already sees it, so it should add a sentence at most.</p>
+
+<h3>Try it</h3>
+<p>In Claude, add a custom connector with the address <code>https://andernet.dev/mcp</code> and sign-in off, then ask to see one of my projects or how the site is doing. The tools only read, the server needs no account, and in clients without MCP Apps the same tools answer in plain text.</p>
+      ]]></content:encoded>
+    </item>
+
+    <item>
+      <title>Asking the Browser&#39;s Own Model About This Site</title>
+      <link>https://andernet.dev/posts/asking-the-browsers-own-model-about-this-site/</link>
+      <guid isPermaLink="false">https://andernet.dev/posts/asking-the-browsers-own-model-about-this-site</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>An opt-in experiment where Chrome&#39;s built-in model picks which pages of this site answer a question. How it was kept from inventing pages, how it learned to decline, and why automation could not measure it.</description>
+      <category>AI</category>
+      <category>Browsers</category>
+      <category>JavaScript</category>
+      <category>Experiments</category>
+      <content:encoded><![CDATA[
+        <p>This site has a rule that no AI model runs on my servers for visitors. Some browsers now ship a model of their own, though. Chrome's Prompt API runs it on the visitor's device, so nothing leaves the machine and nothing costs me anything. That made a small experiment possible: ask the portfolio a question in plain words and let the browser's model point at the right pages.</p>
+
+<h3>The model chooses, the site speaks</h3>
+<p>The most important decision was what the model is allowed to produce. It never writes an answer. It gets the site's list of projects and posts, about 1,100 tokens, and may only reply with page ids from that list. The reply is constrained by a JSON schema in which the ids are an enum, so it cannot name a page that does not exist. The search palette then shows the chosen pages using their own copy, with a note that a model picked them and might be wrong.</p>
+
+<h3>How well it worked</h3>
+<p>I measured it with the real model on 15 questions made from the site's own data, in desktop Chrome, one run each:</p>
+<ul>
+<li>For 13 questions with a right page, that page came first 12 times.</li>
+<li>It declined both questions the site cannot answer.</li>
+<li>Across three runs, it never named a page that is not on the site.</li>
+<li>The first answer took about 9 seconds while the model loaded; later ones took under 2.</li>
+</ul>
+<p>That is a small sample on one machine, and it measures whether the right page was found, not how many wrong ones came with it. It is good enough to keep as an experiment, not to make the default.</p>
+
+<h3>Teaching it to say no</h3>
+<p>The first version picked a page for every question, including "What is the capital of Australia?". Two changes fixed it: the answer now has to start by saying whether anything fits, and the prompt shows the model one example where nothing does. After that it declined both questions it should, at the cost of one answer it had been getting right.</p>
+<p>My first test of declining was a question about the weather, and the model picked a page. That was fair: the site has a weather app. A test of "no" has to ask about something the site is genuinely not about.</p>
+
+<h3>Why automation couldn't test it</h3>
+<p>I expected to run the measurements from a test script. In Playwright's browser the model reported itself unavailable, because the launch flags switch it off. A plain Chrome with a fresh profile sat at "downloading" for ten minutes without fetching anything. The model only installed and ran in my own Chrome, started from a real click. So the evaluation became a page I open myself, which runs the questions and reports the results.</p>
+
+<h3>Try it</h3>
+<p>The experiment is off by default and listed on the <a href="/lab/">lab page</a>. Turn it on there, or open the site with <code>?lab=ask</code>, then press Ctrl or Cmd K, type a question and choose "Ask". It needs desktop Chrome with the Prompt API, plenty of disk space and a capable GPU, so most visitors won't see the option. That is fine for an experiment.</p>
+      ]]></content:encoded>
+    </item>
+
+    <item>
+      <title>The Back/Forward Cache Was Already Working</title>
+      <link>https://andernet.dev/posts/the-back-forward-cache-was-already-working/</link>
+      <guid isPermaLink="false">https://andernet.dev/posts/the-back-forward-cache-was-already-working</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>I set out to get this site into the browser&#39;s back/forward cache and found it was already there. What I measured, what has changed in Chrome, and the guard I shipped instead of a fix.</description>
+      <category>Performance</category>
+      <category>Browsers</category>
+      <category>JavaScript</category>
+      <category>Testing</category>
+      <content:encoded><![CDATA[
+        <p>Press Back and one of two things happens. Either the previous page is rebuilt from scratch, or it comes back instantly from the back/forward cache, with its scroll position and its running JavaScript intact. I set out to get this site into that cache. It turned out to be there already, and the more useful result was learning why.</p>
+
+<h3>The premise</h3>
+<p>The home page keeps a WebSocket open to show how many people are here right now. The usual advice is that an open WebSocket keeps a page out of the back/forward cache, so the plan was to fix that.</p>
+
+<h3>What I measured</h3>
+<p>Before changing anything, I measured the live site in full Chromium. The stripped-down headless browser that test runners often use opts out of the cache entirely, so a test there can only ever answer no. With the real socket open, the home page, a post and the status page were all restored: <code>pageshow</code> reported <code>persisted</code>, the same JavaScript context came back, and Chrome reported no reason for blocking it.</p>
+<p>The reason was already in the code. The presence script closes its socket when the tab is hidden and opens a new one when the tab is shown again. I checked that too: the first socket closed before the page was left, and a second one opened after the restore and received messages.</p>
+
+<h3>The old blockers aren't always blockers</h3>
+<p>Much of the advice about the cache is out of date. In the Chrome I tested, a page with an <code>unload</code> handler, a page sent with <code>Cache-Control: no-store</code>, and a page with a request still in flight could all be restored. Those used to be the classic reasons a page was left out.</p>
+
+<h3>A guard instead of a fix</h3>
+<p>With nothing to fix, the work became making sure it stays that way:</p>
+<ul>
+<li><strong>A check I run by hand.</strong> <code>pnpm check:bfcache</code> leaves each page and comes back. When a page is not restored, it fails with Chrome's own reason. To see it fail, I opened a popup from the page, which Chrome reports as <code>RelatedActiveContentsExist</code>.</li>
+<li><strong>A unit test that runs on every change.</strong> It fails the build if someone adds an <code>unload</code> or <code>beforeunload</code> handler, removes the socket's close on hide, or sends <code>no-store</code>.</li>
+</ul>
+
+<h3>What I'd tell someone else</h3>
+<ul>
+<li><strong>Measure before you fix.</strong> The plan was built on advice that was true once. Measuring in a real browser first saved a fix for a problem that did not exist.</li>
+<li><strong>Test the real thing.</strong> Playwright's mocked WebSocket is a script shim, not a real socket, so my local end-to-end tests said nothing about how the real one behaves.</li>
+<li><strong>Automated browsers often switch the cache off.</strong> When I later added a daily check from a headless browser, its Chromium reported <code>BackForwardCacheDisabledByCommandLine</code>. That check now records "can't tell" instead of a false "not restored".</li>
+<li><strong>Say what you didn't test.</strong> I only measured Chromium. Safari and Firefox have their own rules.</li>
+</ul>
+      ]]></content:encoded>
+    </item>
 
     <item>
       <title>Making a Portfolio Agent-Ready: llms.txt, MCP and WebMCP</title>

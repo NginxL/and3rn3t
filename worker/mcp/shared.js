@@ -66,12 +66,33 @@ export const summarise = ({ metadata, view }) => ({
     source: view.htmlUrl,
 });
 
-export const projectDetail = found => ({
+/**
+ * A repository's health in the tools' shape, or null when the data file has no entry for it.
+ * @param {object | undefined} health - an entry of repo-health.json
+ */
+export const healthDetail = health =>
+    health
+        ? {
+              ci: health.ci ?? null,
+              failing_workflows: health.failing ?? [],
+              latest_release: health.release
+                  ? { tag: health.release.tag, date: health.release.date, url: health.release.url }
+                  : null,
+              last_push: health.pushed ?? null,
+          }
+        : null;
+
+/**
+ * @param {{ view: object }} found
+ * @param {Map<string, object>} [health] - from loadRepoHealth, keyed by lowercase repo name
+ */
+export const projectDetail = (found, health = new Map()) => ({
     ...summarise(found),
     overview: found.view.longDescription ?? found.view.description,
     highlights: found.view.highlights,
     metrics: found.view.metrics,
     live_demo: found.view.homepage ?? null,
+    health: healthDetail(health.get(String(found.view.slug ?? '').toLowerCase())),
 });
 
 // What each tool returns, as advertised in tools/list. Objects at the root (a list is wrapped),
@@ -94,6 +115,15 @@ const projectDetailSchema = projectSummarySchema.extend({
     highlights: z.array(z.string()).nullish(),
     metrics: z.array(z.object({ value: text, label: text })).nullish(),
     live_demo: maybeText,
+    // CI on the latest commit of the default branch, the latest release and the last push (#449)
+    health: z
+        .object({
+            ci: z.enum(['passing', 'failing']).nullable(),
+            failing_workflows: textList,
+            latest_release: z.object({ tag: text, date: text, url: text }).nullable(),
+            last_push: maybeText,
+        })
+        .nullish(),
 });
 export const OUTPUT = {
     profile: z.object({
@@ -160,6 +190,34 @@ export const OUTPUT = {
         type: text,
         message: maybeText,
         branch: maybeText,
+    }),
+    changes: z.object({
+        changes: z.array(
+            z.object({
+                date: text,
+                section: text,
+                text,
+                pull_request: z.number(),
+                url: text,
+            })
+        ),
+        total: z.number(),
+        changelog: text,
+    }),
+    stack: z.object({
+        as_of: text,
+        repositories: z.number(),
+        entries: z.array(
+            z.object({
+                name: text,
+                quadrant: text,
+                ring: text,
+                active_repos: z.number(),
+                repos: textList,
+                placed_by_hand: z.boolean(),
+            })
+        ),
+        radar: text,
     }),
     // The sections are documented in worker/stats.js; any can be null, so only the stamp is fixed.
     stats: z.looseObject({ generatedAt: text }),

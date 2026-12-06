@@ -12,8 +12,10 @@ import {
     QUERIES,
     buildStats,
     loadStats,
+    shapeBrowserCheck,
     shapeClients,
     shapeCrawlers,
+    shapeClientErrors,
     shapeCsp,
     shapeEdge,
     shapeTools,
@@ -230,6 +232,23 @@ describe('shaping', () => {
     });
 
     // 0 is a measurement ("the query ran and nothing was reported"); null is "could not be read"
+    it('shapeClientErrors is a measured zero for none, a total with the top pairs, null on failure', () => {
+        expect(shapeClientErrors(null)).toBeNull();
+        expect(shapeClientErrors([])).toEqual({ last7d: 0, top: [] });
+        expect(
+            shapeClientErrors([
+                { name: 'TypeError', file: '/modules/ui.js', n: '7' },
+                { name: 'other', file: 'unknown', n: 2 },
+            ])
+        ).toEqual({
+            last7d: 9,
+            top: [
+                { name: 'TypeError', file: '/modules/ui.js', count: 7 },
+                { name: 'other', file: 'unknown', count: 2 },
+            ],
+        });
+    });
+
     it('shapeCsp is a measured zero for no reports, a total with the busiest directives, null on failure', () => {
         expect(shapeCsp([])).toEqual({ last7d: 0, byDirective: [], since: null });
         expect(
@@ -326,6 +345,83 @@ function vitalsBinding(visits) {
         }),
     };
 }
+
+describe('the real-browser check', () => {
+    const row = (at, page, extra = {}) => ({
+        at,
+        page,
+        outcome: 'ok',
+        bfcache: 'n/a',
+        csp: 0,
+        errors: 0,
+        lcp: 812,
+        cls: 0.0123,
+        ...extra,
+    });
+
+    it('is null when the query failed, and empty when nothing ran in 7 days', () => {
+        expect(shapeBrowserCheck(null)).toBeNull();
+        expect(shapeBrowserCheck([])).toEqual({ at: null, pages: [] });
+    });
+
+    it('takes the newest run only, one row per page, in the order the check opens them', () => {
+        const rows = [
+            row('2026-12-06 06:30:20', 'status', { errors: 2 }),
+            row('2026-12-06 06:30:14', 'post'),
+            row('2026-12-06 06:30:05', 'home', { bfcache: 'yes' }),
+            row('2026-12-05 06:30:05', 'home', { bfcache: 'no' }),
+        ];
+        expect(shapeBrowserCheck(rows)).toEqual({
+            at: '2026-12-06 06:30:20',
+            pages: [
+                {
+                    page: 'home',
+                    ok: true,
+                    csp: 0,
+                    errors: 0,
+                    lcpMs: 812,
+                    cls: 0.012,
+                    bfcache: true,
+                },
+                {
+                    page: 'post',
+                    ok: true,
+                    csp: 0,
+                    errors: 0,
+                    lcpMs: 812,
+                    cls: 0.012,
+                    bfcache: null,
+                },
+                {
+                    page: 'status',
+                    ok: true,
+                    csp: 0,
+                    errors: 2,
+                    lcpMs: 812,
+                    cls: 0.012,
+                    bfcache: null,
+                },
+            ],
+        });
+    });
+
+    it('claims no timings for a page that failed, and ignores pages it does not know', () => {
+        const rows = [
+            row('2026-12-06 06:30:20', 'status', { outcome: 'fail', lcp: 0, cls: 0 }),
+            row('2026-12-06 06:30:10', 'elsewhere'),
+        ];
+        expect(shapeBrowserCheck(rows).pages).toEqual([
+            { page: 'status', ok: false, csp: 0, errors: 0, lcpMs: null, cls: null, bfcache: null },
+        ]);
+    });
+
+    it('is in /api/stats', async () => {
+        const env = {
+            ANALYTICS_SQL: fakeBinding({ browserCheck: [row('2026-12-06 06:30:05', 'home')] }),
+        };
+        expect((await buildStats(env)).browserCheck.pages).toHaveLength(1);
+    });
+});
 
 describe('vitals with visits that could not measure everything', () => {
     // 40 real visits: half never interacted, so the API reports their INP as -1

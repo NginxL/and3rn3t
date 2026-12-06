@@ -3,8 +3,8 @@
 Read [`AGENTS.md`](../AGENTS.md) first: stack, commands and conventions live there. This file only
 lists what review and completion tools most often get wrong.
 
-- **No bundler in production.** GitHub Pages serves the repo's raw source, so every file the site
-  references must exist and be in the `pages.yml` publish allowlist (`pnpm check:refs` checks it).
+- **No bundler in production.** The Worker serves the repo's raw source as static assets, so every file
+  the site references must exist and be in `PUBLISHED` (`scripts/site-files.mjs`; `pnpm check:refs` checks it).
   Vite is only the local dev server.
 - **Vanilla JS modules, not React.** Browser code lives in `main.js` and `modules/`. Use
   `globalThis`, not `window` or `self` (ESLint enforces it).

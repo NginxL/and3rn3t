@@ -60,6 +60,10 @@ jobs:
             github-data.json
             posts-data.json
             projects-data.json
+            repo-health.json
+            lighthouse-history.json
+            data/changelog.json
+            data/radar.json
             fonts/**
             icons/**
             images/**
@@ -70,6 +74,10 @@ jobs:
             projects/**
             status/**
             lab/**
+            year/**
+            changelog/**
+            radar/**
+            audio/**
             tests/e2e/**
             scripts/zone-headers.mjs
             worker/csp-report.js

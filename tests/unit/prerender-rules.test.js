@@ -34,7 +34,7 @@ describe('the speculation rules', () => {
         expect(rulesIn(readFileSync(file, 'utf8'))).toEqual([SPECULATION_RULES]);
     });
 
-    it('are hashed into the policy like any inline script, so a change needs `pnpm zone --apply`', () => {
+    it('are hashed into the policy like any inline script, so the build puts its hash in the policy', () => {
         const html = readFileSync('index.html', 'utf8');
         const [rules] = [...html.matchAll(/<script type="speculationrules">([\s\S]*?)<\/script>/g)];
         expect(buildCsp(inlineHashes('.'))).toContain(cspHash(rules[1]));

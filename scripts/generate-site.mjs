@@ -30,10 +30,17 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { escapeHtml } from '../modules/utils/html.js';
-import { projectView, selectProjects } from '../modules/utils/projects.js';
+import { projectPages, projectView, selectProjects } from '../modules/utils/projects.js';
 import { renderEducation, renderFacts, renderJobs } from './templates/experience.mjs';
-import { AUTHOR, SITE } from './templates/chrome.mjs';
+import {
+  AUTHOR,
+  SITE,
+  renderAnalyticsLoader,
+  renderHeadBlocks,
+  renderYearLink,
+} from './templates/chrome.mjs';
 import { renderCover } from './templates/cover.mjs';
+import { postCardPath } from './og-pages.mjs';
 import { renderLlmsTxt } from './templates/llms.mjs';
 import { renderNotFoundPage } from './templates/not-found.mjs';
 import { renderLabPage } from './templates/lab-page.mjs';
@@ -42,6 +49,11 @@ import { renderPostPage } from './templates/post-page.mjs';
 import { renderProjectPage, shareImage } from './templates/project-page.mjs';
 import { coverFiles, renderProjects, splitProjects } from './templates/projects.mjs';
 import { renderPostRows } from './templates/writing.mjs';
+import { renderYearPage } from './templates/year-page.mjs';
+import { renderChangelogFeed, renderChangelogPage } from './templates/changelog-page.mjs';
+import { renderPodcastFeed } from './templates/podcast.mjs';
+import { renderRadarPage } from './templates/radar-page.mjs';
+import { reviewYears, yearCardPath, yearPath } from './templates/years.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -55,17 +67,35 @@ const postUrl = post => `${SITE}/posts/${post.slug}/`;
 
 const rfc822 = dateStr => new Date(`${dateStr}T00:00:00Z`).toUTCString().replace('GMT', '+0000');
 
-// ── posts/<slug>/index.html ──────────────────────────────────────────────────
+// ── posts/<slug>/index.html and posts/podcast.xml ────────────────────────────
+// The readings scripts/render-post-audio.mjs has made (#456); a post without one has no player
+const audioManifestPath = join(ROOT, 'audio', 'posts', 'manifest.json');
+const audioManifest = existsSync(audioManifestPath)
+  ? JSON.parse(readFileSync(audioManifestPath, 'utf8'))
+  : {};
 rmSync(join(ROOT, 'posts'), { recursive: true, force: true });
 posts.forEach((post, index) => {
   const dir = join(ROOT, 'posts', post.slug);
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     join(dir, 'index.html'),
-    renderPostPage({ post, newer: posts[index - 1], older: posts[index + 1] })
+    renderPostPage({
+      post,
+      newer: posts[index - 1],
+      older: posts[index + 1],
+      // The post's own card once generate:og has rendered it (scripts/og-pages.mjs)
+      image: existsSync(join(ROOT, postCardPath(post.slug)))
+        ? `${SITE}${postCardPath(post.slug)}`
+        : undefined,
+      audio: audioManifest[post.slug],
+    })
   );
   console.log(`  wrote posts/${post.slug}/index.html`);
 });
+writeFileSync(join(ROOT, 'posts', 'podcast.xml'), renderPodcastFeed(posts, audioManifest));
+console.log(
+  `  wrote posts/podcast.xml (${posts.filter(p => audioManifest[p.slug]).length} episodes)`
+);
 
 // ── 404.html ─────────────────────────────────────────────────────────────────
 writeFileSync(join(ROOT, '404.html'), renderNotFoundPage());
@@ -83,6 +113,27 @@ writeFileSync(
   renderLabPage(JSON.parse(readFileSync(join(ROOT, 'lab-data.json'), 'utf8')).experiments)
 );
 console.log('  wrote lab/index.html');
+
+// ── changelog/index.html and changelog/feed.xml (data/changelog.json, #451) ─────────────────
+{
+  const file = join(ROOT, 'data', 'changelog.json');
+  const { entries } = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { entries: [] };
+  mkdirSync(join(ROOT, 'changelog'), { recursive: true });
+  writeFileSync(join(ROOT, 'changelog', 'index.html'), renderChangelogPage(entries));
+  writeFileSync(join(ROOT, 'changelog', 'feed.xml'), renderChangelogFeed(entries));
+  console.log(`  wrote changelog/ (${entries.length} entries)`);
+}
+
+// ── radar/index.html (data/radar.json, #454) ─────────────────────────────────────────────────
+{
+  const file = join(ROOT, 'data', 'radar.json');
+  const radar = existsSync(file)
+    ? JSON.parse(readFileSync(file, 'utf8'))
+    : { asOf: '1970-01-01', repositories: 0, blips: [] };
+  mkdirSync(join(ROOT, 'radar'), { recursive: true });
+  writeFileSync(join(ROOT, 'radar', 'index.html'), renderRadarPage(radar));
+  console.log(`  wrote radar/ (${radar.blips.length} entries)`);
+}
 
 // ── feed.xml ─────────────────────────────────────────────────────────────────
 const feedItems = posts
@@ -167,7 +218,9 @@ function fillBlock(html, name, content) {
     throw new Error(`index.html is missing the ${open} / ${close} markers`);
   }
   const indent = html.slice(html.lastIndexOf('\n', from) + 1, from);
-  return `${html.slice(0, from)}${open}\n${indent}${content}\n${indent}${close}${html.slice(to + close.length)}`;
+  // An empty block keeps its two markers on adjacent lines, the way Prettier leaves them
+  const body = content ? `${indent}${content}\n` : '';
+  return `${html.slice(0, from)}${open}\n${body}${indent}${close}${html.slice(to + close.length)}`;
 }
 
 const projectsData = readJson('projects-data.json');
@@ -182,21 +235,8 @@ const views = selectProjects(
 const { lead, cards, more, counts } = renderProjects(views);
 
 // ── projects/<slug>/index.html (every curated project with a write-up) ───────────────────────
-// The projects on the home page come first, in their order, then the rest of the curated file,
-// so the previous/next links follow what a visitor has just seen.
-const repoByName = new Map(githubData.repositories.map(repo => [repo.name, repo]));
-const shown = new Set(views.map(view => view.name));
-const others = projectsData.projects
-  .filter(metadata => !shown.has(metadata.name))
-  .map(metadata =>
-    projectView(
-      repoByName.get(metadata.name) ??
-        repoByName.get(metadata.github_repo?.split('/').pop()) ??
-        null,
-      metadata
-    )
-  );
-const pageViews = [...views, ...others].filter(view => view.pageUrl);
+// In pager order (projectPages): the home page's projects first, then the rest of the curated file
+const pageViews = projectPages(projectsData, githubData);
 
 const slugs = pageViews.map(view => view.pageSlug);
 if (new Set(slugs).size !== slugs.length) {
@@ -220,7 +260,32 @@ pageViews.forEach((view, index) => {
 });
 console.log(`  wrote ${pageViews.length} project pages`);
 
-// The sitemap's "Project Pages" block
+// ── year/<yyyy>/index.html (one per data/years/<yyyy>.json, #448) ─────────────────────────────
+const years = reviewYears(ROOT);
+{
+  const projectPagePaths = new Map(pageViews.map(view => [view.slug.toLowerCase(), view.pageUrl]));
+  rmSync(join(ROOT, 'year'), { recursive: true, force: true });
+  for (const year of years) {
+    const review = JSON.parse(readFileSync(join(ROOT, 'data', 'years', `${year}.json`), 'utf8'));
+    const dir = join(ROOT, 'year', String(year));
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(
+      join(dir, 'index.html'),
+      renderYearPage({
+        review,
+        projectPages: projectPagePaths,
+        years,
+        // The year's own card once generate:og has rendered it
+        image: existsSync(join(ROOT, yearCardPath(year)))
+          ? `${SITE}${yearCardPath(year)}`
+          : undefined,
+      })
+    );
+  }
+  console.log(`  wrote ${years.length} year pages`);
+}
+
+// The sitemap's "Project Pages" block, with the year pages after it
 {
   const sitemap = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
   const from = sitemap.indexOf('  <!-- Project Pages -->\n');
@@ -238,10 +303,21 @@ console.log(`  wrote ${pageViews.length} project pages`);
 `
     )
     .join('\n');
+  const yearEntries = years
+    .map(
+      year => `  <url>
+    <loc>${SITE}${yearPath(year)}</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+`
+    )
+    .join('\n');
   const heading = '  <!-- Project Pages -->\n';
+  const yearBlock = years.length ? `  <!-- Year in Review -->\n${yearEntries}\n` : '';
   writeFileSync(
     join(ROOT, 'sitemap.xml'),
-    `${sitemap.slice(0, from)}${heading}${entries}\n${sitemap.slice(to)}`
+    `${sitemap.slice(0, from)}${heading}${entries}\n${yearBlock}${sitemap.slice(to)}`
   );
 }
 
@@ -259,6 +335,8 @@ console.log('  wrote llms.txt');
 
 const indexPath = join(ROOT, 'index.html');
 let index = readFileSync(indexPath, 'utf8');
+index = fillBlock(index, 'head', renderHeadBlocks());
+index = fillBlock(index, 'analytics', renderAnalyticsLoader());
 index = fillBlock(index, 'lead', lead);
 index = fillBlock(index, 'projects', cards);
 index = fillBlock(index, 'more', more);
@@ -266,6 +344,7 @@ index = fillBlock(index, 'facts', renderFacts(experienceData.experience));
 index = fillBlock(index, 'experience', renderJobs(experienceData.experience));
 index = fillBlock(index, 'education', renderEducation(experienceData.education));
 index = fillBlock(index, 'writing', renderPostRows(posts));
+index = fillBlock(index, 'year', renderYearLink(years));
 writeFileSync(indexPath, index);
 console.log(
   `  wrote index.html (${counts.lead} lead, ${counts.cards} cards, ${counts.more} in the list, ` +

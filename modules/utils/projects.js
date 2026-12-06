@@ -161,3 +161,32 @@ export function projectView(repo, metadata) {
         metrics: (metadata?.metrics ?? []).filter(metric => metric?.value && metric?.label),
     };
 }
+
+/**
+ * Every project that has a page of its own, in pager order: the projects on the home page first,
+ * in their order, then the rest of the curated file, so the previous/next links follow what a
+ * visitor has just seen. Used by the site generator and the share-card renderer.
+ *
+ * @param {object} projectsData - projects-data.json
+ * @param {{ repositories?: object[], selfStarredRepoNames?: string[] }} githubData - github-data.json
+ * @returns {ReturnType<typeof projectView>[]}
+ */
+export function projectPages(projectsData, githubData) {
+    const repositories = githubData?.repositories ?? [];
+    const views = selectProjects(projectsData, repositories, githubData?.selfStarredRepoNames).map(
+        ({ repo, metadata }) => projectView(repo, metadata)
+    );
+    const repoByName = new Map(repositories.map(repo => [repo.name, repo]));
+    const shown = new Set(views.map(view => view.name));
+    const others = (projectsData?.projects ?? [])
+        .filter(metadata => !shown.has(metadata.name))
+        .map(metadata =>
+            projectView(
+                repoByName.get(metadata.name) ??
+                    repoByName.get(metadata.github_repo?.split('/').pop()) ??
+                    null,
+                metadata
+            )
+        );
+    return [...views, ...others].filter(view => view.pageUrl);
+}

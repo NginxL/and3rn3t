@@ -1,0 +1,13 @@
+{
+  "$comment": "Hand edits to the tech radar (scripts/update-radar.mjs, #454). hide: entries (after families, so \"Radix UI\", not \"@radix-ui/react-slot\") left off the radar. pin: entry -> adopt, trial, assess or hold, over the computed ring.",
+  "hide": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge",
+    "tw-animate-css",
+    "globals",
+    "jsdom",
+    "@and3rn3t/eslint-config"
+  ],
+  "pin": {}
+}

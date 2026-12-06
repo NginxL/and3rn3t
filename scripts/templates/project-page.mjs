@@ -18,7 +18,8 @@ import {
   renderNav,
   renderPagerLink,
 } from './chrome.mjs';
-import { renderMedia } from './projects.mjs';
+import { renderHealthSlot, renderMedia } from './projects.mjs';
+import { projectCardPath } from '../og-pages.mjs';
 
 /**
  * The share card: the project's own screenshot crop if one was captured, otherwise the site's.
@@ -28,7 +29,10 @@ import { renderMedia } from './projects.mjs';
  */
 export function shareImage(view, exists) {
   const own = view.screenshot ? `/images/projects/${view.screenshot.name}-og.jpg` : null;
-  return own && exists(own) ? `${SITE}${own}` : `${SITE}/og/default.png`;
+  if (own && exists(own)) return `${SITE}${own}`;
+  // The page's own card (scripts/og-pages.mjs), once generate:og has rendered it
+  const card = projectCardPath(view.pageSlug);
+  return exists(card) ? `${SITE}${card}` : `${SITE}/og/default.png`;
 }
 
 /** A project as one side of the pager. */
@@ -145,6 +149,7 @@ export function renderProjectPage({ view, prev, next, image }) {
           ${view.category ? `<p class="eyebrow">${esc(view.category)}</p>` : ''}
           <h1 class="project-head__title" data-vt="title">${esc(view.displayName)}</h1>
           <p class="project-head__lede">${esc(view.description)}</p>
+          ${renderHealthSlot(view)}
           <div class="project-head__actions">
             ${demo}
             ${source}

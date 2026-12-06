@@ -25,6 +25,21 @@ const DEFAULT_URL = 'https://andernet.dev';
 const MODEL = 'claude-haiku-5-5';
 const SERVER = 'portfolio';
 
+/** Any of these can answer a question that needs the site's text searched. */
+const SEARCH_TOOLS = ['search_site', 'list_projects', 'get_project', 'list_posts', 'get_post'];
+/**
+ * Words that may appear only inside a post's text. The first one found in exactly one post, and not
+ * in its title, summary, tags or any project, becomes the body-only case.
+ */
+const BODY_TERMS = [
+  'Turnstile',
+  'AssemblyScript',
+  'Durable Object',
+  'HealthKit',
+  'MQTT',
+  'Speculation Rules',
+];
+
 /**
  * @typedef {{
  *   id: string,
@@ -79,6 +94,58 @@ export function buildCases(projectsData, postsData, experienceData) {
       question: `Which technologies does the project "${withTech.name}" use? List them.`,
       expectAll: (withTech.technologies ?? []).slice(0, 2),
       tools: ['get_project', 'list_projects'],
+    });
+  }
+
+  // Questions whose answer is spread across the site or buried in a post's text: what a search
+  // tool is for (#416). Built from the data, so they follow the content.
+  const searchable = text => text.toLowerCase();
+  const techs = new Map();
+  for (const project of projectsData.projects) {
+    for (const tech of project.technologies ?? []) {
+      techs.set(tech, [...(techs.get(tech) ?? []), project]);
+    }
+  }
+  const across = [...techs.entries()]
+    .map(([tech, projects]) => ({
+      tech,
+      projects,
+      posts: postsData.posts.filter(post =>
+        searchable(post.content ?? '').includes(searchable(tech))
+      ),
+    }))
+    .find(
+      ({ projects, posts }) => projects.length >= 2 && projects.length <= 4 && posts.length >= 1
+    );
+  if (across) {
+    cases.push({
+      id: 'topic-across',
+      question: `Has Matthew Anderson worked with ${across.tech}? Name every project (by its display name) and every post (by its exact title) on the site that involves it.`,
+      expectAll: [
+        ...across.projects.map(project => (project.displayName ?? project.name).split(' ')[0]),
+        ...across.posts.map(post => post.title),
+      ],
+      tools: SEARCH_TOOLS,
+    });
+  }
+
+  const bodyOnly = BODY_TERMS.map(term => ({
+    term,
+    posts: postsData.posts.filter(post => (post.content ?? '').includes(term)),
+  })).find(
+    ({ term, posts }) =>
+      posts.length === 1 &&
+      !`${posts[0].title} ${posts[0].summary ?? ''} ${(posts[0].tags ?? []).join(' ')}`.includes(
+        term
+      ) &&
+      !projectsData.projects.some(project => JSON.stringify(project).includes(term))
+  );
+  if (bodyOnly) {
+    cases.push({
+      id: 'body-only',
+      question: `Which post on the site mentions ${bodyOnly.term}? Answer with its exact title.`,
+      expectAll: [bodyOnly.posts[0].title],
+      tools: SEARCH_TOOLS,
     });
   }
 
@@ -206,15 +273,15 @@ export function formatReport(results) {
   const rows = results.map(({ testCase, pass, problems, toolsCalled, answer }) => {
     const note = pass ? '' : tableCell(problems.join('; '));
     const shortAnswer = tableCell(answer.slice(0, 120));
-    return `| ${pass ? '✅' : '❌'} | ${testCase.id} | ${toolsCalled.join(', ') || '-'} | ${shortAnswer} | ${note} |`;
+    return `| ${pass ? '✅' : '❌'} | ${testCase.id} | ${toolsCalled.length} | ${toolsCalled.join(', ') || '-'} | ${shortAnswer} | ${note} |`;
   });
   return [
     `## MCP eval: ${passed}/${results.length} passed`,
     '',
     `Model \`${MODEL}\`, tools from the live \`/mcp\` only. Report only, nothing here fails the build.`,
     '',
-    '| | Case | Tools called | Answer (start) | Problems |',
-    '|---|---|---|---|---|',
+    '| | Case | Calls | Tools called | Answer (start) | Problems |',
+    '|---|---|---|---|---|---|',
     ...rows,
   ].join('\n');
 }
@@ -283,14 +350,21 @@ async function main() {
   const args = process.argv.slice(2);
   const base = (args.find(arg => !arg.startsWith('--')) ?? DEFAULT_URL).replace(/\/$/, '');
   const shouldRun = args.includes('--run');
+  // --only=topic-across,body-only asks just those cases (and skips the skill checks)
+  const only = args
+    .find(arg => arg.startsWith('--only='))
+    ?.slice('--only='.length)
+    .split(',');
 
   const [projects, posts, experience] = await Promise.all([
     loadJson(base, '/projects-data.json'),
     loadJson(base, '/posts-data.json'),
     loadJson(base, '/experience-data.json'),
   ]);
-  const cases = buildCases(projects, posts, experience);
-  const skillResults = await runSkillChecks(base);
+  const cases = buildCases(projects, posts, experience).filter(
+    testCase => !only || only.includes(testCase.id)
+  );
+  const skillResults = only ? [] : await runSkillChecks(base);
 
   if (!shouldRun) {
     for (const { testCase, pass, problems } of skillResults) {

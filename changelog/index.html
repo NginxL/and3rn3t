@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
+         this must come before any other style. Keep it identical to the statement at the top of
+         styles/core.css. -->
+    <style>
+      @layer scale, reset, tokens, base, components, sections, utilities;
+      /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
+         (a unit test checks); it must be inline, see the note there. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
+    </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <title>Changelog | Matthew Anderson</title>
+    <meta name="description" content="What changed on andernet.dev, newest first: one line for each merged pull request that added, fixed or sped up something." />
+    <meta name="author" content="Matthew Anderson" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d0b" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://andernet.dev/changelog/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Matthew Anderson's Blog" href="/feed.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Matthew Anderson Portfolio" />
+    <meta property="og:url" content="https://andernet.dev/changelog/" />
+    <meta property="og:title" content="Changelog | Matthew Anderson" />
+    <meta property="og:description" content="What changed on andernet.dev, newest first: one line for each merged pull request that added, fixed or sped up something." />
+    <meta property="og:image" content="https://andernet.dev/og/default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Changelog | Matthew Anderson" />
+    <meta name="twitter:description" content="What changed on andernet.dev, newest first: one line for each merged pull request that added, fixed or sped up something." />
+    <meta name="twitter:image" content="https://andernet.dev/og/default.png" />
+    <link rel="alternate" type="application/atom+xml" title="andernet.dev changelog" href="/changelog/feed.xml" />
+
+    <!-- Names a project's image and title for the transition between its card and its page.
+         A classic script in the head: it must listen before the page first renders. -->
+    <script src="/modules/page-transitions.js"></script>
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles/core.css" />
+    <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/changelog.css" />
+
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <nav class="site-nav scrolled" aria-label="Main navigation">
+      <div class="wrap site-nav__inner">
+        <a href="/" class="site-nav__logo">@and3rn3t</a>
+        <div class="site-nav__actions">
+          <a class="link site-nav__back" href="/">Home</a>
+          <button
+            type="button"
+            class="icon-button"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme (T)"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#moon"></use></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main" class="article changelog">
+      <div class="wrap">
+        <header class="log-head">
+          <p class="eyebrow">Changelog</p>
+          <h1 class="log-title">What changed on this site</h1>
+          <p class="log-lede">
+            One line for each merged pull request that added, fixed or sped up something, newest
+            first, each linked to its pull request. Housekeeping (dependencies, tests, docs) is
+            left out. Follow it in a feed reader with the
+            <a class="link" href="/changelog/feed.xml">Atom feed</a>.
+          </p>
+        </header>
+
+        <section class="log-month" aria-labelledby="month-2026-12">
+          <h2 class="log-month__title" id="month-2026-12">December 2026</h2>
+          <ul class="log-list">
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/464">A sticky &quot;site diff&quot; comment on every PR</a>
+              <time class="log-entry__date" datetime="2026-12-06">6 Dec 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/462">MCP tools read the Worker&#39;s own assets, not the old Pages copy</a>
+              <time class="log-entry__date" datetime="2026-12-06">6 Dec 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/461">CI, release and last-push health on project cards and pages</a>
+              <time class="log-entry__date" datetime="2026-12-06">6 Dec 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/459">A &quot;2026 in code&quot; year-in-review page</a>
+              <time class="log-entry__date" datetime="2026-12-06">6 Dec 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/447">Three write-ups from Phase 13 to 15</a>
+              <time class="log-entry__date" datetime="2026-12-06">6 Dec 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/445">Daily real-browser check from the edge, shown on /status/</a>
+              <time class="log-entry__date" datetime="2026-12-06">6 Dec 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/443">A share card for every post and project page</a>
+              <time class="log-entry__date" datetime="2026-12-06">6 Dec 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/440">Serve the site from the Worker as static assets</a>
+              <time class="log-entry__date" datetime="2026-12-06">6 Dec 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/439">Get the service worker and Worker calls ready for Static Assets</a>
+              <time class="log-entry__date" datetime="2026-12-06">6 Dec 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/436">Count script errors on /status/, and start features even if the shell fails</a>
+              <time class="log-entry__date" datetime="2026-12-06">6 Dec 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="faster">Faster</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/435">Navigation preload, and a timeout before the cached page</a>
+              <time class="log-entry__date" datetime="2026-12-05">5 Dec 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/430">Retire the guestbook</a>
+              <time class="log-entry__date" datetime="2026-12-05">5 Dec 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/429">Turn off email obfuscation for andernet.dev only</a>
+              <time class="log-entry__date" datetime="2026-12-05">5 Dec 2026</time>
+            </li>
+          </ul>
+        </section>
+
+        <section class="log-month" aria-labelledby="month-2026-11">
+          <h2 class="log-month__title" id="month-2026-11">November 2026</h2>
+          <ul class="log-list">
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/367">Make the status panel say numbers the way /status/ does</a>
+              <time class="log-entry__date" datetime="2026-11-18">18 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/360">The on-device ask declines what the site cannot answer, with the first real-model measure</a>
+              <time class="log-entry__date" datetime="2026-11-18">18 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/359">Run the ask eval headless, and say how Chrome ended</a>
+              <time class="log-entry__date" datetime="2026-11-18">18 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/358">Ask the portfolio on the device</a>
+              <time class="log-entry__date" datetime="2026-11-18">18 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/356">Scroll timeline for the nav hairline, starting-style for the terminal</a>
+              <time class="log-entry__date" datetime="2026-11-17">17 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/355">Register the service worker through the Trusted Types policy</a>
+              <time class="log-entry__date" datetime="2026-11-17">17 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/354">Trusted Types in the report-only policy</a>
+              <time class="log-entry__date" datetime="2026-11-17">17 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/353">On-device post tools</a>
+              <time class="log-entry__date" datetime="2026-11-17">17 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/352">The mobile menu is a popover</a>
+              <time class="log-entry__date" datetime="2026-11-17">17 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/349">Shared flow field</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/348">Count Web Bot Auth signed agents</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/347">Prompts and resources</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/345">View as agent</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/344">HDR glow for the GPU hero</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/343">Hero of the day, a seed for the flow field</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/342">Flag helper and generated /lab/ page</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="faster">Faster</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/341">Show contributions as thousands so the daily OG render can be skipped</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/339">Build the Worker in validate; tag deploys and report deploy drift</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/334">Pulse A logo set for the favicon, PWA icons and MCP server</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/331">Phase 14.6: an opt-in WebGPU flow field (?hero=gpu)</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/327">Bump server version to 1.2.0 for show_status; pin version to tool list</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/326">Phase 14.5: prerender project and post pages on hover</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/325">Phase 14.3: show_status, the status panel inside Claude</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/324">Phase 14.4: atomic page-view counter on a Durable Object</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/323">Phase 14.1 and 14.2: cron snapshots and typed MCP results (#318 #319 #320)</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/317">Tell Claude the project card is already shown to the user</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/315">Check that the agent skill agrees with the live tools in the MCP eval</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/313">show_project as an MCP App project card</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/311">Keep the Worker&#39;s own text pronoun-free and enforce it in validate</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/310">check:copy flags gendered pronouns in the site&#39;s own words</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/308">Weekly MCP eval that asks Claude portfolio questions</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/307">Answer @claude in issues and pull requests</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/299">Add the &quot;Making a Portfolio Agent-Ready&quot; post</a>
+              <time class="log-entry__date" datetime="2026-11-15">15 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/302">Block hand edits to generated files with a PreToolUse hook</a>
+              <time class="log-entry__date" datetime="2026-11-13">13 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/300">Open dated follow-up issues with the live numbers</a>
+              <time class="log-entry__date" datetime="2026-11-13">13 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/297">Add titles and read-only annotations to the MCP tools</a>
+              <time class="log-entry__date" datetime="2026-11-13">13 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="changed">Changed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/288">Docs + content: archive finished roadmap phases, refresh project write-ups and the site post</a>
+              <time class="log-entry__date" datetime="2026-11-13">13 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/287">Daily gate for a silent uptime probe, and the alerts written down</a>
+              <time class="log-entry__date" datetime="2026-11-13">13 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/286">Override minimatch to 11.0.8 (GHSA-g3hv-75wg-m249, Dependabot #50)</a>
+              <time class="log-entry__date" datetime="2026-11-13">13 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/284">Collect report-only policy reports and show the count</a>
+              <time class="log-entry__date" datetime="2026-11-13">13 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/283">&quot;N here now&quot; over a hibernating Durable Object</a>
+              <time class="log-entry__date" datetime="2026-11-13">13 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/282">Public /status/ page</a>
+              <time class="log-entry__date" datetime="2026-11-13">13 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/280">/api/stats, uptime probe, get_site_stats</a>
+              <time class="log-entry__date" datetime="2026-11-13">13 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/279">Edge-cache the site, purge on every deploy</a>
+              <time class="log-entry__date" datetime="2026-11-12">12 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/277">Trace and measure requests</a>
+              <time class="log-entry__date" datetime="2026-11-12">12 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/275">Report-only agent readiness scan in CI</a>
+              <time class="log-entry__date" datetime="2026-11-12">12 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/274">WebMCP tools for AI agents in the visitor&#39;s browser</a>
+              <time class="log-entry__date" datetime="2026-11-12">12 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/273">Treat an unset field the same whether absent, null or empty</a>
+              <time class="log-entry__date" datetime="2026-11-12">12 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/272">Response headers, a report-only CSP and security.txt</a>
+              <time class="log-entry__date" datetime="2026-11-12">12 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/270">An MCP server and agent-discovery documents</a>
+              <time class="log-entry__date" datetime="2026-11-12">12 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/267">Serve the API from andernet.dev/api, same-origin</a>
+              <time class="log-entry__date" datetime="2026-11-12">12 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/262">robots.txt, llms.txt and content-first source for AI agents</a>
+              <time class="log-entry__date" datetime="2026-11-12">12 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/261">Signature redesign, generated project pages and a slimmer site</a>
+              <time class="log-entry__date" datetime="2026-11-12">12 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/247">Pre-render projects, experience and writing into index.html</a>
+              <time class="log-entry__date" datetime="2026-11-11">11 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/246">Phase 10 quick wins (modal gaps, mobile heatmap, theme colours, head cleanup)</a>
+              <time class="log-entry__date" datetime="2026-11-11">11 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/243">Menu, palette, toasts, hero text, guestbook captcha, and modal focus traps</a>
+              <time class="log-entry__date" datetime="2026-11-11">11 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/241">Harden views and guestbook; log activity lookup failures</a>
+              <time class="log-entry__date" datetime="2026-11-11">11 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/239">Hash shipped code for the build id; don&#39;t intercept cross-origin requests</a>
+              <time class="log-entry__date" datetime="2026-11-11">11 Nov 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/237">Unblock local gates, stub Worker in e2e, delay Renovate PRs</a>
+              <time class="log-entry__date" datetime="2026-11-11">11 Nov 2026</time>
+            </li>
+          </ul>
+        </section>
+
+        <section class="log-month" aria-labelledby="month-2026-10">
+          <h2 class="log-month__title" id="month-2026-10">October 2026</h2>
+          <ul class="log-list">
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/137">Retry + error-handling bugs; remove dead code, share duplicated helpers</a>
+              <time class="log-entry__date" datetime="2026-10-09">9 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/136">Publish favicon + OG images, stop publishing source files</a>
+              <time class="log-entry__date" datetime="2026-10-09">9 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/135">Repair broken lockfile (main CI is red)</a>
+              <time class="log-entry__date" datetime="2026-10-09">9 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/133">Static, indexable post pages</a>
+              <time class="log-entry__date" datetime="2026-10-09">9 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="faster">Faster</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/130">Faster first paint and ~460 KB less font weight</a>
+              <time class="log-entry__date" datetime="2026-10-09">9 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/128">Serve fresh code via service worker and repair deep links</a>
+              <time class="log-entry__date" datetime="2026-10-09">9 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/113">Closed nav menu blocks every tap on phones</a>
+              <time class="log-entry__date" datetime="2026-10-04">4 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/111">Six featured projects + show-more (streamline phase 3)</a>
+              <time class="log-entry__date" datetime="2026-10-04">4 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/106">Deploy Pages after data refresh, skip checks on bot PRs</a>
+              <time class="log-entry__date" datetime="2026-10-04">4 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/103">Eliminate load-time layout shift and stale role text</a>
+              <time class="log-entry__date" datetime="2026-10-04">4 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/102">Restore commit messages and PR titles in activity events</a>
+              <time class="log-entry__date" datetime="2026-10-04">4 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/101">Drop broken metrics plugins, make plugin errors fatal</a>
+              <time class="log-entry__date" datetime="2026-10-04">4 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/97">Escape project modal output and share safeUrl helper</a>
+              <time class="log-entry__date" datetime="2026-10-04">4 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/89">Update-metrics commits via PR</a>
+              <time class="log-entry__date" datetime="2026-10-02">2 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/87">Update-github-data pushes via PR (main is protected)</a>
+              <time class="log-entry__date" datetime="2026-10-02">2 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/86">AA-compliant primary green</a>
+              <time class="log-entry__date" datetime="2026-10-02">2 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/85">Heatmap footer contrast</a>
+              <time class="log-entry__date" datetime="2026-10-02">2 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/84">Blog-tag contrast on tinted bg</a>
+              <time class="log-entry__date" datetime="2026-10-02">2 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/83">Green text uses accent-text for AA contrast</a>
+              <time class="log-entry__date" datetime="2026-10-02">2 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/82">AA contrast for live project links and skill labels</a>
+              <time class="log-entry__date" datetime="2026-10-02">2 Oct 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/81">Darken project-link background for AA contrast</a>
+              <time class="log-entry__date" datetime="2026-10-02">2 Oct 2026</time>
+            </li>
+          </ul>
+        </section>
+
+        <section class="log-month" aria-labelledby="month-2026-07">
+          <h2 class="log-month__title" id="month-2026-07">July 2026</h2>
+          <ul class="log-list">
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/56">Fix color-contrast in currently-coding widget</a>
+              <time class="log-entry__date" datetime="2026-07-17">17 Jul 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/55">Restore targeted .project-stat contrast fix</a>
+              <time class="log-entry__date" datetime="2026-07-17">17 Jul 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/54">Update text color for section to use secondary color</a>
+              <time class="log-entry__date" datetime="2026-07-17">17 Jul 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/53">Resolve CodeQL and Dependabot alerts</a>
+              <time class="log-entry__date" datetime="2026-07-17">17 Jul 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/52">Replace fabricated job history with real resume data</a>
+              <time class="log-entry__date" datetime="2026-07-13">13 Jul 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="changed">Changed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/51">Portfolio visual, content, and performance enhancement pass</a>
+              <time class="log-entry__date" datetime="2026-07-13">13 Jul 2026</time>
+            </li>
+          </ul>
+        </section>
+
+        <section class="log-month" aria-labelledby="month-2026-06">
+          <h2 class="log-month__title" id="month-2026-06">June 2026</h2>
+          <ul class="log-list">
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="changed">Changed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/41">Ship the WASM hero flow-field on the live site</a>
+              <time class="log-entry__date" datetime="2026-06-28">28 Jun 2026</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="changed">Changed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/40">Add WebAssembly hero compute core (flow-field) + showcase</a>
+              <time class="log-entry__date" datetime="2026-06-28">28 Jun 2026</time>
+            </li>
+          </ul>
+        </section>
+
+        <section class="log-month" aria-labelledby="month-2025-11">
+          <h2 class="log-month__title" id="month-2025-11">November 2025</h2>
+          <ul class="log-list">
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="changed">Changed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/21">Fix blank page issue caused by animate-on-scroll class</a>
+              <time class="log-entry__date" datetime="2025-11-04">4 Nov 2025</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="changed">Changed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/20">Fix section visibility by adding animate-on-scroll class</a>
+              <time class="log-entry__date" datetime="2025-11-04">4 Nov 2025</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="changed">Changed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/19">Fix Projects section visibility issue</a>
+              <time class="log-entry__date" datetime="2025-11-04">4 Nov 2025</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="changed">Changed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/18">Redesign main page layout to prioritize most interesting content</a>
+              <time class="log-entry__date" datetime="2025-11-04">4 Nov 2025</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/17">Comprehensive mobile optimization for modern devices</a>
+              <time class="log-entry__date" datetime="2025-11-04">4 Nov 2025</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/16">Restore visibility of hero section, search feature, and analytic…</a>
+              <time class="log-entry__date" datetime="2025-11-04">4 Nov 2025</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="added">Added</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/15">Comprehensive design system overhaul for consistency</a>
+              <time class="log-entry__date" datetime="2025-11-04">4 Nov 2025</time>
+            </li>
+            <li class="log-entry">
+              <span class="log-entry__section" data-section="fixed">Fixed</span>
+              <a class="link log-entry__text" href="https://github.com/and3rn3t/and3rn3t/pull/14">Remove console statements and fix duplicate variable declarations</a>
+              <time class="log-entry__date" datetime="2025-11-04">4 Nov 2025</time>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p class="site-footer__note">Matthew Anderson &middot; <a class="link" href="/">andernet.dev</a></p>
+        <ul class="site-footer__links">
+          <li>
+            <span class="site-footer__views" data-edge-widget hidden>
+              <a class="link" href="/status/" data-edge-receipt></a>
+              <span data-presence hidden></span>
+            </span>
+          </li>
+          <li><a class="link" href="/status/">Status</a></li>
+          <li><a class="link" href="/year/2026/">2026 in review</a></li>
+          <li><a class="link" href="/#projects">All projects</a></li>
+          <li>
+            <a class="link" href="https://github.com/and3rn3t/and3rn3t" target="_blank" rel="noopener noreferrer">Source</a>
+          </li>
+          <li><a class="link" href="/radar/">Tech radar</a></li>
+          <li><a class="link" href="/changelog/">Changelog</a></li>
+          <li><a class="link" href="/feed.xml">RSS</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script type="module" src="/modules/post-page.js"></script>
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "883fb1c6a2c744d4b745475d92f474bf"}'
+    ></script>
+  </body>
+</html>

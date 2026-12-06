@@ -32,14 +32,17 @@
 import { pickEvent, buildActivity } from '../modules/utils/activity.js';
 import { discoveryResponse } from './discovery.js';
 import { handleViewsRequest } from './engagement.js';
+import { BROWSER_CHECK_CRON, runBrowserCheck } from './browser-check.js';
 import { cacheableJson, guardGet, jsonResponse } from './http.js';
 import { handleMcp } from './mcp.js';
+import { handleClientError } from './client-error.js';
 import { handleCspReport } from './csp-report.js';
 import { handlePresenceRequest } from './presence.js';
 import { runProbe } from './probe.js';
 import { loadStats, refreshStats } from './stats.js';
 import { readSnapshot, writeSnapshot } from './snapshot.js';
 import { clientKind, log, nameRootSpan, recordRequest, routeLabel } from './telemetry.js';
+import { isRangedPath, serveRanged } from './ranges.js';
 import { claimsSignature, classifySignature } from './web-bot-auth.js';
 
 const GITHUB_USERNAME = 'and3rn3t';
@@ -49,8 +52,9 @@ const ACTIVITY_CACHE_KEY = `https://cache.internal/activity/${GITHUB_USERNAME}`;
 
 // Routes whose requests are not written to portfolio_metrics: a data point would carry the
 // visitor's Cloudflare location and a browser/agent guess. Presence keeps nothing about who joined;
-// a policy report is recorded on its own, without either (csp-report.js).
-const UNRECORDED_ROUTES = new Set(['/presence', '/csp-report']);
+// a policy report and a script error are recorded on their own, without either (csp-report.js,
+// client-error.js).
+const UNRECORDED_ROUTES = new Set(['/presence', '/csp-report', '/client-error']);
 
 // The Durable Object class must be exported from the entry point
 export { Presence } from './presence.js';
@@ -76,7 +80,8 @@ export default {
         const ms = Date.now() - started;
         // A presence handshake is not recorded: "N here now" keeps nothing about who joined, and a
         // data point would carry the visitor's Cloudflare location and a browser/agent guess
-        if (!UNRECORDED_ROUTES.has(routeName)) {
+        // Nor is a post reading: a player asks for many ranges a play, and none is an API call
+        if (!UNRECORDED_ROUTES.has(routeName) && !isRangedPath(pathname)) {
             const point = {
                 route: routeName,
                 method: request.method,
@@ -108,7 +113,12 @@ export default {
     // The cron trigger in wrangler.toml, every five minutes: the uptime probe (probe.js), then
     // the snapshots of the two slow routes (snapshot.js). Each step has its own try, so one that
     // fails does not stop the others, and a failed refresh leaves the last good snapshot in place.
-    async scheduled(_controller, env, _ctx) {
+    async scheduled(controller, env, _ctx) {
+        // The daily real-browser check has its own cron, so it never slows the five-minute one
+        if (controller?.cron === BROWSER_CHECK_CRON) {
+            await runBrowserCheck(env);
+            return;
+        }
         await runProbe(env);
         await Promise.allSettled([refreshActivity(env), refreshStats(env)]).then(results => {
             for (const result of results) {
@@ -145,7 +155,13 @@ async function route(request, env, ctx) {
     if (url.pathname === '/mcp') return serveMcp(request, env, ctx);
 
     const handler = ROUTES.get(path);
-    return handler ? handler(request, env) : new Response('Not found', { status: 404 });
+    if (handler) return handler(request, env);
+    // A post reading, with the byte ranges Static Assets does not serve (ranges.js)
+    if (env.ASSETS && isRangedPath(url.pathname)) return serveRanged(request, env.ASSETS);
+    // A path the Worker runs first for (run_worker_first in wrangler.toml) that is not one of its
+    // own is the site's file, or its 404 page
+    if (env.ASSETS) return env.ASSETS.fetch(request);
+    return new Response('Not found', { status: 404 });
 }
 
 /** The routes under /api (and at the same paths on workers.dev). Each takes (request, env). */
@@ -156,6 +172,7 @@ const ROUTES = new Map([
     ['/activity', handleActivity],
     ['/presence', handlePresenceRequest],
     ['/csp-report', handleCspReport],
+    ['/client-error', handleClientError],
     ['/views', handleViewsRequest],
 ]);
 

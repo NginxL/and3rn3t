@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0">
+  <channel>
+    <title>Matthew Anderson, read aloud</title>
+    <link>https://andernet.dev/#writing</link>
+    <atom:link href="https://andernet.dev/posts/podcast.xml" rel="self" type="application/rss+xml"/>
+    <description>Generated readings of the posts on andernet.dev: health tech, IoT, data engineering and how the site itself is built. The voice is text-to-speech, not mine; each episode links to the post.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <copyright>Matthew Anderson</copyright>
+    <itunes:author>Matthew Anderson</itunes:author>
+    <itunes:owner>
+      <itunes:name>Matthew Anderson</itunes:name>
+      <itunes:email>and3rn3t@icloud.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://andernet.dev/icons/podcast-1400.png"/>
+    <image>
+      <url>https://andernet.dev/icons/podcast-1400.png</url>
+      <title>Matthew Anderson, read aloud</title>
+      <link>https://andernet.dev/#writing</link>
+    </image>
+    <itunes:category text="Technology"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <podcast:locked>yes</podcast:locked>
+    <item>
+      <title>Drawing a Project Card Inside Claude with MCP Apps</title>
+      <link>https://andernet.dev/posts/drawing-a-project-card-inside-claude/</link>
+      <guid isPermaLink="false">https://andernet.dev/posts/drawing-a-project-card-inside-claude#audio</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>This site's MCP server can now draw a project card and a status panel inside Claude. What MCP Apps took, a stale tool list, and why you can't ask the model whether the card appeared. The full post, with its links: https://andernet.dev/posts/drawing-a-project-card-inside-claude/</description>
+      <enclosure url="https://andernet.dev/audio/posts/drawing-a-project-card-inside-claude.mp3" length="1131984" type="audio/mpeg"/>
+      <itunes:duration>00:03:09</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Asking the Browser's Own Model About This Site</title>
+      <link>https://andernet.dev/posts/asking-the-browsers-own-model-about-this-site/</link>
+      <guid isPermaLink="false">https://andernet.dev/posts/asking-the-browsers-own-model-about-this-site#audio</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>An opt-in experiment where Chrome's built-in model picks which pages of this site answer a question. How it was kept from inventing pages, how it learned to decline, and why automation could not measure it. The full post, with its links: https://andernet.dev/posts/asking-the-browsers-own-model-about-this-site/</description>
+      <enclosure url="https://andernet.dev/audio/posts/asking-the-browsers-own-model-about-this-site.mp3" length="1239552" type="audio/mpeg"/>
+      <itunes:duration>00:03:27</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>The Back/Forward Cache Was Already Working</title>
+      <link>https://andernet.dev/posts/the-back-forward-cache-was-already-working/</link>
+      <guid isPermaLink="false">https://andernet.dev/posts/the-back-forward-cache-was-already-working#audio</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>I set out to get this site into the browser's back/forward cache and found it was already there. What I measured, what has changed in Chrome, and the guard I shipped instead of a fix. The full post, with its links: https://andernet.dev/posts/the-back-forward-cache-was-already-working/</description>
+      <enclosure url="https://andernet.dev/audio/posts/the-back-forward-cache-was-already-working.mp3" length="1205712" type="audio/mpeg"/>
+      <itunes:duration>00:03:21</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Making a Portfolio Agent-Ready: llms.txt, MCP and WebMCP</title>
+      <link>https://andernet.dev/posts/making-a-portfolio-agent-ready/</link>
+      <guid isPermaLink="false">https://andernet.dev/posts/making-a-portfolio-agent-ready#audio</guid>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
+      <description>What I changed so AI assistants can read and query this site: a generated llms.txt, a clear crawl policy, a read-only MCP server on the Worker, in-page tools, and the traps along the way. The full post, with its links: https://andernet.dev/posts/making-a-portfolio-agent-ready/</description>
+      <enclosure url="https://andernet.dev/audio/posts/making-a-portfolio-agent-ready.mp3" length="1433664" type="audio/mpeg"/>
+      <itunes:duration>00:03:59</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>How This Site Works: Vanilla JS, WebAssembly, and a Cloudflare Worker</title>
+      <link>https://andernet.dev/posts/how-this-site-works/</link>
+      <guid isPermaLink="false">https://andernet.dev/posts/how-this-site-works#audio</guid>
+      <pubDate>Sun, 12 Jul 2026 00:00:00 +0000</pubDate>
+      <description>A tour of the architecture behind this portfolio: framework-free ES modules, pages pre-rendered from JSON, a WASM particle hero, a token-based design system, and a Cloudflare Worker for the live parts. The full post, with its links: https://andernet.dev/posts/how-this-site-works/</description>
+      <enclosure url="https://andernet.dev/audio/posts/how-this-site-works.mp3" length="1799568" type="audio/mpeg"/>
+      <itunes:duration>00:05:00</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>On-Device Gait Analysis with iPhone LiDAR and HealthKit</title>
+      <link>https://andernet.dev/posts/lidar-gait-analysis-iphone/</link>
+      <guid isPermaLink="false">https://andernet.dev/posts/lidar-gait-analysis-iphone#audio</guid>
+      <pubDate>Tue, 12 May 2026 00:00:00 +0000</pubDate>
+      <description>How I used the iPhone's LiDAR depth sensor and Apple HealthKit to detect walking irregularities without any wearable hardware — all processed on-device with no cloud intermediary. The full post, with its links: https://andernet.dev/posts/lidar-gait-analysis-iphone/</description>
+      <enclosure url="https://andernet.dev/audio/posts/lidar-gait-analysis-iphone.mp3" length="885168" type="audio/mpeg"/>
+      <itunes:duration>00:02:28</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Building a Local-First IoT Dashboard Without the Cloud</title>
+      <link>https://andernet.dev/posts/local-first-iot-dashboard/</link>
+      <guid isPermaLink="false">https://andernet.dev/posts/local-first-iot-dashboard#audio</guid>
+      <pubDate>Fri, 03 Apr 2026 00:00:00 +0000</pubDate>
+      <description>Why I stopped routing smart home data through vendor clouds and what I built instead — a local-first dashboard that works even when the internet is down. The full post, with its links: https://andernet.dev/posts/local-first-iot-dashboard/</description>
+      <enclosure url="https://andernet.dev/audio/posts/local-first-iot-dashboard.mp3" length="827712" type="audio/mpeg"/>
+      <itunes:duration>00:02:18</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+  </channel>
+</rss>

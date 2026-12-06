@@ -10,6 +10,75 @@ import { PROMPTS } from '../../worker/mcp-content.js';
 import { htmlToText, loadJson } from '../../worker/site-data.js';
 
 const FILES = {
+    '/data/changelog.json': {
+        entries: [
+            {
+                number: 9,
+                date: '2026-12-06',
+                section: 'Added',
+                text: 'A radar',
+                url: 'https://github.com/and3rn3t/and3rn3t/pull/9',
+            },
+            {
+                number: 8,
+                date: '2026-12-05',
+                section: 'Fixed',
+                text: 'A bug',
+                url: 'https://github.com/and3rn3t/and3rn3t/pull/8',
+            },
+            {
+                number: 7,
+                date: '2026-12-04',
+                section: 'Added',
+                text: 'A page',
+                url: 'https://github.com/and3rn3t/and3rn3t/pull/7',
+            },
+        ],
+    },
+    '/data/radar.json': {
+        asOf: '2026-12-06',
+        repositories: 51,
+        blips: [
+            {
+                name: 'React',
+                quadrant: 'Web libraries',
+                ring: 'adopt',
+                pinned: false,
+                repos: ['a', 'b', 'c'],
+                activeRepos: 3,
+            },
+            {
+                name: 'pytest',
+                quadrant: 'Python',
+                ring: 'trial',
+                pinned: false,
+                repos: ['d'],
+                activeRepos: 1,
+            },
+            {
+                name: 'chrono',
+                quadrant: 'Rust and Swift',
+                ring: 'hold',
+                pinned: true,
+                repos: ['hack'],
+                activeRepos: 0,
+            },
+        ],
+    },
+    '/repo-health.json': {
+        repos: {
+            Health: {
+                ci: 'failing',
+                failing: ['CI'],
+                pushed: '2026-12-04',
+                release: {
+                    tag: 'v0.1.0',
+                    date: '2026-11-01',
+                    url: 'https://github.com/and3rn3t/health/releases/tag/v0.1.0',
+                },
+            },
+        },
+    },
     '/projects-data.json': {
         projects: [
             {
@@ -160,6 +229,8 @@ const TOOLS = [
     'get_post',
     'get_recent_activity',
     'get_site_stats',
+    'recent_changes',
+    'get_stack',
 ];
 
 describe('the MCP server', () => {
@@ -210,7 +281,7 @@ describe('the MCP server', () => {
         expect(
             `${SERVER_VERSION}: ${tools.join(' ')} | ${prompts.join(' ')} | ${templates.join(' ')}`
         ).toBe(
-            '1.3.0: get_post get_profile get_project get_recent_activity get_site_stats list_experience list_posts list_projects show_project show_status | brief-for-role compare-projects recent-work | portfolio://posts/{slug} portfolio://projects/{name}'
+            '1.5.0: get_post get_profile get_project get_recent_activity get_site_stats get_stack list_experience list_posts list_projects recent_changes show_project show_status | brief-for-role compare-projects recent-work | portfolio://posts/{slug} portfolio://projects/{name}'
         );
     });
 
@@ -247,6 +318,8 @@ describe('the MCP server', () => {
         ['get_post', { slug: 'newer' }],
         ['get_recent_activity', {}],
         ['get_site_stats', {}],
+        ['recent_changes', {}],
+        ['get_stack', {}],
     ])('%s returns structuredContent that is the same JSON as its text', async (name, args) => {
         const { isError, structured, data } = await call(name, args);
         expect(isError).toBe(false);
@@ -269,6 +342,8 @@ describe('the MCP server', () => {
                 ['list_experience', {}],
                 ['list_posts', {}],
                 ['get_profile', {}],
+                ['recent_changes', { limit: 50 }],
+                ['get_stack', {}],
             ];
             for (const project of real['/projects-data.json'].projects) {
                 calls.push(['get_project', { name: project.name }]);
@@ -285,6 +360,39 @@ describe('the MCP server', () => {
         } finally {
             Object.assign(FILES, original);
         }
+    });
+
+    it('recent_changes lists the newest changes first, and can keep to one kind', async () => {
+        const { data } = await call('recent_changes', { limit: 2 });
+        expect(data.changes.map(change => change.pull_request)).toEqual([9, 8]);
+        expect(data.total).toBe(3);
+        expect(data.changelog).toBe('https://andernet.dev/changelog/');
+        const added = (await call('recent_changes', { section: 'Added' })).data;
+        expect(added.changes.map(change => change.text)).toEqual(['A radar', 'A page']);
+        expect(added.total).toBe(2);
+    });
+
+    it('get_stack returns the radar, filtered by area or ring', async () => {
+        const { data } = await call('get_stack');
+        expect(data).toMatchObject({
+            as_of: '2026-12-06',
+            repositories: 51,
+            radar: 'https://andernet.dev/radar/',
+        });
+        expect(data.entries[0]).toEqual({
+            name: 'React',
+            quadrant: 'Web libraries',
+            ring: 'adopt',
+            active_repos: 3,
+            repos: ['a', 'b', 'c'],
+            placed_by_hand: false,
+        });
+        expect((await call('get_stack', { ring: 'hold' })).data.entries.map(e => e.name)).toEqual([
+            'chrono',
+        ]);
+        expect(
+            (await call('get_stack', { quadrant: 'Python' })).data.entries.map(e => e.name)
+        ).toEqual(['pytest']);
     });
 
     it.each([
@@ -469,6 +577,34 @@ describe('the MCP server', () => {
             }
         );
 
+        it('get_project gives the health of the repository, matched without case', async () => {
+            const { data } = await call('get_project', { name: 'health' });
+            expect(data.health).toEqual({
+                ci: 'failing',
+                failing_workflows: ['CI'],
+                latest_release: {
+                    tag: 'v0.1.0',
+                    date: '2026-11-01',
+                    url: 'https://github.com/and3rn3t/health/releases/tag/v0.1.0',
+                },
+                last_push: '2026-12-04',
+            });
+            // No entry in the file: no health, not an error
+            expect((await call('get_project', { name: 'minecraft' })).data.health).toBeNull();
+        });
+
+        it('get_project still answers when repo-health.json cannot be read', async () => {
+            const original = FILES['/repo-health.json'];
+            delete FILES['/repo-health.json'];
+            try {
+                const { isError, data } = await call('get_project', { name: 'health' });
+                expect(isError).toBe(false);
+                expect(data.health).toBeNull();
+            } finally {
+                FILES['/repo-health.json'] = original;
+            }
+        });
+
         it('get_project says which projects exist when the name is wrong', async () => {
             const { isError, text } = await call('get_project', { name: 'nope' });
             expect(isError).toBe(true);
@@ -647,6 +783,28 @@ describe('the MCP server', () => {
 });
 
 describe('site data', () => {
+    it("loadJson reads the Worker's own assets when it has them, not the network", async () => {
+        // A fetch of andernet.dev from the Worker's route reaches the old Pages origin (#414)
+        const network = vi.fn();
+        vi.stubGlobal('fetch', network);
+        const ASSETS = {
+            fetch: vi.fn(async request => Response.json({ from: new URL(request.url).pathname })),
+        };
+        expect(await loadJson('/posts-data.json', { ASSETS })).toEqual({
+            from: '/posts-data.json',
+        });
+        expect(network).not.toHaveBeenCalled();
+    });
+
+    it('loadJson fetches from SITE_ORIGIN when one is set, even with the assets', async () => {
+        const network = vi.fn(async () => Response.json({ from: 'network' }));
+        vi.stubGlobal('fetch', network);
+        const ASSETS = { fetch: vi.fn() };
+        const env = { ASSETS, SITE_ORIGIN: 'https://preview.example' };
+        expect(await loadJson('/posts-data.json', env)).toEqual({ from: 'network' });
+        expect(ASSETS.fetch).not.toHaveBeenCalled();
+    });
+
     it('loadJson throws on an HTTP error, naming the file', async () => {
         vi.stubGlobal('fetch', async () => new Response('', { status: 500 }));
         await expect(loadJson('/posts-data.json')).rejects.toThrow('/posts-data.json: HTTP 500');

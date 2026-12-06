@@ -113,10 +113,22 @@ export function renderStatusPage() {
         <section class="status-section" aria-labelledby="edge-title">
           <h2 class="status-section__title" id="edge-title">Served from the edge</h2>
           <p class="status-note">
-            The site is hosted on GitHub Pages. Cloudflare keeps a copy of each page for up to an
-            hour, so most requests never reach it.
+            The pages are static files that Cloudflare serves from the location nearest the visitor,
+            so most requests are answered without running any code.
           </p>
           <ul class="meter-list" data-edge></ul>
+        </section>
+
+        <section class="status-section" aria-labelledby="lighthouse-title">
+          <h2 class="status-section__title" id="lighthouse-title">Lighthouse over time</h2>
+          <p class="status-note">
+            Google's Lighthouse audits the home page after every deploy and once a week, three times
+            each; this is the middle run. The line beside each score is its recent history, oldest
+            on the left, so a slow slide shows before it fails the build's limit of 90.
+          </p>
+          <div data-lighthouse>
+            <p class="status-note" data-lighthouse-empty>Loading…</p>
+          </div>
         </section>
 
         <section class="status-section" aria-labelledby="csp-title">
@@ -134,6 +146,39 @@ export function renderStatusPage() {
             </div>
           </dl>
           <ol class="rank" data-rank="csp"></ol>
+        </section>
+
+        <section class="status-section" aria-labelledby="errors-title">
+          <h2 class="status-section__title" id="errors-title">Script errors</h2>
+          <p class="status-note">
+            When one of the site's own scripts throws for a visitor, the page says so: only the kind
+            of error and which script, never the message or anything about the visitor.
+          </p>
+          <dl class="stat-grid stat-grid--single">
+            <div class="stat">
+              <dt>Errors, last 7 days</dt>
+              <dd class="stat__value" data-stat="client-errors-7d">—</dd>
+            </div>
+          </dl>
+          <ol class="rank" data-rank="client-errors"></ol>
+        </section>
+
+        <section class="status-section" aria-labelledby="browser-title">
+          <h2 class="status-section__title" id="browser-title">Real-browser check</h2>
+          <p class="status-note">
+            Once a day the site opens its home page, its newest post and this page in real Chrome
+            on Cloudflare's network, and records what the browser saw: policy violations, console
+            errors, when the main content appeared, how much the page jumped, and whether going back
+            to the home page restores it instantly from the back/forward cache.
+          </p>
+          <dl class="stat-grid stat-grid--single">
+            <div class="stat">
+              <dt>Last real-browser check</dt>
+              <dd class="stat__value" data-stat="browser-check">—</dd>
+              <dd class="stat__sub" data-stat="browser-check-note">&nbsp;</dd>
+            </div>
+          </dl>
+          <ul class="meter-list" data-browser-check></ul>
         </section>
 
         <section class="status-section" aria-labelledby="agents-title">

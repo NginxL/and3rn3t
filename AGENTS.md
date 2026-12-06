@@ -1,6 +1,6 @@
 # AGENTS.md — and3rn3t portfolio
 
-Matt's personal portfolio site. Static-first (vanilla JS `main.js` + `modules/`, `index.html`), served as raw source by GitHub Pages (no bundler), plus a Cloudflare Worker (`worker/index.js`) for the dynamic parts (API, MCP server, uptime probe, telemetry).
+Matt's personal portfolio site. Static-first (vanilla JS `main.js` + `modules/`, `index.html`), served as raw source (no bundler) by one Cloudflare Worker: the pages as Workers Static Assets, copied as-is into `dist-site/` by `pnpm build:site`, and the Worker's own code (`worker/index.js`) for the dynamic parts (API, MCP server, uptime probe, telemetry). GitHub Pages is kept as a dispatch-only rollback (`pages.yml`) for two weeks after the cut-over (#414).
 
 ## Stack
 
@@ -42,9 +42,13 @@ Matt's personal portfolio site. Static-first (vanilla JS `main.js` + `modules/`,
 - CI workflows (`.github/workflows/`):
   - `e2e.yml` (PRs only): Playwright + axe on two shards, only when a change can affect it (published files, specs, config, dependencies, or a non-site file a spec loads: `scripts/zone-headers.mjs`, `worker/csp-report.js` and the `worker/telemetry.js` it imports). A spec, or a file it imports, that pulls in a new outside file needs that file added to `E2E_PATTERNS` (`tests/unit/pages-workflow.test.js` follows imports transitively and fails otherwise). The workflow starts on every PR and filters inside (a `changes` job), so its `E2E result` job always reports: green when the tests passed or did not apply, red when they failed. Require `E2E result` on `main`, never the shard jobs (a skipped one reports nothing)
   - `quality.yml` (PRs only): `pnpm validate && pnpm check:generated` in one job. `check:generated` (`scripts/check-generated.mjs`) is the single list of generated paths, and it also rebuilds `modules/wasm/hero-core.wasm` from `assembly/hero-sim.ts` (run `pnpm build:wasm` after editing the source)
-  - `pages.yml`: a `verify` job (the same command as Quality) gates the deploy, which then publishes the allowlisted source to GitHub Pages and runs Lighthouse, desktop and mobile (push only). It triggers only on a change to a published path (`on.push.paths`, kept in step with `sparse-checkout` by `tests/unit/pages-workflow.test.js`), so worker, test, tooling and dependency merges do not redeploy or purge the cache. Add any new root asset to both lists or it 404s in production (or never deploys)
+  - `deploy-site.yml`: a `verify` job (the same command as Quality) gates the deploy, which runs `pnpm deploy:worker`: it builds `dist-site/` (the files in `PUBLISHED`, `scripts/site-files.mjs`; the service worker's build id; `_headers` with the security headers, the Link header and the CSP and its hashes) and uploads the site and the Worker as one version tagged with the commit. Then Lighthouse, desktop and mobile (push only). It triggers on a change to a published path or to the Worker, its config or the build (`on.push.paths`, kept in step with `PUBLISHED` by `tests/unit/pages-workflow.test.js`), so a merge to main deploys the Worker too. Needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Add any new root asset to `PUBLISHED` and to the trigger or it 404s in production (or never deploys)
+  - `pages.yml`: the GitHub Pages rollback, dispatch-only, with its own copy of the allowlist (the same test keeps it equal to `PUBLISHED`). Delete it and the Pages site two weeks after the cut-over
   - `lighthouse.yml`: weekly and manual Lighthouse runs. Configs: `.lighthouserc.cjs` (desktop) and `.lighthouserc.mobile.cjs`; performance is an `error` at 0.9. Measure with the build served gzipped (an uncompressed static server under-scores mobile badly).
-  - `update-github-data.yml`: daily refresh of `github-data.json`, the README featured projects and the OG card (it renders only when `.github/og-inputs.sha256` changes; the card shows contributions as "4.6k", and the hash rounds the same way, so the render happens about once in four days, not daily), then dispatches `pages.yml`
+  - `update-github-data.yml`: daily refresh of `github-data.json`, `repo-health.json` (#449: per curated or starred repo, CI on the latest commit from push runs only, the latest release and the last push; it holds no run time or id, so it changes only when a result does; `modules/project-health.js` fills each card's and project page's `[data-health]` line from it, and `get_project`/`show_project` return it), `lighthouse-history.json` (#453, `scripts/update-lighthouse-history.mjs`: a row per new Lighthouse run and form factor from the `lighthouse-results` artifacts of lighthouse.yml and the post-deploy audits, the median-performance run of the three; artifacts expire after 90 days, the file keeps the rows; `/status/` draws the trend from it in the browser, `--days 90` back-fills), `data/changelog.json` (#451, `scripts/update-changelog.mjs`: human PRs merged into main, `feat`/`fix`/`perf`/unprefixed titles; a `Changelog: <text>` line in the PR body rewords it, `Changelog: skip` or the `no-changelog` label leaves it out; rendered to `/changelog/` and `/changelog/feed.xml`), the README featured projects and the OG card (it renders only when `.github/og-inputs.sha256` changes; the card shows contributions as "4.6k", and the hash rounds the same way, so the render happens about once in four days, not daily), then dispatches `pages.yml`
+  - `site-diff.yml` (PRs, report only): builds `dist-site/` for the PR and for main and keeps one comment up to date (`scripts/site-diff.mjs`): file and size totals, each page's first load (HTML, stylesheets, scripts and their static imports, gzipped), files added, removed and changed, and CSP hash changes. Skips forks and Dependabot (read-only token)
+  - `weekly-digest.yml`: Mondays 09:00 UTC (and on demand) opens one `digest`-labelled "Week in review" issue from `scripts/weekly-digest.mjs` (live numbers from `/api/stats` and `/api/edge`; the week's deploys, red runs on main, re-run PR checks, the scheduled checks, open Renovate PRs, and the progress of plans #458 and #428) and closes last week's. A source that fails shows "no data"; the run doesn't fail
+  - `year-review.yml`: on 1 January (and on demand, with a `year` input) collects the year's public GitHub numbers into `data/years/<yyyy>.json` (`scripts/year-review.mjs`), renders `/year/<yyyy>/` and its card, and opens a PR for Matt to merge (never auto-merged). A year that has ended is `final` and is not collected again without `force`. A run before the year ends is a preview: the page says which day its numbers run to
   - `site-check.yml` (daily live-site checks, including the `uptime-probe` job), `snake.yml` (README snake on the `output` branch), `codeql.yml`, `gitleaks.yml`, `dependency-review.yml`, `actionlint.yml`, `consistency.yml`, `labeler.yml`, `label-sync.yml`. Release Drafter and Stale were removed (listed in `.consistency-ignore` so workspace sync does not re-create them)
 
 ## Commands
@@ -54,13 +58,14 @@ pnpm install
 pnpm dev             # vite dev server (production ships raw source, there is no build)
 pnpm validate        # lint + lint:css + format:check + test:unit + check:refs + check:copy + build:worker (dry run) ← done-gate
 pnpm lint:css        # stylelint: spacing/type must use design-system tokens
-pnpm check:refs      # every file the site references exists and is in the pages.yml publish allowlist
+pnpm check:refs      # every file the site references exists and is published (PUBLISHED, scripts/site-files.mjs)
 pnpm check:copy      # copy rule: no gendered pronouns about Matt in the data files, worker text or llms.txt
 pnpm test            # unit + e2e
 pnpm test:coverage   # unit and worker coverage report (text summary + coverage/ html); a report, not a gate
 pnpm worker:dev      # wrangler dev worker/index.js
 pnpm build:worker    # wrangler deploy --dry-run
-pnpm deploy:worker   # only when asked; tags the version with the short SHA, which /api/edge then reports
+pnpm build:site      # dist-site/: what the Worker serves as static assets, with _headers
+pnpm deploy:worker   # deploy-site.yml runs it on merge; by hand only when asked. Builds the site, tags the version with the short SHA (/api/edge reports it)
 pnpm check:agent-ready # report-only scan of the live site (isitagentready.com); never fails
 pnpm check:worker-deployed # report-only: is the live Worker's tagged commit at or past the last worker/ change? (daily in site-check.yml)
 pnpm eval:ask --serve # by hand (recommended): prints a localhost page; open it in your own Chrome and click Run, to run the on-device ask over questions with known answers with your own model
@@ -73,8 +78,13 @@ pnpm zone --apply    # only when asked; `--only tls` limits it to one group
 
 ## Conventions
 
-- `github-data.json` / `og/default.png` are generated by CI — don't hand-edit
-  (regenerate the OG card locally with `pnpm generate:og`; the card is drawn by `scripts/og-card.mjs`). `github-data.json` is slimmed to the
+- `github-data.json` / `og/` are generated by CI — don't hand-edit
+  (regenerate the OG cards locally with `pnpm generate:og`; they are drawn by `scripts/og-card.mjs`).
+  `og/default.png` is the home page's card; `og/posts/<slug>.png` and `og/projects/<slug>.png` are one per post and per
+  project page without a screenshot crop (`scripts/og-pages.mjs` lists them, #407). A page uses its card only when the
+  file exists, so a new post shows the default card until the daily data workflow renders its own (its hash covers the
+  posts and projects). A render on macOS differs from CI's byte for byte, which is harmless: CI only re-renders when the
+  inputs change. `github-data.json` is slimmed to the
   fields the site reads; if a module needs another field, add it to `REPO_FIELDS`/`USER_FIELDS`
   in `update-github-data.yml`.
 - `posts/`, `projects/`, `404.html`, `feed.xml`, `llms.txt`, the sitemap blog and project blocks and the blocks in `index.html` between
@@ -83,7 +93,7 @@ pnpm zone --apply    # only when asked; `--only tls` limits it to one group
   the starred-repo list in `github-data.json`; CI fails on a diff and the daily data workflow
   re-runs it. Edit the data files or `scripts/templates/`, not the generated HTML. Only stable
   facts are baked in (the cards and project pages show no live numbers),
-  because `pages.yml` hashes every `*.html` into the service worker's cache id. The same run writes
+  because `pnpm build:site` hashes every `*.html` into the service worker's cache id. The same run writes
   `images/projects/<name>-cover-{light,dark}.svg` for projects without a screenshot. `projects/<slug>/` pages
   are pre-rendered by `scripts/templates/project-page.mjs`; the `@view-transition` opt-in must stay an inline
   `<style>` in each page's `<head>` (`VIEW_TRANSITION_CSS`, see `scripts/templates/chrome.mjs`).
@@ -127,12 +137,14 @@ pnpm zone --apply    # only when asked; `--only tls` limits it to one group
   The `config` group (`scripts/zone-config.mjs`) is a configuration rule that turns Scrape Shield's Email Address
   Obfuscation off for `andernet.dev` only: it hid nothing (the address is in the JSON-LD) and its `email-decode` script
   was the only live source of Trusted Types reports (#396). The token needs **Zone > Config Rules > Edit** for it.
-  The `headers` group (`scripts/zone-headers.mjs`) sets the `Link` header, the security headers and a
-  **report-only** CSP as response header rules, all scoped to `http.host eq "andernet.dev"` (the zone carries
-  ~20 other apps). The CSP allows inline scripts and `<style>` elements by hash, computed from the generated
-  pages when the script runs: **after changing an inline `<script>` or `<style>` in `index.html` or the
-  templates, run `pnpm zone --only headers --apply`** or the page reports a violation. The script owns only rules
-  whose ref starts with `andernet-`; a PUT replaces a whole phase, so it sends the others back unchanged.
+  **The CSP and the `Link` header ship in `_headers`** (`pnpm build:site`, from `scripts/zone-headers.mjs`), with
+  the pages they cover. The CSP is **report-only** and allows inline scripts and `<style>` elements by hash,
+  computed from the pages at build time, so a changed inline block is covered by the same deploy: no zone apply.
+  The zone's `headers` group now sets only the security headers (`zoneHeaderRules`), for the Worker's own
+  responses (`/api/*`, `/mcp`) that `_headers` does not reach; it must never set a CSP again, or its hashes
+  (as old as the last apply) override the build's. Everything is scoped to `http.host eq "andernet.dev"` (the
+  zone carries ~20 other apps). The script owns only rules whose ref starts with `andernet-`; a PUT replaces a
+  whole phase, so it sends the others back unchanged.
   **Trusted Types** (Phase 15.10, report-only like the rest): `require-trusted-types-for 'script'` and `trusted-types andernet
 andernet-loader`. Every first-party `innerHTML =` and script `src =` goes through `modules/utils/html.js`
   (`trustedHtml`, `trustedScriptUrl`; its `createHTML` passes markup through, so the call sites must build it from
@@ -140,30 +152,27 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   loader in `index.html` makes its own `andernet-loader` policy. A new bare `innerHTML =` fails
   `tests/e2e/csp-report.spec.js`, which browses every page in both themes plus the palette and
   easter egg under the real policy and expects zero reports. The Worker records a Trusted Types report as the directive and
-  `sink:<name>` (`sinkName`, a fixed list; never the value). Changing the inline loader or the directives means
-  `pnpm zone --only headers --apply`, and deploying the Worker first so the new directives are counted, not folded into "other".
+  `sink:<name>` (`sinkName`, a fixed list; never the value). Changing the inline loader or the directives ships with the
+  next deploy (the Worker that counts the new directives is in the same version).
   The CSP is report-only and has `report-uri /api/csp-report`: browsers post what it would have blocked to
   `worker/csp-report.js`, which keeps only a directive, a blocked host or keyword and a page path (no query,
   address or user agent; reports about other sites are ignored; always a 204). `/status/` shows the count for the
   last 7 days; a steady zero over a couple of weeks is the evidence for enforcing the policy (a separate decision).
-  **After `pnpm zone --only headers --apply` adds `report-uri`, set `CSP_REPORTING_SINCE` (`wrangler.toml` `[vars]`) to
-  that day (YYYY-MM-DD) and redeploy the Worker.** It ships empty on purpose: until it is set, `/status/` shows a dash and
-  "reporting is not switched on yet" instead of a zero, because a zero from before anything could report looks like
-  assurance. Check first: `curl -sI https://andernet.dev/ | grep -i report-only` must show `report-uri /api/csp-report`.
+  `CSP_REPORTING_SINCE` (`wrangler.toml` `[vars]`) is the day reporting started (2026-11-13). If the CSP or its
+  `report-uri` is ever taken out, empty it: `/status/` then shows a dash and "reporting is not switched on yet"
+  instead of a zero, because a zero from before anything could report looks like assurance. Check first: `curl -sI https://andernet.dev/ | grep -i report-only` must show `report-uri /api/csp-report`.
   `tests/e2e/csp-report.spec.js` puts the real policy on the local pages, so a page that breaks it fails there.
   `security-txt` publishes `/.well-known/security.txt` through Cloudflare.
-  The `cache` group (`scripts/zone-cache.mjs`) makes the site cacheable at the edge for an hour (GitHub Pages
-  sends `max-age=600` and Cloudflare does not cache HTML or JSON by default). It skips `/api/`, `/mcp`,
-  `/.well-known/` and any request with `Accept: text/markdown`. **`pages.yml` purges `andernet.dev` by hostname
-  after every deploy** (job `purge-cache`, twice, 60 s apart, using the repository secret
-  `CLOUDFLARE_PURGE_TOKEN`, a token with only Zone > Cache Purge); a new deploy path must keep that job. After a
-  deploy that did not purge, a page can be an hour old. Check with `curl -sI https://andernet.dev/ | grep cf-cache-status`.
+  The `cache` group is retired (empty, so an apply removes the old rule): on Workers Static Assets the Worker
+  answers in front of the cache and each deploy is a new version, so there is nothing to cache or purge.
+  `cacheRules()` (`scripts/zone-cache.mjs`) and `headerRules()` stay only for the `pages.yml` rollback, which
+  needs them re-applied from the commit before the cut-over.
   Zone tracing (Cloudflare Traces) is a dashboard toggle (Observability > Traces for the domain), not scripted:
   set the default sample rate to about 10% and add a trace rule at 100% for `/api/*` and `/mcp`.
 - **Prerender on hover**: every generated page and `index.html` carry the same inline `<script type="speculationrules">`
   (`SPECULATION_RULES` in `scripts/templates/chrome.mjs`, a unit test keeps `index.html` identical): hovering a project or post link
   prerenders it in Chromium (Cloudflare's Speed Brain adds its own conservative prefetch). The rules are hashed into the CSP
-  like any inline script, so **after changing them run `pnpm zone --only headers --apply`**. A prerendered page runs its scripts
+  like any inline script; the build puts the new hash in `_headers`, so no zone apply is needed. A prerendered page runs its scripts
   early: anything that counts a visit or times a request waits for `whenActivated()` (`modules/utils/activation.js`; the view
   counter and the edge receipt do; presence already waits for the tab to be visible). `tests/e2e/prerender.spec.js` cannot see a
   prerender succeed (Chromium turns prerendering off while DevTools is attached, which Playwright always is); it checks the browser
@@ -221,6 +230,13 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   five minutes (`worker/probe.js`, the cron in `wrangler.toml`), and has traces and Issues on. `/api/stats`
   (`worker/stats.js`, cached five minutes, fixed queries, any section `null` when it cannot be read) feeds `/status/` and
   the MCP tool `get_site_stats`. Nothing published counts visitors over time or says where they are.
+  - **Real-browser check** (`worker/browser-check.js`, #415): a second cron (06:30 UTC) opens `/`, the newest post and
+    `/status/` in real Chrome through Browser Run (the `BROWSER` binding) and writes one `browser` point per page: policy
+    violations, console errors (failed requests to other origins are left out), LCP, layout shift, and for `/` whether going
+    back restores it from the back/forward cache (`n/a` when the browser has the cache off, as Puppeteer does by default).
+    Details per page go to Workers Logs as `browser_check_page`. The check page answers its own view-count POST so it is
+    never a view. `scripts/check-browser.mjs` (Site Check, daily) opens one issue on a regression or a stopped check; its
+    rules must match `browserPageProblems` in `modules/status-page.js` (a unit test compares them).
   - **Signed agents** (`worker/web-bot-auth.js`): a request carrying a Web Bot Auth signature (RFC 9421, tag `web-bot-auth`,
     `Signature-Agent` naming the agent's key directory) is checked after the response is sent and recorded as `blob5` of its
     `request` point: `valid`, `invalid` or `unchecked` (`unsigned` for everything else; points before 2026-11 have none).

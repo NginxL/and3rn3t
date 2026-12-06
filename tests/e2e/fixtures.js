@@ -43,6 +43,7 @@ export const STATS_FIXTURE = {
         { category: 'AI Crawler', requests: 5 },
     ],
     csp: { last7d: 0, byDirective: [], since: dayOffset(-2) },
+    clientErrors: { last7d: 0, top: [] },
     edge: { answeredAtEdge: 0.536 },
     cached: false,
 };
@@ -60,7 +61,8 @@ export async function mockWorker(target) {
     await target.routeWebSocket(/\/presence$/, ws => ws.send(JSON.stringify({ count: 1 })));
     await target.route(`${WORKER_BASE}/**`, route => {
         const request = route.request();
-        const { pathname } = new URL(request.url());
+        // The route under /api, as the Worker sees it (routePath in worker/index.js)
+        const pathname = new URL(request.url()).pathname.replace(/^\/api(?=\/)/, '');
         if (request.method() === 'OPTIONS') return json(route, {}, 204);
         if (pathname === '/edge') {
             return json(route, {

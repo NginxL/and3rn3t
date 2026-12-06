@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
+         this must come before any other style. Keep it identical to the statement at the top of
+         styles/core.css. -->
+    <style>
+      @layer scale, reset, tokens, base, components, sections, utilities;
+      /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
+         (a unit test checks); it must be inline, see the note there. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
+    </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <title>The Back/Forward Cache Was Already Working | Matthew Anderson</title>
+    <meta name="description" content="I set out to get this site into the browser&#39;s back/forward cache and found it was already there. What I measured, what has changed in Chrome, and the guard I shipped instead of a fix." />
+    <meta name="author" content="Matthew Anderson" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d0b" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://andernet.dev/posts/the-back-forward-cache-was-already-working/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Matthew Anderson's Blog" href="/feed.xml" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Matthew Anderson Portfolio" />
+    <meta property="og:url" content="https://andernet.dev/posts/the-back-forward-cache-was-already-working/" />
+    <meta property="og:title" content="The Back/Forward Cache Was Already Working | Matthew Anderson" />
+    <meta property="og:description" content="I set out to get this site into the browser&#39;s back/forward cache and found it was already there. What I measured, what has changed in Chrome, and the guard I shipped instead of a fix." />
+    <meta property="og:image" content="https://andernet.dev/og/posts/the-back-forward-cache-was-already-working.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Back/Forward Cache Was Already Working | Matthew Anderson" />
+    <meta name="twitter:description" content="I set out to get this site into the browser&#39;s back/forward cache and found it was already there. What I measured, what has changed in Chrome, and the guard I shipped instead of a fix." />
+    <meta name="twitter:image" content="https://andernet.dev/og/posts/the-back-forward-cache-was-already-working.png" />
+    <meta property="article:published_time" content="2026-12-06" />
+    <meta property="article:author" content="Matthew Anderson" />
+    <meta property="article:tag" content="Performance" />
+    <meta property="article:tag" content="Browsers" />
+    <meta property="article:tag" content="JavaScript" />
+    <meta property="article:tag" content="Testing" />
+
+    <!-- Names a project's image and title for the transition between its card and its page.
+         A classic script in the head: it must listen before the page first renders. -->
+    <script src="/modules/page-transitions.js"></script>
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles/core.css" />
+    <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/listen.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The Back/Forward Cache Was Already Working",
+  "description": "I set out to get this site into the browser's back/forward cache and found it was already there. What I measured, what has changed in Chrome, and the guard I shipped instead of a fix.",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "url": "https://andernet.dev/posts/the-back-forward-cache-was-already-working/",
+  "mainEntityOfPage": "https://andernet.dev/posts/the-back-forward-cache-was-already-working/",
+  "image": "https://andernet.dev/og/posts/the-back-forward-cache-was-already-working.png",
+  "keywords": "Performance, Browsers, JavaScript, Testing",
+  "inLanguage": "en-US",
+  "author": {
+    "@type": "Person",
+    "name": "Matthew Anderson",
+    "url": "https://andernet.dev",
+    "@id": "https://andernet.dev/#person"
+  },
+  "publisher": {
+    "@id": "https://andernet.dev/#person"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://andernet.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Writing",
+      "item": "https://andernet.dev/#writing"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "The Back/Forward Cache Was Already Working",
+      "item": "https://andernet.dev/posts/the-back-forward-cache-was-already-working/"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <div class="reading-progress" aria-hidden="true"></div>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <nav class="site-nav scrolled" aria-label="Main navigation">
+      <div class="wrap site-nav__inner">
+        <a href="/" class="site-nav__logo">@and3rn3t</a>
+        <div class="site-nav__actions">
+          <a class="link site-nav__back" href="/#writing">All posts</a>
+          <button
+            type="button"
+            class="icon-button"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme (T)"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#moon"></use></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main" class="article">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/#writing">Writing</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">The Back/Forward Cache Was Already Working</span>
+        </nav>
+
+        <article class="post">
+          <header class="post-head">
+            <p class="eyebrow">
+              <time datetime="2026-12-06">December 6, 2026</time>
+              <span aria-hidden="true">&middot;</span>
+              <span class="post-head__reading"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#clock"></use></svg> 3 min read</span>
+            </p>
+            <h1 class="post-head__title">The Back/Forward Cache Was Already Working</h1>
+            <ul class="tag-list" aria-label="Tags"><li class="tag">Performance</li><li class="tag">Browsers</li><li class="tag">JavaScript</li><li class="tag">Testing</li></ul>
+          </header>
+          <figure class="post-listen">
+            <figcaption>
+              Listen &middot; 3 min &middot; a generated reading, not my voice &middot;
+              <a class="link" href="/posts/podcast.xml">podcast feed</a>
+            </figcaption>
+            <audio controls preload="none" src="/audio/posts/the-back-forward-cache-was-already-working.mp3" aria-label="Listen to The Back/Forward Cache Was Already Working"></audio>
+          </figure>
+          <div class="prose"><p>Press Back and one of two things happens. Either the previous page is rebuilt from scratch, or it comes back instantly from the back/forward cache, with its scroll position and its running JavaScript intact. I set out to get this site into that cache. It turned out to be there already, and the more useful result was learning why.</p>
+
+<h3>The premise</h3>
+<p>The home page keeps a WebSocket open to show how many people are here right now. The usual advice is that an open WebSocket keeps a page out of the back/forward cache, so the plan was to fix that.</p>
+
+<h3>What I measured</h3>
+<p>Before changing anything, I measured the live site in full Chromium. The stripped-down headless browser that test runners often use opts out of the cache entirely, so a test there can only ever answer no. With the real socket open, the home page, a post and the status page were all restored: <code>pageshow</code> reported <code>persisted</code>, the same JavaScript context came back, and Chrome reported no reason for blocking it.</p>
+<p>The reason was already in the code. The presence script closes its socket when the tab is hidden and opens a new one when the tab is shown again. I checked that too: the first socket closed before the page was left, and a second one opened after the restore and received messages.</p>
+
+<h3>The old blockers aren't always blockers</h3>
+<p>Much of the advice about the cache is out of date. In the Chrome I tested, a page with an <code>unload</code> handler, a page sent with <code>Cache-Control: no-store</code>, and a page with a request still in flight could all be restored. Those used to be the classic reasons a page was left out.</p>
+
+<h3>A guard instead of a fix</h3>
+<p>With nothing to fix, the work became making sure it stays that way:</p>
+<ul>
+<li><strong>A check I run by hand.</strong> <code>pnpm check:bfcache</code> leaves each page and comes back. When a page is not restored, it fails with Chrome's own reason. To see it fail, I opened a popup from the page, which Chrome reports as <code>RelatedActiveContentsExist</code>.</li>
+<li><strong>A unit test that runs on every change.</strong> It fails the build if someone adds an <code>unload</code> or <code>beforeunload</code> handler, removes the socket's close on hide, or sends <code>no-store</code>.</li>
+</ul>
+
+<h3>What I'd tell someone else</h3>
+<ul>
+<li><strong>Measure before you fix.</strong> The plan was built on advice that was true once. Measuring in a real browser first saved a fix for a problem that did not exist.</li>
+<li><strong>Test the real thing.</strong> Playwright's mocked WebSocket is a script shim, not a real socket, so my local end-to-end tests said nothing about how the real one behaves.</li>
+<li><strong>Automated browsers often switch the cache off.</strong> When I later added a daily check from a headless browser, its Chromium reported <code>BackForwardCacheDisabledByCommandLine</code>. That check now records "can't tell" instead of a false "not restored".</li>
+<li><strong>Say what you didn't test.</strong> I only measured Chromium. Safari and Firefox have their own rules.</li>
+</ul></div>
+        </article>
+
+        <nav class="pager" aria-label="More posts">
+          <a class="pager__link pager__link--prev" href="/posts/asking-the-browsers-own-model-about-this-site/" rel="prev">
+            <span class="eyebrow">Newer post</span>
+            <span class="pager__title">Asking the Browser&#39;s Own Model About This Site</span>
+          </a>
+          <a class="pager__link pager__link--next" href="/posts/making-a-portfolio-agent-ready/" rel="next">
+            <span class="eyebrow">Older post</span>
+            <span class="pager__title">Making a Portfolio Agent-Ready: llms.txt, MCP and WebMCP</span>
+          </a>
+        </nav>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p class="site-footer__note">Matthew Anderson &middot; <a class="link" href="/">andernet.dev</a></p>
+        <ul class="site-footer__links">
+          <li>
+            <span class="site-footer__views" data-edge-widget hidden>
+              <a class="link" href="/status/" data-edge-receipt></a>
+              <span data-presence hidden></span>
+            </span>
+          </li>
+          <li><a class="link" href="/status/">Status</a></li>
+          <li><a class="link" href="/year/2026/">2026 in review</a></li>
+          <li><a class="link" href="/#projects">All projects</a></li>
+          <li>
+            <a class="link" href="https://github.com/and3rn3t/and3rn3t" target="_blank" rel="noopener noreferrer">Source</a>
+          </li>
+          <li><a class="link" href="/radar/">Tech radar</a></li>
+          <li><a class="link" href="/changelog/">Changelog</a></li>
+          <li><a class="link" href="/feed.xml">RSS</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script type="module" src="/modules/post-page.js"></script>
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "883fb1c6a2c744d4b745475d92f474bf"}'
+    ></script>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 # Hi, I'm Matt 👋
 
 [![Quality](https://github.com/and3rn3t/and3rn3t/actions/workflows/quality.yml/badge.svg?event=pull_request)](https://github.com/and3rn3t/and3rn3t/actions/workflows/quality.yml)
-[![Deploy](https://github.com/and3rn3t/and3rn3t/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/and3rn3t/and3rn3t/actions/workflows/pages.yml)
+[![Deploy](https://github.com/and3rn3t/and3rn3t/actions/workflows/deploy-site.yml/badge.svg?branch=main)](https://github.com/and3rn3t/and3rn3t/actions/workflows/deploy-site.yml)
 [![Lighthouse](https://github.com/and3rn3t/and3rn3t/actions/workflows/lighthouse.yml/badge.svg?branch=main)](https://github.com/and3rn3t/and3rn3t/actions/workflows/lighthouse.yml)
 [![CodeQL](https://github.com/and3rn3t/and3rn3t/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/and3rn3t/and3rn3t/actions/workflows/codeql.yml)
 [![MIT license](https://img.shields.io/github/license/and3rn3t/and3rn3t)](LICENSE)
@@ -16,7 +16,7 @@ I'm Matthew Anderson (@and3rn3t), a software engineer at Deere & Company. On my 
 
 This repo is both my GitHub profile and the source of that site.
 
-- **No framework.** Plain ES modules, served as-is by GitHub Pages. There's no build step.
+- **No framework.** Plain ES modules, served as-is by a Cloudflare Worker (static assets). The only "build" copies the published files and writes the headers.
 - **A WebAssembly hero.** The particle background is written in AssemblyScript and compiled to WebAssembly.
 - **A small Cloudflare Worker** handles the parts a static site can't: view counts, the recent-activity feed, the `/status/` page and a read-only MCP server for AI agents.
 - **Pre-rendered pages.** The project and post pages are generated from JSON files, so they read fine without JavaScript.
@@ -43,12 +43,12 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 
 <!-- FEATURED-PROJECTS:START -->
 
-### 🌐 [guess](https://github.com/and3rn3t/guess)
+### 🌐 [health](https://github.com/and3rn3t/health)
 
-> Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.
+> VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).
 >
-> **Tech:** TypeScript, akinator, bayesian
-> 🔗 [Live](https://andernator.com)
+> **Tech:** TypeScript, ai, caregiver
+> 🔗 [Live](https://health.andernet.dev)
 
 ### 🐍 [minecraft](https://github.com/and3rn3t/minecraft)
 
@@ -56,12 +56,12 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 >
 > **Tech:** Python, arm64, docker
 
-### 🐍 [apple-music-dj](https://github.com/and3rn3t/apple-music-dj)
+### 🌐 [guess](https://github.com/and3rn3t/guess)
 
-> AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.
+> Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.
 >
-> **Tech:** Python, agent-skill, agent-skills
-> 🔗 [Live](https://clawhub.ai/and3rn3t/skills/apple-music-dj)
+> **Tech:** TypeScript, akinator, bayesian
+> 🔗 [Live](https://andernator.com)
 
 ### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
 
@@ -69,12 +69,12 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 >
 > **Tech:** TypeScript
 
-### 🌐 [health](https://github.com/and3rn3t/health)
+### 🐍 [apple-music-dj](https://github.com/and3rn3t/apple-music-dj)
 
-> VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).
+> AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.
 >
-> **Tech:** TypeScript, ai, caregiver
-> 🔗 [Live](https://health.andernet.dev)
+> **Tech:** Python, agent-skill, agent-skills
+> 🔗 [Live](https://clawhub.ai/and3rn3t/skills/apple-music-dj)
 
 ### 🌐 [homehub](https://github.com/and3rn3t/homehub)
 

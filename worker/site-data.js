@@ -1,10 +1,13 @@
 /**
  * The portfolio's own content, as the MCP tools read it.
  *
- * The data is not bundled into the Worker: it is fetched from the files the site publishes
- * (projects-data.json, posts-data.json, experience-data.json), so an edit to the content shows
- * up here after the next Pages deploy without a Worker deploy. Cloudflare caches each file for
- * five minutes at the edge.
+ * The data is not bundled into the Worker: it is read from the files the site publishes
+ * (projects-data.json, posts-data.json, experience-data.json, repo-health.json). In production
+ * that is the Worker's own static assets (the ASSETS binding), which are deployed with it. Not
+ * fetch(): a request for andernet.dev made from the Worker's own route skips the Worker and goes
+ * to the origin behind it, which since the move to Static Assets (#414) is the frozen GitHub
+ * Pages copy. Without the binding (tests, or SITE_ORIGIN set for a preview) it fetches over the
+ * network, cached for five minutes at the edge.
  *
  * Workers-compatible: standard fetch only.
  */
@@ -17,14 +20,18 @@ const CACHE_SECONDS = 300;
 
 /**
  * @param {string} path - a published file, e.g. "/posts-data.json"
- * @param {{ SITE_ORIGIN?: string } | undefined} env - SITE_ORIGIN lets a test or a preview point elsewhere
+ * @param {{ SITE_ORIGIN?: string, ASSETS?: { fetch: typeof fetch } } | undefined} env - ASSETS is
+ *   the Worker's own static assets; SITE_ORIGIN lets a test or a preview point elsewhere
  * @returns {Promise<any>} the parsed JSON
  */
 export async function loadJson(path, env) {
     const origin = env?.SITE_ORIGIN ?? SITE_ORIGIN;
-    const response = await fetch(`${origin}${path}`, {
-        cf: { cacheTtl: CACHE_SECONDS, cacheEverything: true },
-    });
+    const response =
+        env?.ASSETS && !env.SITE_ORIGIN
+            ? await env.ASSETS.fetch(new Request(`${SITE_ORIGIN}${path}`))
+            : await fetch(`${origin}${path}`, {
+                  cf: { cacheTtl: CACHE_SECONDS, cacheEverything: true },
+              });
     if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
     return response.json();
 }
@@ -38,6 +45,15 @@ export async function loadPosts(env) {
     return [...posts].sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/** The changelog's entries, newest first (data/changelog.json, #451). */
+export async function loadChangelog(env) {
+    const { entries } = await loadJson('/data/changelog.json', env);
+    return entries;
+}
+
+/** The tech radar (data/radar.json, #454): { asOf, repositories, blips }. */
+export const loadRadar = env => loadJson('/data/radar.json', env);
+
 /**
  * Every curated project, in the order the data file lists them, in the shape the pages use.
  * @returns {Promise<{ metadata: object, view: ReturnType<typeof projectView> }[]>}
@@ -45,6 +61,21 @@ export async function loadPosts(env) {
 export async function loadProjects(env) {
     const { projects } = await loadJson('/projects-data.json', env);
     return projects.map(metadata => ({ metadata, view: projectView(null, metadata) }));
+}
+
+/**
+ * Each repository's health (#449: CI on the latest commit, latest release, last push), keyed by
+ * lowercase repository name. The daily data workflow writes the file; a failed load is an empty
+ * map, so a project tool still answers, just without health.
+ * @returns {Promise<Map<string, object>>}
+ */
+export async function loadRepoHealth(env) {
+    try {
+        const { repos } = await loadJson('/repo-health.json', env);
+        return new Map(Object.entries(repos ?? {}).map(([name, h]) => [name.toLowerCase(), h]));
+    } catch {
+        return new Map();
+    }
 }
 
 /** The address of a project's page on the site, or its GitHub repository when it has no page. */

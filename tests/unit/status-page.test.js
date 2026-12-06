@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
     VITALS,
+    browserCheckStatus,
+    browserPageProblems,
+    clientErrorLabel,
     cspStatus,
     dayReadout,
     dayState,
@@ -203,6 +206,16 @@ describe('vitals', () => {
     });
 });
 
+describe('clientErrorLabel', () => {
+    it('names the class and the script file, or the class alone when there is no script', () => {
+        expect(clientErrorLabel({ name: 'TypeError', file: '/modules/utils/html.js' })).toBe(
+            'TypeError in html.js'
+        );
+        expect(clientErrorLabel({ name: 'NonError', file: 'unknown' })).toBe('NonError');
+        expect(clientErrorLabel({ name: 'Error', file: '' })).toBe('Error');
+    });
+});
+
 describe('cspStatus', () => {
     const now = new Date('2026-11-16T10:00:00Z');
 
@@ -252,6 +265,50 @@ describe('cspStatus', () => {
     });
 });
 
+describe('the real-browser check', () => {
+    const at = '2026-11-12 06:30:10';
+    const page = {
+        page: 'home',
+        ok: true,
+        csp: 0,
+        errors: 0,
+        lcpMs: 900,
+        cls: 0.01,
+        bfcache: true,
+    };
+
+    it('is a dash when it cannot be read or has not run', () => {
+        expect(browserCheckStatus(null, NOW)).toEqual({
+            value: '—',
+            note: 'Not available right now.',
+        });
+        expect(browserCheckStatus({ at: null, pages: [] }, NOW)).toEqual({
+            value: '—',
+            note: 'No check in the last 7 days.',
+        });
+    });
+
+    it('says passed, or how many problems, and when it ran', () => {
+        expect(browserCheckStatus({ at, pages: [page] }, NOW)).toEqual({
+            value: 'Passed',
+            note: 'Ran 18 hours ago',
+        });
+        const bad = { ...page, errors: 1, bfcache: false };
+        expect(browserCheckStatus({ at, pages: [bad] }, NOW).value).toBe('2 problems');
+        expect(browserPageProblems(bad)).toEqual([
+            '1 console error',
+            'not restored from the back/forward cache',
+        ]);
+    });
+
+    it('says when a daily run was missed', () => {
+        const old = { at: '2026-11-10 06:30:10', pages: [page] };
+        expect(browserCheckStatus(old, NOW).note).toBe(
+            'Last ran 3 days ago: a daily run was missed'
+        );
+    });
+});
+
 describe('rendering', () => {
     const full = {
         generatedAt: '2026-11-13T00:38:00Z',
@@ -268,6 +325,21 @@ describe('rendering', () => {
         vitals: { lcpMs: 440, inpMs: null, cls: 0, ttfbMs: 247 },
         crawlers: [{ category: 'AI Assistant', requests: 532 }],
         edge: { answeredAtEdge: 0.536 },
+        browserCheck: {
+            at: '2026-11-12 06:30:10',
+            pages: [
+                { page: 'home', ok: true, csp: 0, errors: 0, lcpMs: 900, cls: 0.01, bfcache: true },
+                {
+                    page: 'status',
+                    ok: false,
+                    csp: 0,
+                    errors: 0,
+                    lcpMs: null,
+                    cls: null,
+                    bfcache: null,
+                },
+            ],
+        },
     };
     const nothing = {
         api: { last24h: null, last7d: null },
@@ -306,6 +378,13 @@ describe('rendering', () => {
         expect(root.querySelectorAll('.uptime__day')).toHaveLength(90);
         expect(root.querySelectorAll('.uptime__day--ok')).toHaveLength(1);
         expect(text('[data-table="uptime"]')).toContain('Fri, Nov 13');
+        expect(text('[data-stat="browser-check"]')).toBe('1 problem');
+        const checks = [...root.querySelectorAll('[data-browser-check] .meter')];
+        expect(checks).toHaveLength(2);
+        expect(checks[0].textContent).toContain('restored from the back/forward cache');
+        expect(checks[0].textContent).toContain('900 ms');
+        expect(checks[1].textContent).toContain('did not load');
+        expect(checks[1].dataset.rating).toBe('over');
     });
 
     it('shows a measured zero as 0% but a missing section as a dash, never a zero', () => {
@@ -517,7 +596,7 @@ describe('the page', () => {
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const inline = doc.querySelectorAll('script:not([src]):not([type="application/ld+json"])');
         // The theme script and the speculation rules in the shared head, as on every generated page
-        expect([...inline].map(script => script.type)).toEqual(['', 'speculationrules']);
+        expect([...inline].map(script => script.type).sort()).toEqual(['', 'speculationrules']);
     });
 
     it('is indexable, has its own canonical address, and loads its stylesheet and module', () => {

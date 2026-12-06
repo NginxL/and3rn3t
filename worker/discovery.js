@@ -43,13 +43,15 @@ Matthew Anderson's portfolio. Everything on it is public and read-only.
 Connect an MCP client to \`${SITE_ORIGIN}/mcp\` (Streamable HTTP, no authentication). Tools:
 
 - \`get_profile\`: who Matthew is, current role, links
-- \`list_projects\` (optional \`category\`, \`technology\`) and \`get_project\` (\`name\`): the projects and their write-ups
+- \`list_projects\` (optional \`category\`, \`technology\`) and \`get_project\` (\`name\`): the projects and their write-ups, each with its health (CI on the latest commit, latest release, last push)
 - \`show_project\` (\`name\`): one project as a card, in clients that display MCP Apps
 - \`show_status\`: the site's health as a panel, in clients that display MCP Apps (same data as \`get_site_stats\`)
 - \`list_experience\`: work history and education
 - \`list_posts\` (optional \`tag\`) and \`get_post\` (\`slug\`): the technical posts, full text
 - \`get_recent_activity\`: the latest public GitHub activity
 - \`get_site_stats\`: how the site and API are doing (latency, errors, uptime, Web Vitals, crawler traffic)
+- \`recent_changes\` (optional \`limit\`, \`section\`): what changed on the site, one line per merged pull request
+- \`get_stack\` (optional \`quadrant\`, \`ring\`): the tech radar: what Matthew builds with, read from the dependency files of the public repositories
 
 Prompts (starting points a person picks in the client; each tells the model which tools to use):
 
@@ -122,6 +124,8 @@ export const serverCard = () => ({
         'get_post',
         'get_recent_activity',
         'get_site_stats',
+        'recent_changes',
+        'get_stack',
     ],
 });
 
@@ -244,6 +248,26 @@ export const openApi = () => ({
                     content: {
                         'application/csp-report': { schema: { type: 'object' } },
                         'application/reports+json': { schema: { type: 'array' } },
+                    },
+                },
+                responses: { 204: { description: 'Received (or ignored)' } },
+            },
+        },
+        '/client-error': {
+            post: {
+                operationId: 'reportClientError',
+                summary: "Where the site's own pages report that one of their scripts threw",
+                description:
+                    "Used by the site's pages only; not for people or agents. Always answers 204 and keeps only an error class, error or rejection, which of the site's scripts and the line, and the page path: never the message.",
+                requestBody: {
+                    content: {
+                        'text/plain': {
+                            schema: {
+                                type: 'string',
+                                description:
+                                    'JSON: { kind: "error" | "rejection", name, file, line, page }',
+                            },
+                        },
                     },
                 },
                 responses: { 204: { description: 'Received (or ignored)' } },

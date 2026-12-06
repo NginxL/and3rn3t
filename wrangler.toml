@@ -2,25 +2,50 @@ name = "and3rn3t-portfolio"
 main = "worker/index.js"
 compatibility_date = "2026-10-01"
 
-# The Worker answers on the site's own origin, andernet.dev/api/*, so the page calls it
-# same-origin. A route only runs the Worker for matching paths; every other request still
-# goes to GitHub Pages. workers_dev stays on: visitors with an older cached copy of the
-# site still call the workers.dev address, and local tools use it.
+# The Worker serves the whole site (#414): the pages and files as static assets (dist-site/, built
+# by `pnpm build:site` from scripts/site-files.mjs), and its own code for the paths in
+# run_worker_first. Every other request is a file, answered without running the Worker.
+# workers_dev stays on: the github.io mirror, local dev and visitors with an older cached copy call
+# the workers.dev address. The _headers file marks that address noindex.
 workers_dev = true
 routes = [
-  { pattern = "andernet.dev/api/*", zone_name = "andernet.dev" },
-  # The MCP server, and the documents agents use to find it and the API. Each is an exact path
-  # or a narrow prefix, so the rest of /.well-known/ (security.txt, which Cloudflare manages)
-  # still goes where it did.
-  { pattern = "andernet.dev/mcp", zone_name = "andernet.dev" },
-  { pattern = "andernet.dev/.well-known/api-catalog", zone_name = "andernet.dev" },
-  { pattern = "andernet.dev/.well-known/ai-catalog.json", zone_name = "andernet.dev" },
-  { pattern = "andernet.dev/.well-known/mcp/*", zone_name = "andernet.dev" },
-  { pattern = "andernet.dev/.well-known/agent-skills/*", zone_name = "andernet.dev" },
+  { pattern = "andernet.dev/*", zone_name = "andernet.dev" },
 ]
 
 # Source maps make stack traces in logs, traces and Issues point at worker/*.js lines.
 upload_source_maps = true
+
+[assets]
+directory = "./dist-site"
+binding = "ASSETS"
+# A missing page is the site's 404.html, with a 404 status
+not_found_handling = "404-page"
+# /posts/x/ serves posts/x/index.html, /offline serves offline.html (and /offline.html redirects)
+html_handling = "auto-trailing-slash"
+# The Worker's own paths. The API, under /api on the site. The MCP server, and the documents
+# agents use to find it and the API, each an exact path or a narrow prefix, so the rest of
+# /.well-known/ (security.txt, which Cloudflare manages) is left alone. Then the routes without
+# /api, which the workers.dev address answered before and older cached pages still call there.
+run_worker_first = [
+  "/api/*",
+  "/mcp",
+  "/.well-known/api-catalog",
+  "/.well-known/ai-catalog.json",
+  "/.well-known/mcp/*",
+  "/.well-known/agent-skills/*",
+  "/health",
+  "/edge",
+  "/stats",
+  "/activity",
+  "/presence",
+  "/csp-report",
+  "/client-error",
+  "/views",
+  "/openapi.json",
+  # The post readings (#456): Static Assets answers a Range request with the whole file, and
+  # Safari plays no audio without ranges, so the Worker serves them (worker/ranges.js)
+  "/audio/*",
+]
 
 # Settings. CSP_REPORTING_SINCE is the day (YYYY-MM-DD) `pnpm zone --only headers --apply` added
 # report-uri to the Content-Security-Policy (confirmed in the live header that day). Empty means
@@ -49,9 +74,14 @@ binding = "CF_VERSION"
 [analytics]
 binding = "ANALYTICS_SQL"
 
-# The uptime probe (worker/probe.js) runs every five minutes.
+# The uptime probe (worker/probe.js) runs every five minutes; the real-browser check
+# (worker/browser-check.js, BROWSER_CHECK_CRON) once a day at 06:30 UTC, before Site Check reads it.
 [triggers]
-crons = ["*/5 * * * *"]
+crons = ["*/5 * * * *", "30 6 * * *"]
+
+# Cloudflare Browser Run, for the daily real-browser check (worker/browser-check.js).
+[browser]
+binding = "BROWSER"
 
 # What the Worker reports about itself (worker/telemetry.js documents the layout). Queried
 # through the SQL API; data is kept three months.
