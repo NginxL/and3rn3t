@@ -1,0 +1,73 @@
+name: Site diff
+
+# One comment on each pull request that says what it does to the published site (#450): file and
+# size totals, each page's first load, files added, removed and changed, and CSP hash changes. It
+# builds dist-site/ for the PR (the merge with main) and for main, and compares them with
+# scripts/site-diff.mjs. Report only: it never fails a PR, and it is not a required check.
+#
+# build-site.mjs needs only Node, so there is no install. PRs from forks and from Dependabot get a
+# read-only token and are skipped (the comment could not be posted).
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: site-diff-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  site-diff:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # The base commit is needed as well as the merge commit
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Build this pull request
+        run: |
+          node scripts/build-site.mjs
+          mv dist-site "$RUNNER_TEMP/head"
+
+      # main as it was when the PR was last updated, built with its own build script
+      - name: Build main
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/base" "$BASE_SHA"
+          cd "$RUNNER_TEMP/base"
+          node scripts/build-site.mjs
+
+      - name: Compare
+        run: |
+          node scripts/site-diff.mjs "$RUNNER_TEMP/base/dist-site" "$RUNNER_TEMP/head" > "$RUNNER_TEMP/comment.md"
+          cat "$RUNNER_TEMP/comment.md" >> "$GITHUB_STEP_SUMMARY"
+
+      # One comment, updated on every push: found by the marker on its first line
+      - name: Post or update the comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- site-diff -->"))) | .id' \
+            | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$RUNNER_TEMP/comment.md" > /dev/null
+            echo "Updated comment $id"
+          else
+            gh pr comment "$PR" --body-file "$RUNNER_TEMP/comment.md"
+          fi
