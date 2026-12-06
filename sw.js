@@ -113,6 +113,12 @@ self.addEventListener('fetch', event => {
         return;
     }
 
+    // Post readings (#456): audio plays through range requests, whose 206 answers cache.put
+    // refuses, and a reading is megabytes nobody asked to keep offline
+    if (url.pathname.startsWith('/audio/')) {
+        return;
+    }
+
     // A request for the Markdown version of a page (the agent view on /lab/) has the page's own URL.
     // Cached by URL, it would later be served as that page's HTML, so it is never cached
     if (wantsMarkdown(request)) {

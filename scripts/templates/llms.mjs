@@ -74,6 +74,7 @@ ${postLines.join('\n')}
 
 - [Home page](${SITE}/): the same content, laid out for people
 - [RSS feed](${SITE}/feed.xml): the posts, in full
+- [Podcast feed](${SITE}/posts/podcast.xml): generated readings of the posts (text-to-speech, not my voice)
 - [Status](${SITE}/status/): live uptime, API speed, Web Vitals and crawler traffic for this site (aggregates only)
 - [Changelog](${SITE}/changelog/): what changed on the site, one line per merged pull request ([Atom feed](${SITE}/changelog/feed.xml))
 - [Tech radar](${SITE}/radar/): what I build with, read from every public repository's dependency files and ringed by how much it is used now

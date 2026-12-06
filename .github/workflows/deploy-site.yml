@@ -43,6 +43,7 @@ on:
       - 'year/**'
       - 'changelog/**'
       - 'radar/**'
+      - 'audio/**'
       - 'worker/**'
       - 'wrangler.toml'
       - 'scripts/build-site.mjs'

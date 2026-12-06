@@ -89,6 +89,7 @@
     />
     <link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/listen.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -180,6 +181,13 @@
             <h1 class="post-head__title">On-Device Gait Analysis with iPhone LiDAR and HealthKit</h1>
             <ul class="tag-list" aria-label="Tags"><li class="tag">iOS</li><li class="tag">Swift</li><li class="tag">HealthKit</li><li class="tag">LiDAR</li><li class="tag">Health Tech</li></ul>
           </header>
+          <figure class="post-listen">
+            <figcaption>
+              Listen &middot; 2 min &middot; a generated reading, not my voice &middot;
+              <a class="link" href="/posts/podcast.xml">podcast feed</a>
+            </figcaption>
+            <audio controls preload="none" src="/audio/posts/lidar-gait-analysis-iphone.mp3" aria-label="Listen to On-Device Gait Analysis with iPhone LiDAR and HealthKit"></audio>
+          </figure>
           <div class="prose"><p>Most gait analysis systems require dedicated hardware: pressure-sensitive mats, instrumented shoes, or clinical-grade motion capture rigs. The iPhone 12 Pro and later ship with a LiDAR scanner that can produce a dense depth map at 30 fps — more than enough to track the geometry of a walking stride. This post covers how I built a system that uses nothing but the phone itself to flag gait irregularities in real time.</p><h3>The sensor pipeline</h3><p>ARKit gives you per-frame depth maps through <code>ARDepthData</code>. The key insight is that you don't need the full reconstruction — just a cropped region of interest at foot height. I extract a ~200×100 pixel slice from the bottom third of each depth frame and track the lowest-point trajectory as a proxy for step timing.</p><p>Step events are derived by looking for local minima in the depth signal over a rolling 2-second window. From that you can compute cadence, stride symmetry (left vs. right timing), and coefficient of variation — a standard clinical measure of gait regularity.</p><h3>Getting the data to a web dashboard</h3><p>The companion <a href='https://github.com/and3rn3t/HealthKitBridge'>HealthKitBridge</a> iOS app runs a local HTTP server on the device (using Swift's Network framework). The TypeScript web dashboard at <a href='https://health.andernet.dev'>health.andernet.dev</a> polls this endpoint over the local network — no internet required, no data leaves the room.</p><p>HealthKit is used for ground-truth step counts (the onboard pedometer is extremely accurate) and to pull longer-term trends: resting heart rate, VO₂ max estimates, and walking speed history Apple already captures in the background.</p><h3>What it can (and can't) detect</h3><p>The system reliably catches asymmetric stride timing — a common early indicator of hip or knee issues — and large cadence deviations. It's less reliable on carpeted surfaces (the LiDAR reading is noisier) and doesn't handle stairs or slopes well without an explicit classifier. Clinical-grade it is not, but as a personal tracking tool it's surprisingly useful.</p><p>Source code for both the iOS bridge and the TypeScript dashboard are on GitHub if you want to dig in.</p></div>
         </article>
 

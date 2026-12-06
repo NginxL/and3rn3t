@@ -1,0 +1,19 @@
+/*
+ * The reading on a post page (#456, scripts/templates/podcast.mjs): linked only from a post that
+ * has one, so article.css (shared with every generated page) stays as it is.
+ */
+
+@layer sections {
+  .post-listen {
+    max-width: var(--measure);
+    margin: 0 0 var(--space-8);
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .post-listen audio {
+    display: block;
+    width: 100%;
+    margin-top: var(--space-2);
+  }
+}

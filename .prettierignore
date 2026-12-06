@@ -20,6 +20,7 @@ lab/
 year/
 changelog/
 radar/
+audio/
 404.html
 
 # Collected by scripts/year-review.mjs, update-changelog.mjs and update-radar.mjs (CI)

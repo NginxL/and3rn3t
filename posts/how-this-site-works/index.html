@@ -89,6 +89,7 @@
     />
     <link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/listen.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -180,6 +181,13 @@
             <h1 class="post-head__title">How This Site Works: Vanilla JS, WebAssembly, and a Cloudflare Worker</h1>
             <ul class="tag-list" aria-label="Tags"><li class="tag">JavaScript</li><li class="tag">WebAssembly</li><li class="tag">Cloudflare Workers</li><li class="tag">CSS</li><li class="tag">Architecture</li></ul>
           </header>
+          <figure class="post-listen">
+            <figcaption>
+              Listen &middot; 5 min &middot; a generated reading, not my voice &middot;
+              <a class="link" href="/posts/podcast.xml">podcast feed</a>
+            </figcaption>
+            <audio controls preload="none" src="/audio/posts/how-this-site-works.mp3" aria-label="Listen to How This Site Works: Vanilla JS, WebAssembly, and a Cloudflare Worker"></audio>
+          </figure>
           <div class="prose"><p><em>Updated November 2026, after a redesign that changed most of what this post first described.</em></p>
 
 <p>This portfolio looks like a typical modern web app, but there is no framework underneath: no React, no Vue, and no build step. The production site is plain ES modules served straight from GitHub Pages. This post walks through the architecture and the reasoning behind it.</p>

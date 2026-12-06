@@ -52,6 +52,11 @@ export const GENERATED = [
       '`scripts/update-radar.mjs` (the daily data workflow runs it); hand edits go in `data/radar-overrides.json`',
   },
   {
+    test: p => p.startsWith('audio/posts/'),
+    source:
+      '`scripts/render-post-audio.mjs` (the daily data workflow runs it; it reads `posts-data.json`)',
+  },
+  {
     test: p => p === 'data/changelog.json',
     source: '`scripts/update-changelog.mjs` (the daily data workflow runs it)',
   },

@@ -89,6 +89,7 @@
     />
     <link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/listen.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -180,6 +181,13 @@
             <h1 class="post-head__title">Building a Local-First IoT Dashboard Without the Cloud</h1>
             <ul class="tag-list" aria-label="Tags"><li class="tag">IoT</li><li class="tag">Home Automation</li><li class="tag">TypeScript</li><li class="tag">MQTT</li><li class="tag">Self-Hosted</li></ul>
           </header>
+          <figure class="post-listen">
+            <figcaption>
+              Listen &middot; 2 min &middot; a generated reading, not my voice &middot;
+              <a class="link" href="/posts/podcast.xml">podcast feed</a>
+            </figcaption>
+            <audio controls preload="none" src="/audio/posts/local-first-iot-dashboard.mp3" aria-label="Listen to Building a Local-First IoT Dashboard Without the Cloud"></audio>
+          </figure>
           <div class="prose"><p>Most smart home platforms are cloud-dependent by design. Your light switch sends a packet to a server in Virginia before it turns on the bulb two feet away. Latency aside, it means your home automation goes down when your ISP does, and your usage data lives on someone else's infrastructure.</p><p>HomeHub started as a frustration project after my Wemo switches became unresponsive during a 30-minute outage. The goal was a local-first dashboard where the only hard dependency is the local network.</p><h3>The stack</h3><p>MQTT is the backbone — it's lightweight, supports publish/subscribe, and has mature client libraries in every language. <a href='https://mosquitto.org'>Eclipse Mosquitto</a> runs in a Docker container on a Raspberry Pi 4. Devices that don't speak MQTT natively get a thin bridge adapter (usually a small Python script).</p><p>The dashboard itself is a TypeScript app served locally by the Pi. WebSockets keep state in sync — the MQTT broker broadcasts state changes to the web client via a small Node.js relay. The whole thing works on a phone browser over Wi-Fi, making it a decent control panel without a dedicated touchscreen.</p><h3>What I learned</h3><p>The hardest part wasn't the code — it was device onboarding. Every vendor has a different local API story. Philips Hue has a great local REST API. Wemo has a SOAP endpoint (yes, SOAP). Some devices only expose local control after you've authenticated with their cloud once.</p><p>For anything new I buy, local API support is now a hard requirement. The <a href='https://www.home-assistant.io/blog/2023/01/26/matter-livestream-blog/'>Matter standard</a> is making this better, though adoption is still patchy.</p><p>The repo is at <a href='https://github.com/and3rn3t/homehub'>github.com/and3rn3t/homehub</a>. It's not packaged as a general-purpose tool — it's specific to my setup — but the architecture might be useful if you're solving a similar problem.</p></div>
         </article>
 
