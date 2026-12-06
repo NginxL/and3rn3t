@@ -50,6 +50,8 @@ Connect an MCP client to \`${SITE_ORIGIN}/mcp\` (Streamable HTTP, no authenticat
 - \`list_posts\` (optional \`tag\`) and \`get_post\` (\`slug\`): the technical posts, full text
 - \`get_recent_activity\`: the latest public GitHub activity
 - \`get_site_stats\`: how the site and API are doing (latency, errors, uptime, Web Vitals, crawler traffic)
+- \`recent_changes\` (optional \`limit\`, \`section\`): what changed on the site, one line per merged pull request
+- \`get_stack\` (optional \`quadrant\`, \`ring\`): the tech radar: what Matthew builds with, read from the dependency files of the public repositories
 
 Prompts (starting points a person picks in the client; each tells the model which tools to use):
 
@@ -122,6 +124,8 @@ export const serverCard = () => ({
         'get_post',
         'get_recent_activity',
         'get_site_stats',
+        'recent_changes',
+        'get_stack',
     ],
 });
 

@@ -45,6 +45,15 @@ export async function loadPosts(env) {
     return [...posts].sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/** The changelog's entries, newest first (data/changelog.json, #451). */
+export async function loadChangelog(env) {
+    const { entries } = await loadJson('/data/changelog.json', env);
+    return entries;
+}
+
+/** The tech radar (data/radar.json, #454): { asOf, repositories, blips }. */
+export const loadRadar = env => loadJson('/data/radar.json', env);
+
 /**
  * Every curated project, in the order the data file lists them, in the shape the pages use.
  * @returns {Promise<{ metadata: object, view: ReturnType<typeof projectView> }[]>}

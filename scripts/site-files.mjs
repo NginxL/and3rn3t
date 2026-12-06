@@ -25,6 +25,9 @@ export const PUBLISHED = [
   '/projects-data.json',
   '/repo-health.json',
   '/lighthouse-history.json',
+  // Read by the MCP tools recent_changes and get_stack
+  '/data/changelog.json',
+  '/data/radar.json',
   '/fonts/',
   '/icons/',
   '/images/',

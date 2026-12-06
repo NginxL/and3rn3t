@@ -25,6 +25,7 @@ export const SOURCES = [
   'worker/mcp/projects.js',
   'worker/mcp/posts.js',
   'worker/mcp/site-health.js',
+  'worker/mcp/site-changes.js',
   'worker/mcp/prompts-resources.js',
   'worker/mcp/shared.js',
   'worker/mcp-content.js',
