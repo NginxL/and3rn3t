@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
     VITALS,
+    clientErrorLabel,
     cspStatus,
     dayReadout,
     dayState,
@@ -200,6 +201,16 @@ describe('vitals', () => {
             cls: 0.1,
             ttfbMs: 800,
         });
+    });
+});
+
+describe('clientErrorLabel', () => {
+    it('names the class and the script file, or the class alone when there is no script', () => {
+        expect(clientErrorLabel({ name: 'TypeError', file: '/modules/utils/html.js' })).toBe(
+            'TypeError in html.js'
+        );
+        expect(clientErrorLabel({ name: 'NonError', file: 'unknown' })).toBe('NonError');
+        expect(clientErrorLabel({ name: 'Error', file: '' })).toBe('Error');
     });
 });
 

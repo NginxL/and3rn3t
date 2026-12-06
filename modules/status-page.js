@@ -363,6 +363,37 @@ function renderCsp(root, csp, now) {
     );
 }
 
+/**
+ * How a script error is named on the page: its class, and which of the site's scripts ("TypeError
+ * in ui.js"). The Worker sends "unknown" when a rejection carried no script.
+ * @param {{ name: string, file: string }} row
+ */
+export function clientErrorLabel(row) {
+    const file = row.file && row.file !== 'unknown' ? row.file.split('/').pop() : '';
+    return file ? `${row.name} in ${file}` : row.name;
+}
+
+/** The script errors the site's pages reported in 7 days, and the most frequent kinds. */
+function renderClientErrors(root, clientErrors) {
+    setText(
+        root,
+        '[data-stat="client-errors-7d"]',
+        clientErrors ? formatCount(clientErrors.last7d) : DASH
+    );
+    renderRank(
+        root,
+        'client-errors',
+        clientErrors
+            ? clientErrors.top.map(row => ({
+                  name: clientErrorLabel(row),
+                  value: row.count,
+                  label: formatCount(row.count),
+              }))
+            : null,
+        'None in the last 7 days.'
+    );
+}
+
 function renderEdge(root, edge) {
     const list = $(root, '[data-edge]');
     list.replaceChildren(
@@ -561,6 +592,7 @@ export function renderStatus(root, stats, now = new Date()) {
     renderVitals(root, stats.vitals);
     renderEdge(root, stats.edge);
     renderCsp(root, stats.csp, now);
+    renderClientErrors(root, stats.clientErrors);
     renderAgents(root, stats);
     const generated = parseTime(stats.generatedAt);
     setText(
@@ -578,6 +610,7 @@ const NO_STATS = {
     vitals: null,
     crawlers: null,
     csp: null,
+    clientErrors: null,
     edge: null,
 };
 

@@ -99,6 +99,7 @@ describe('OpenAPI document', () => {
         const served = [...source.matchAll(/^ {4}\['(\/[a-z-]+)', handle/gm)].map(m => m[1]);
         expect(served.sort()).toEqual([
             '/activity',
+            '/client-error',
             '/csp-report',
             '/edge',
             '/health',

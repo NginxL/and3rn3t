@@ -31,6 +31,7 @@ const ROUTES = new Set([
     '/stats',
     '/presence',
     '/csp-report',
+    '/client-error',
 ]);
 
 /**
@@ -120,6 +121,23 @@ export function recordCsp(env, { directive, blocked, path }) {
             indexes: [directive],
             blobs: ['csp', blocked, path],
             doubles: [1],
+        });
+    } catch {
+        // Telemetry must never break a response.
+    }
+}
+
+/**
+ * One script error from a page of the site (client-error.js): the class is the index, so the
+ * per-class counts on /status/ are cheap; the line is a number. Nothing that names a visitor.
+ * @param {{ name: string, kind: string, file: string, line: number, page: string }} report
+ */
+export function recordClientError(env, { name, kind, file, line, page }) {
+    try {
+        env.METRICS?.writeDataPoint({
+            indexes: [name],
+            blobs: ['client-error', kind, file, page],
+            doubles: [1, line],
         });
     } catch {
         // Telemetry must never break a response.
