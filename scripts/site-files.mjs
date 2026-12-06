@@ -24,6 +24,7 @@ export const PUBLISHED = [
   '/posts-data.json',
   '/projects-data.json',
   '/repo-health.json',
+  '/lighthouse-history.json',
   '/fonts/',
   '/icons/',
   '/images/',

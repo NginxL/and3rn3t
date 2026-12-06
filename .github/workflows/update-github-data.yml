@@ -27,6 +27,8 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
+      # The Lighthouse artifacts (update-lighthouse-history.mjs)
+      actions: read
     steps:
       # First, so a missing or expired token fails in seconds and not after the Chromium install.
       - name: Check that the token is set
@@ -121,6 +123,12 @@ jobs:
       # The project cards in index.html are pre-rendered from the starred-repo list in
       # github-data.json, so a newly starred repo changes the page. The generator needs
       # only Node (no packages), and most days it leaves index.html untouched.
+      # The Lighthouse trend on /status/ (#453): a row per new Lighthouse run, from its artifact
+      - name: Update the Lighthouse history
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-lighthouse-history.mjs
+
       # The site's changelog (#451): every merged PR worth telling a visitor about
       - name: Update the changelog
         env:
@@ -139,7 +147,7 @@ jobs:
 
           # Everything generate-site.mjs writes from this data, matching the generated-files check
           # in quality.yml (tests/unit/generated-files.test.js keeps the two in step)
-          git add github-data.json repo-health.json README.md og/ .github/og-inputs.sha256 \
+          git add github-data.json repo-health.json lighthouse-history.json README.md og/ .github/og-inputs.sha256 \
             posts projects status lab year changelog data/changelog.json feed.xml sitemap.xml llms.txt index.html 404.html images/projects \
             modules/wasm/hero-core.wasm
           if git diff --cached --quiet; then

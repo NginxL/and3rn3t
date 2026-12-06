@@ -653,6 +653,125 @@ function renderUptime(root, uptime, now) {
     host.replaceChildren(table);
 }
 
+// ========================================
+// Lighthouse over time (#453), from /lighthouse-history.json
+// ========================================
+
+const LIGHTHOUSE_CATEGORIES = [
+    ['performance', 'Performance'],
+    ['accessibility', 'Accessibility'],
+    ['bestPractices', 'Best practices'],
+    ['seo', 'SEO'],
+];
+const FORM_FACTORS = [
+    ['desktop', 'Desktop'],
+    ['mobile', 'Phone'],
+];
+export const TREND_POINTS = 20;
+
+/**
+ * Per form factor, the latest row and the last TREND_POINTS scores of each category, oldest first.
+ * @param {{ runs?: object[] } | null} history
+ */
+export function lighthouseTrends(history) {
+    const runs = Array.isArray(history?.runs) ? history.runs : [];
+    return FORM_FACTORS.map(([key, label]) => {
+        const rows = runs.filter(row => row.formFactor === key).slice(-TREND_POINTS);
+        const latest = rows.at(-1) ?? null;
+        return {
+            key,
+            label,
+            latest,
+            categories: LIGHTHOUSE_CATEGORIES.map(([field, name]) => ({
+                field,
+                name,
+                value: latest?.[field] ?? null,
+                points: rows.map(row => row[field]).filter(Number.isFinite),
+            })),
+        };
+    }).filter(form => form.latest);
+}
+
+/** A small line of scores 0-100, oldest on the left: drawn with SVG attributes, no style. */
+function sparkline(points) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const width = 96;
+    const height = 20;
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.setAttribute('width', String(width));
+    svg.setAttribute('height', String(height));
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', 'meter__hint');
+    if (points.length < 2) return svg;
+    // 50 to 100 fills the height: the scores that matter live up there
+    const y = score => height - 1 - ((Math.max(50, score) - 50) / 50) * (height - 2);
+    const step = width / (points.length - 1);
+    const line = document.createElementNS(NS, 'polyline');
+    line.setAttribute(
+        'points',
+        points.map((p, i) => `${(i * step).toFixed(1)},${y(p).toFixed(1)}`).join(' ')
+    );
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke', 'currentColor');
+    line.setAttribute('stroke-width', '1.5');
+    svg.append(line);
+    return svg;
+}
+
+function renderLighthouse(root, history) {
+    const box = $(root, '[data-lighthouse]');
+    if (!box) return;
+    const forms = lighthouseTrends(history);
+    if (!forms.length) {
+        const empty = el('p', 'status-note', 'No Lighthouse runs recorded yet.');
+        box.replaceChildren(empty);
+        return;
+    }
+    box.replaceChildren(
+        ...forms.flatMap(form => {
+            const { latest } = form;
+            const heading = el('h3', 'status-subtitle', form.label);
+            const facts = el(
+                'p',
+                'status-note',
+                `Last run ${latest.date} (${latest.sha}): largest paint ${formatMs(latest.lcpMs)}, layout shift ${latest.cls}, blocking ${formatMs(latest.tbtMs)}.`
+            );
+            const list = el('ul', 'meter-list');
+            list.append(
+                ...form.categories.map(category => {
+                    const row = meterRow({
+                        name: category.name,
+                        fill: category.value ?? 0,
+                        figure: category.value === null ? DASH : String(category.value),
+                        note:
+                            category.points.length > 1
+                                ? `Lowest ${Math.min(...category.points)} in the last ${category.points.length} runs`
+                                : 'One run so far',
+                        rating: category.value !== null && category.value < 90 ? 'over' : undefined,
+                    });
+                    row.querySelector('.meter__label').append(sparkline(category.points));
+                    return row;
+                })
+            );
+            return [heading, facts, list];
+        })
+    );
+}
+
+/** The history is a published file that changes once a day: loaded once, never refreshed. */
+async function loadLighthouse(root) {
+    try {
+        const response = await fetch('/lighthouse-history.json', {
+            signal: AbortSignal.timeout(15_000),
+        });
+        renderLighthouse(root, response.ok ? await response.json() : null);
+    } catch (err) {
+        debug.warn('[Status] Could not load the Lighthouse history:', err.message);
+        renderLighthouse(root, null);
+    }
+}
+
 /**
  * Draw everything from one /stats answer.
  * @param {Element} root
@@ -725,7 +844,7 @@ export async function initStatusPage() {
     const root = document.querySelector('[data-status-root]');
     if (!root) return;
     root.setAttribute('aria-busy', 'true');
-    await loadStatus(root);
+    await Promise.all([loadStatus(root), loadLighthouse(root)]);
     root.removeAttribute('aria-busy');
     setInterval(() => {
         if (!document.hidden) loadStatus(root);
