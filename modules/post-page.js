@@ -11,6 +11,11 @@ const whenIdle = task =>
     globalThis.requestIdleCallback ? globalThis.requestIdleCallback(task) : setTimeout(task, 2000);
 whenIdle(() => import('./edge.js').then(m => m.initEdge()).catch(() => {}));
 
+// A project page's health line (CI, latest release, last push): only where the page has one
+if (document.querySelector('[data-health]')) {
+    whenIdle(() => import('./project-health.js').then(m => m.initProjectHealth()).catch(() => {}));
+}
+
 // Lab experiments, off unless switched on (see /lab/). `labModule` loads a module only when its
 // switch is on, so a page without it never fetches the module.
 const labModule = async (flag, load) => {

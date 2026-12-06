@@ -47,6 +47,21 @@ export async function loadProjects(env) {
     return projects.map(metadata => ({ metadata, view: projectView(null, metadata) }));
 }
 
+/**
+ * Each repository's health (#449: CI on the latest commit, latest release, last push), keyed by
+ * lowercase repository name. The daily data workflow writes the file; a failed load is an empty
+ * map, so a project tool still answers, just without health.
+ * @returns {Promise<Map<string, object>>}
+ */
+export async function loadRepoHealth(env) {
+    try {
+        const { repos } = await loadJson('/repo-health.json', env);
+        return new Map(Object.entries(repos ?? {}).map(([name, h]) => [name.toLowerCase(), h]));
+    } catch {
+        return new Map();
+    }
+}
+
 /** The address of a project's page on the site, or its GitHub repository when it has no page. */
 export function projectUrl(view) {
     return view.pageUrl ? `${SITE_ORIGIN}${view.pageUrl}` : view.htmlUrl;

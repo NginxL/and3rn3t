@@ -10,6 +10,20 @@ import { PROMPTS } from '../../worker/mcp-content.js';
 import { htmlToText, loadJson } from '../../worker/site-data.js';
 
 const FILES = {
+    '/repo-health.json': {
+        repos: {
+            Health: {
+                ci: 'failing',
+                failing: ['CI'],
+                pushed: '2026-12-04',
+                release: {
+                    tag: 'v0.1.0',
+                    date: '2026-11-01',
+                    url: 'https://github.com/and3rn3t/health/releases/tag/v0.1.0',
+                },
+            },
+        },
+    },
     '/projects-data.json': {
         projects: [
             {
@@ -210,7 +224,7 @@ describe('the MCP server', () => {
         expect(
             `${SERVER_VERSION}: ${tools.join(' ')} | ${prompts.join(' ')} | ${templates.join(' ')}`
         ).toBe(
-            '1.3.0: get_post get_profile get_project get_recent_activity get_site_stats list_experience list_posts list_projects show_project show_status | brief-for-role compare-projects recent-work | portfolio://posts/{slug} portfolio://projects/{name}'
+            '1.4.0: get_post get_profile get_project get_recent_activity get_site_stats list_experience list_posts list_projects show_project show_status | brief-for-role compare-projects recent-work | portfolio://posts/{slug} portfolio://projects/{name}'
         );
     });
 
@@ -468,6 +482,34 @@ describe('the MCP server', () => {
                 expect(data.live_demo).toBe('https://health.andernet.dev');
             }
         );
+
+        it('get_project gives the health of the repository, matched without case', async () => {
+            const { data } = await call('get_project', { name: 'health' });
+            expect(data.health).toEqual({
+                ci: 'failing',
+                failing_workflows: ['CI'],
+                latest_release: {
+                    tag: 'v0.1.0',
+                    date: '2026-11-01',
+                    url: 'https://github.com/and3rn3t/health/releases/tag/v0.1.0',
+                },
+                last_push: '2026-12-04',
+            });
+            // No entry in the file: no health, not an error
+            expect((await call('get_project', { name: 'minecraft' })).data.health).toBeNull();
+        });
+
+        it('get_project still answers when repo-health.json cannot be read', async () => {
+            const original = FILES['/repo-health.json'];
+            delete FILES['/repo-health.json'];
+            try {
+                const { isError, data } = await call('get_project', { name: 'health' });
+                expect(isError).toBe(false);
+                expect(data.health).toBeNull();
+            } finally {
+                FILES['/repo-health.json'] = original;
+            }
+        });
 
         it('get_project says which projects exist when the name is wrong', async () => {
             const { isError, text } = await call('get_project', { name: 'nope' });

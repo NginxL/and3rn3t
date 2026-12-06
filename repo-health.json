@@ -1,0 +1,150 @@
+{
+  "repos": {
+    "and3rn3t": {
+      "ci": "passing",
+      "failing": [],
+      "pushed": "2026-12-06",
+      "release": null
+    },
+    "apple-music-dj": {
+      "ci": "passing",
+      "failing": [],
+      "pushed": "2026-12-05",
+      "release": {
+        "date": "2026-12-04",
+        "tag": "v3.5.3",
+        "url": "https://github.com/and3rn3t/apple-music-dj/releases/tag/v3.5.3"
+      }
+    },
+    "catastrophe": {
+      "ci": "passing",
+      "failing": [],
+      "pushed": "2026-12-04",
+      "release": null
+    },
+    "couple-connect": {
+      "ci": null,
+      "failing": [],
+      "pushed": "2026-11-05",
+      "release": {
+        "date": "2025-08-15",
+        "tag": "v35",
+        "url": "https://github.com/and3rn3t/couple-connect/releases/tag/v35"
+      }
+    },
+    "dbt": {
+      "ci": "passing",
+      "failing": [],
+      "pushed": "2026-11-15",
+      "release": null
+    },
+    "fastlane": {
+      "ci": "passing",
+      "failing": [],
+      "pushed": "2026-12-05",
+      "release": {
+        "date": "2026-09-11",
+        "tag": "v0.1.0",
+        "url": "https://github.com/and3rn3t/fastlane/releases/tag/v0.1.0"
+      }
+    },
+    "guess": {
+      "ci": "passing",
+      "failing": [],
+      "pushed": "2026-12-05",
+      "release": {
+        "date": "2026-05-23",
+        "tag": "v1.8.0",
+        "url": "https://github.com/and3rn3t/guess/releases/tag/v1.8.0"
+      }
+    },
+    "hack": {
+      "ci": "failing",
+      "failing": [
+        "CI/CD",
+        "Quick Check",
+        "Test Suite"
+      ],
+      "pushed": "2026-11-05",
+      "release": {
+        "date": "2025-10-25",
+        "tag": "v1.0.0",
+        "url": "https://github.com/and3rn3t/hack/releases/tag/v1.0.0"
+      }
+    },
+    "health": {
+      "ci": "passing",
+      "failing": [],
+      "pushed": "2026-12-06",
+      "release": {
+        "date": "2025-09-20",
+        "tag": "v0.1.0",
+        "url": "https://github.com/and3rn3t/health/releases/tag/v0.1.0"
+      }
+    },
+    "homehub": {
+      "ci": "passing",
+      "failing": [],
+      "pushed": "2026-12-04",
+      "release": {
+        "date": "2025-10-13",
+        "tag": "v1.0.0",
+        "url": "https://github.com/and3rn3t/homehub/releases/tag/v1.0.0"
+      }
+    },
+    "huggingface": {
+      "ci": "passing",
+      "failing": [],
+      "pushed": "2026-11-05",
+      "release": {
+        "date": "2026-10-23",
+        "tag": "v1.0.0",
+        "url": "https://github.com/and3rn3t/huggingface/releases/tag/v1.0.0"
+      }
+    },
+    "minecraft": {
+      "ci": "passing",
+      "failing": [],
+      "pushed": "2026-12-06",
+      "release": {
+        "date": "2026-09-28",
+        "tag": "v1.6.0",
+        "url": "https://github.com/and3rn3t/minecraft/releases/tag/v1.6.0"
+      }
+    },
+    "net-traffic": {
+      "ci": "passing",
+      "failing": [],
+      "pushed": "2026-11-23",
+      "release": null
+    },
+    "network": {
+      "ci": "passing",
+      "failing": [],
+      "pushed": "2026-11-05",
+      "release": null
+    },
+    "remote": {
+      "ci": "passing",
+      "failing": [],
+      "pushed": "2026-11-13",
+      "release": null
+    },
+    "weather": {
+      "ci": null,
+      "failing": [],
+      "pushed": "2026-11-05",
+      "release": {
+        "date": "2025-08-28",
+        "tag": "v1.0.1",
+        "url": "https://github.com/and3rn3t/weather/releases/tag/v1.0.1"
+      }
+    },
+    "weather-app": {
+      "ci": "passing",
+      "failing": [],
+      "pushed": "2026-11-30",
+      "release": null
+    }
+  }
+}
