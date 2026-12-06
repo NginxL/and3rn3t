@@ -45,6 +45,54 @@ describe('buildCases', () => {
     });
 });
 
+describe('search-shaped cases', () => {
+    const site = {
+        projects: [
+            { name: 'pi-a', displayName: 'Alpha Board', technologies: ['Raspberry Pi'] },
+            { name: 'pi-b', displayName: 'Beta Box', technologies: ['Raspberry Pi', 'Python'] },
+            { name: 'web', displayName: 'Site', technologies: ['Python'] },
+        ],
+    };
+    const writing = {
+        posts: [
+            {
+                title: 'Pi at home',
+                date: '2026-01-01',
+                summary: '',
+                content: 'A Raspberry Pi on the shelf.',
+            },
+            {
+                title: 'How it works',
+                date: '2026-02-01',
+                summary: 'Inside',
+                content: 'The form uses Turnstile.',
+            },
+        ],
+    };
+    const byId = Object.fromEntries(
+        buildCases(site, writing, experience).map(testCase => [testCase.id, testCase])
+    );
+
+    it('asks about a technology spread over projects and a post', () => {
+        expect(byId['topic-across'].question).toContain('Raspberry Pi');
+        expect(byId['topic-across'].expectAll).toEqual(['Alpha', 'Beta', 'Pi at home']);
+        expect(byId['topic-across'].tools).toContain('search_site');
+    });
+
+    it('asks about a word found only in one post body', () => {
+        expect(byId['body-only'].question).toContain('Turnstile');
+        expect(byId['body-only'].expectAll).toEqual(['How it works']);
+    });
+
+    it('skips the body-only case when the word is also in a title or a project', () => {
+        const titled = {
+            posts: [{ title: 'Turnstile notes', date: '2026-01-01', content: 'Turnstile.' }],
+        };
+        const ids = buildCases(site, titled, experience).map(testCase => testCase.id);
+        expect(ids).not.toContain('body-only');
+    });
+});
+
 describe('grade', () => {
     const testCase = { id: 'x', question: '?', expectAll: ['Deere'], tools: ['get_profile'] };
 
@@ -107,6 +155,7 @@ describe('formatReport', () => {
         expect(report).toContain('0/1 passed');
         expect(report).toContain('x \\| y');
         expect(report).toContain('❌');
+        expect(report).toContain('| ❌ | a | 1 | t |');
     });
 });
 
