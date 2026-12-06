@@ -1,10 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
     articleText,
     bulletLines,
     collectBlocks,
     describeAvailability,
     downloadLabel,
+    initPostTools,
     sourceLanguage,
 } from '../../modules/post-tools.js';
 
@@ -93,5 +94,39 @@ describe('downloadLabel', () => {
         expect(downloadLabel(7)).toContain('100%');
         expect(downloadLabel(-1)).toContain('0%');
         expect(downloadLabel(undefined)).toContain('0%');
+    });
+});
+
+describe('the key points status', () => {
+    afterEach(() => {
+        delete globalThis.Summarizer;
+        document.body.replaceChildren();
+        document.head.querySelectorAll('link').forEach(link => link.remove());
+    });
+
+    // A download progress event can arrive after create() has resolved (CI caught it in E2E)
+    it('is not overwritten by a download progress event that comes after the model is ready', async () => {
+        let progress;
+        globalThis.Summarizer = {
+            availability: async () => 'downloadable',
+            create: async options => {
+                options.monitor({
+                    addEventListener: (type, listener) => {
+                        if (type === 'downloadprogress') progress = listener;
+                    },
+                });
+                return { summarize: async () => '- One\n- Two', destroy: () => {} };
+            },
+        };
+        document.body.innerHTML =
+            '<header class="post-head"><h1>T</h1></header><div class="prose"><p>Text.</p></div>';
+        initPostTools();
+        const status = document.querySelector('.post-tools__status');
+        [...document.querySelectorAll('.post-tools button')]
+            .find(node => node.textContent === 'Key points')
+            .click();
+        await vi.waitFor(() => expect(status.textContent).toContain('made on this device'));
+        progress({ loaded: 0.5 });
+        expect(status.textContent).toContain('made on this device');
     });
 });
