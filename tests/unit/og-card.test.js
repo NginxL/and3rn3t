@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import * as ogCard from '../../scripts/og-card.mjs';
-import { formatContributions, renderPortfolioCard } from '../../scripts/og-card.mjs';
+import {
+    formatContributions,
+    renderPageCard,
+    renderPortfolioCard,
+} from '../../scripts/og-card.mjs';
+import { PALETTES } from '../../scripts/brand-mark.mjs';
 
 const DATA = {
     repositories: [
@@ -113,11 +118,44 @@ describe('renderPortfolioCard', () => {
         expect(renderPortfolioCard(DATA)).toBe(renderPortfolioCard(structuredClone(DATA)));
     });
 
-    it('only exposes the portfolio card and its number format (the per-project cards were removed)', () => {
+    it('exposes the portfolio card, its number format and the page card, nothing else', () => {
         expect(Object.keys(ogCard).toSorted()).toEqual([
             'formatContributions',
+            'renderPageCard',
             'renderPortfolioCard',
         ]);
+    });
+});
+
+describe('renderPageCard (#407)', () => {
+    const card = renderPageCard({
+        kicker: 'POST · 13 Nov 2026',
+        title: 'Tags & <script>',
+        description: 'A "quoted" line',
+        address: 'andernet.dev/posts/x/',
+    });
+
+    it('is a 1200×630 SVG with the kind of page, the title, the line and the address', () => {
+        expect(card).toMatch(/^<svg [^>]*width="1200" height="630"/);
+        expect(card).toContain('POST · 13 Nov 2026');
+        expect(card).toContain('Matthew Anderson · andernet.dev/posts/x/');
+    });
+
+    it('escapes what the data says, so a title cannot break the SVG', () => {
+        expect(card).toContain('Tags &amp; &lt;script&gt;');
+        expect(card).not.toContain('<script>');
+        expect(card).toContain('A &quot;quoted&quot; line');
+    });
+
+    // An SVG <text> cannot wrap: the title is HTML, clamped, so a long one ends in an ellipsis
+    it('wraps the title and the line in HTML, clamped to three and two lines', () => {
+        expect(card).toContain('<foreignObject');
+        expect(card).toMatch(/class="title"[^>]*-webkit-line-clamp:3/);
+        expect(card).toMatch(/class="description"[^>]*-webkit-line-clamp:2/);
+    });
+
+    it('carries the brand mark in the site palette', () => {
+        expect(card).toContain(PALETTES.site.accent);
     });
 });
 

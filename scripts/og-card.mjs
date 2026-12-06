@@ -3,14 +3,16 @@
  * surface and text colours from styles/core.css, Inter for the name and numbers, JetBrains Mono for
  * labels, and green as the one accent (the language colours are GitHub's, because they are data).
  *
- * Pure function of the daily GitHub data, shared by scripts/generate-og.mjs, which rasterizes
- * it to og/default.png (the only OG image the site references). Social platforms do not
+ * Pure functions, shared by scripts/generate-og.mjs, which rasterizes them: the portfolio card
+ * (og/default.png, from the daily GitHub data) and one card per post and project page
+ * (og/posts/, og/projects/; scripts/og-pages.mjs says which). Social platforms do not
  * render SVG og:image URLs, which is why it is turned into a PNG at build time rather than
  * served as SVG.
  */
 
 import { escapeHtml } from '../modules/utils/html.js';
 import { languageColor } from '../modules/utils/languages.js';
+import { markPaths, PALETTES } from './brand-mark.mjs';
 
 const FALLBACK_LANG_COLOR = '#6b7280';
 
@@ -139,5 +141,45 @@ export function renderPortfolioCard(ghData) {
 
         <!-- Bottom -->
         <text x="80" y="590" ${MONO} font-size="20" fill="${MUTED}">andernet.dev · github.com/and3rn3t</text>
+</svg>`;
+}
+
+/**
+ * The share card for one page: the brand mark, what kind of page it is, its title and a line
+ * about it. The title and the line are HTML in a foreignObject, so Chromium wraps them and
+ * clamps them to a few lines with an ellipsis: an SVG <text> cannot wrap, and guessing widths
+ * would cut a long title off mid-word.
+ * @param {{ kicker: string, title: string, description?: string, address: string }} page
+ * @returns {string} SVG markup
+ */
+export function renderPageCard({ kicker, title, description = '', address }) {
+  const clamp = lines =>
+    `display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${lines};overflow:hidden;`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="dots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="${BORDER}"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="${SURFACE}"/>
+  <rect x="860" y="0" width="340" height="630" fill="url(#dots)" opacity="0.7"/>
+
+  <!-- The one accent: a short rule above the kind of page -->
+  <rect x="80" y="72" width="56" height="4" rx="2" fill="${ACCENT}"/>
+  <text x="80" y="118" ${MONO} font-size="22" fill="${ACCENT}" letter-spacing="1">${escapeHtml(kicker)}</text>
+
+  <foreignObject x="80" y="150" width="960" height="340">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'Inter Card',system-ui,sans-serif;color:${TEXT};">
+      <div class="title" style="font-size:64px;font-weight:700;letter-spacing:-2px;line-height:1.12;${clamp(3)}">${escapeHtml(title)}</div>
+      <div class="description" style="margin-top:24px;font-size:30px;line-height:1.35;color:${MUTED};${clamp(2)}">${escapeHtml(description)}</div>
+    </div>
+  </foreignObject>
+
+  <line x1="80" y1="510" x2="1120" y2="510" stroke="${BORDER}" stroke-width="2"/>
+  <!-- The brand mark (scripts/brand-mark.mjs), drawn in its 64×64 box at 48px -->
+  <g transform="translate(80 538) scale(0.75)">
+  ${markPaths({ mark: PALETTES.site.mark, accent: PALETTES.site.accent })}
+  </g>
+  <text x="148" y="572" ${MONO} font-size="20" fill="${MUTED}">Matthew Anderson · ${escapeHtml(address)}</text>
 </svg>`;
 }
