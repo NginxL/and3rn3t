@@ -40,6 +40,7 @@ on:
       - 'status/**'
       - 'lab/**'
       - 'year/**'
+      - 'changelog/**'
       - 'worker/**'
       - 'wrangler.toml'
       - 'scripts/build-site.mjs'

@@ -37,6 +37,15 @@ export const GENERATED = [
       '`data/years/<yyyy>.json` (run `node scripts/year-review.mjs`) or `scripts/templates/year-page.mjs`',
   },
   {
+    test: p => p.startsWith('changelog/'),
+    source:
+      '`data/changelog.json` (run `node scripts/update-changelog.mjs`) or `scripts/templates/changelog-page.mjs`',
+  },
+  {
+    test: p => p === 'data/changelog.json',
+    source: '`scripts/update-changelog.mjs` (the daily data workflow runs it)',
+  },
+  {
     test: p => p.startsWith('data/years/'),
     source: '`scripts/year-review.mjs` (run it, or the year-review.yml workflow)',
   },

@@ -1,0 +1,767 @@
+{
+  "entries": [
+    {
+      "number": 464,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "A sticky \"site diff\" comment on every PR",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/464"
+    },
+    {
+      "number": 462,
+      "date": "2026-12-06",
+      "section": "Fixed",
+      "text": "MCP tools read the Worker's own assets, not the old Pages copy",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/462"
+    },
+    {
+      "number": 461,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "CI, release and last-push health on project cards and pages",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/461"
+    },
+    {
+      "number": 459,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "A \"2026 in code\" year-in-review page",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/459"
+    },
+    {
+      "number": 447,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "Three write-ups from Phase 13 to 15",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/447"
+    },
+    {
+      "number": 445,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "Daily real-browser check from the edge, shown on /status/",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/445"
+    },
+    {
+      "number": 443,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "A share card for every post and project page",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/443"
+    },
+    {
+      "number": 440,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "Serve the site from the Worker as static assets",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/440"
+    },
+    {
+      "number": 439,
+      "date": "2026-12-06",
+      "section": "Fixed",
+      "text": "Get the service worker and Worker calls ready for Static Assets",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/439"
+    },
+    {
+      "number": 436,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "Count script errors on /status/, and start features even if the shell fails",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/436"
+    },
+    {
+      "number": 435,
+      "date": "2026-12-05",
+      "section": "Faster",
+      "text": "Navigation preload, and a timeout before the cached page",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/435"
+    },
+    {
+      "number": 430,
+      "date": "2026-12-05",
+      "section": "Added",
+      "text": "Retire the guestbook",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/430"
+    },
+    {
+      "number": 429,
+      "date": "2026-12-05",
+      "section": "Fixed",
+      "text": "Turn off email obfuscation for andernet.dev only",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/429"
+    },
+    {
+      "number": 367,
+      "date": "2026-11-18",
+      "section": "Fixed",
+      "text": "Make the status panel say numbers the way /status/ does",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/367"
+    },
+    {
+      "number": 360,
+      "date": "2026-11-18",
+      "section": "Added",
+      "text": "The on-device ask declines what the site cannot answer, with the first real-model measure",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/360"
+    },
+    {
+      "number": 359,
+      "date": "2026-11-18",
+      "section": "Fixed",
+      "text": "Run the ask eval headless, and say how Chrome ended",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/359"
+    },
+    {
+      "number": 358,
+      "date": "2026-11-18",
+      "section": "Added",
+      "text": "Ask the portfolio on the device",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/358"
+    },
+    {
+      "number": 356,
+      "date": "2026-11-17",
+      "section": "Added",
+      "text": "Scroll timeline for the nav hairline, starting-style for the terminal",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/356"
+    },
+    {
+      "number": 355,
+      "date": "2026-11-17",
+      "section": "Fixed",
+      "text": "Register the service worker through the Trusted Types policy",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/355"
+    },
+    {
+      "number": 354,
+      "date": "2026-11-17",
+      "section": "Added",
+      "text": "Trusted Types in the report-only policy",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/354"
+    },
+    {
+      "number": 353,
+      "date": "2026-11-17",
+      "section": "Added",
+      "text": "On-device post tools",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/353"
+    },
+    {
+      "number": 352,
+      "date": "2026-11-17",
+      "section": "Added",
+      "text": "The mobile menu is a popover",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/352"
+    },
+    {
+      "number": 349,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Shared flow field",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/349"
+    },
+    {
+      "number": 348,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Count Web Bot Auth signed agents",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/348"
+    },
+    {
+      "number": 347,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Prompts and resources",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/347"
+    },
+    {
+      "number": 345,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "View as agent",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/345"
+    },
+    {
+      "number": 344,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "HDR glow for the GPU hero",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/344"
+    },
+    {
+      "number": 343,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Hero of the day, a seed for the flow field",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/343"
+    },
+    {
+      "number": 342,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Flag helper and generated /lab/ page",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/342"
+    },
+    {
+      "number": 341,
+      "date": "2026-11-15",
+      "section": "Faster",
+      "text": "Show contributions as thousands so the daily OG render can be skipped",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/341"
+    },
+    {
+      "number": 339,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Build the Worker in validate; tag deploys and report deploy drift",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/339"
+    },
+    {
+      "number": 334,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Pulse A logo set for the favicon, PWA icons and MCP server",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/334"
+    },
+    {
+      "number": 331,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Phase 14.6: an opt-in WebGPU flow field (?hero=gpu)",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/331"
+    },
+    {
+      "number": 327,
+      "date": "2026-11-15",
+      "section": "Fixed",
+      "text": "Bump server version to 1.2.0 for show_status; pin version to tool list",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/327"
+    },
+    {
+      "number": 326,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Phase 14.5: prerender project and post pages on hover",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/326"
+    },
+    {
+      "number": 325,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Phase 14.3: show_status, the status panel inside Claude",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/325"
+    },
+    {
+      "number": 324,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Phase 14.4: atomic page-view counter on a Durable Object",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/324"
+    },
+    {
+      "number": 323,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Phase 14.1 and 14.2: cron snapshots and typed MCP results (#318 #319 #320)",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/323"
+    },
+    {
+      "number": 317,
+      "date": "2026-11-15",
+      "section": "Fixed",
+      "text": "Tell Claude the project card is already shown to the user",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/317"
+    },
+    {
+      "number": 315,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Check that the agent skill agrees with the live tools in the MCP eval",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/315"
+    },
+    {
+      "number": 313,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "show_project as an MCP App project card",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/313"
+    },
+    {
+      "number": 311,
+      "date": "2026-11-15",
+      "section": "Fixed",
+      "text": "Keep the Worker's own text pronoun-free and enforce it in validate",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/311"
+    },
+    {
+      "number": 310,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "check:copy flags gendered pronouns in the site's own words",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/310"
+    },
+    {
+      "number": 308,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Weekly MCP eval that asks Claude portfolio questions",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/308"
+    },
+    {
+      "number": 307,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Answer @claude in issues and pull requests",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/307"
+    },
+    {
+      "number": 299,
+      "date": "2026-11-15",
+      "section": "Added",
+      "text": "Add the \"Making a Portfolio Agent-Ready\" post",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/299"
+    },
+    {
+      "number": 302,
+      "date": "2026-11-13",
+      "section": "Added",
+      "text": "Block hand edits to generated files with a PreToolUse hook",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/302"
+    },
+    {
+      "number": 300,
+      "date": "2026-11-13",
+      "section": "Added",
+      "text": "Open dated follow-up issues with the live numbers",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/300"
+    },
+    {
+      "number": 297,
+      "date": "2026-11-13",
+      "section": "Added",
+      "text": "Add titles and read-only annotations to the MCP tools",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/297"
+    },
+    {
+      "number": 288,
+      "date": "2026-11-13",
+      "section": "Changed",
+      "text": "Docs + content: archive finished roadmap phases, refresh project write-ups and the site post",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/288"
+    },
+    {
+      "number": 287,
+      "date": "2026-11-13",
+      "section": "Added",
+      "text": "Daily gate for a silent uptime probe, and the alerts written down",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/287"
+    },
+    {
+      "number": 286,
+      "date": "2026-11-13",
+      "section": "Fixed",
+      "text": "Override minimatch to 11.0.8 (GHSA-g3hv-75wg-m249, Dependabot #50)",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/286"
+    },
+    {
+      "number": 284,
+      "date": "2026-11-13",
+      "section": "Added",
+      "text": "Collect report-only policy reports and show the count",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/284"
+    },
+    {
+      "number": 283,
+      "date": "2026-11-13",
+      "section": "Added",
+      "text": "\"N here now\" over a hibernating Durable Object",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/283"
+    },
+    {
+      "number": 282,
+      "date": "2026-11-13",
+      "section": "Added",
+      "text": "Public /status/ page",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/282"
+    },
+    {
+      "number": 280,
+      "date": "2026-11-13",
+      "section": "Added",
+      "text": "/api/stats, uptime probe, get_site_stats",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/280"
+    },
+    {
+      "number": 279,
+      "date": "2026-11-12",
+      "section": "Added",
+      "text": "Edge-cache the site, purge on every deploy",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/279"
+    },
+    {
+      "number": 277,
+      "date": "2026-11-12",
+      "section": "Added",
+      "text": "Trace and measure requests",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/277"
+    },
+    {
+      "number": 275,
+      "date": "2026-11-12",
+      "section": "Added",
+      "text": "Report-only agent readiness scan in CI",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/275"
+    },
+    {
+      "number": 274,
+      "date": "2026-11-12",
+      "section": "Added",
+      "text": "WebMCP tools for AI agents in the visitor's browser",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/274"
+    },
+    {
+      "number": 273,
+      "date": "2026-11-12",
+      "section": "Fixed",
+      "text": "Treat an unset field the same whether absent, null or empty",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/273"
+    },
+    {
+      "number": 272,
+      "date": "2026-11-12",
+      "section": "Added",
+      "text": "Response headers, a report-only CSP and security.txt",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/272"
+    },
+    {
+      "number": 270,
+      "date": "2026-11-12",
+      "section": "Added",
+      "text": "An MCP server and agent-discovery documents",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/270"
+    },
+    {
+      "number": 267,
+      "date": "2026-11-12",
+      "section": "Added",
+      "text": "Serve the API from andernet.dev/api, same-origin",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/267"
+    },
+    {
+      "number": 262,
+      "date": "2026-11-12",
+      "section": "Added",
+      "text": "robots.txt, llms.txt and content-first source for AI agents",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/262"
+    },
+    {
+      "number": 261,
+      "date": "2026-11-12",
+      "section": "Added",
+      "text": "Signature redesign, generated project pages and a slimmer site",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/261"
+    },
+    {
+      "number": 247,
+      "date": "2026-11-11",
+      "section": "Added",
+      "text": "Pre-render projects, experience and writing into index.html",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/247"
+    },
+    {
+      "number": 246,
+      "date": "2026-11-11",
+      "section": "Fixed",
+      "text": "Phase 10 quick wins (modal gaps, mobile heatmap, theme colours, head cleanup)",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/246"
+    },
+    {
+      "number": 243,
+      "date": "2026-11-11",
+      "section": "Fixed",
+      "text": "Menu, palette, toasts, hero text, guestbook captcha, and modal focus traps",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/243"
+    },
+    {
+      "number": 241,
+      "date": "2026-11-11",
+      "section": "Fixed",
+      "text": "Harden views and guestbook; log activity lookup failures",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/241"
+    },
+    {
+      "number": 239,
+      "date": "2026-11-11",
+      "section": "Fixed",
+      "text": "Hash shipped code for the build id; don't intercept cross-origin requests",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/239"
+    },
+    {
+      "number": 237,
+      "date": "2026-11-11",
+      "section": "Fixed",
+      "text": "Unblock local gates, stub Worker in e2e, delay Renovate PRs",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/237"
+    },
+    {
+      "number": 137,
+      "date": "2026-10-09",
+      "section": "Fixed",
+      "text": "Retry + error-handling bugs; remove dead code, share duplicated helpers",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/137"
+    },
+    {
+      "number": 136,
+      "date": "2026-10-09",
+      "section": "Fixed",
+      "text": "Publish favicon + OG images, stop publishing source files",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/136"
+    },
+    {
+      "number": 135,
+      "date": "2026-10-09",
+      "section": "Fixed",
+      "text": "Repair broken lockfile (main CI is red)",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/135"
+    },
+    {
+      "number": 133,
+      "date": "2026-10-09",
+      "section": "Added",
+      "text": "Static, indexable post pages",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/133"
+    },
+    {
+      "number": 130,
+      "date": "2026-10-09",
+      "section": "Faster",
+      "text": "Faster first paint and ~460 KB less font weight",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/130"
+    },
+    {
+      "number": 128,
+      "date": "2026-10-09",
+      "section": "Fixed",
+      "text": "Serve fresh code via service worker and repair deep links",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/128"
+    },
+    {
+      "number": 113,
+      "date": "2026-10-04",
+      "section": "Fixed",
+      "text": "Closed nav menu blocks every tap on phones",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/113"
+    },
+    {
+      "number": 111,
+      "date": "2026-10-04",
+      "section": "Added",
+      "text": "Six featured projects + show-more (streamline phase 3)",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/111"
+    },
+    {
+      "number": 106,
+      "date": "2026-10-04",
+      "section": "Fixed",
+      "text": "Deploy Pages after data refresh, skip checks on bot PRs",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/106"
+    },
+    {
+      "number": 103,
+      "date": "2026-10-04",
+      "section": "Fixed",
+      "text": "Eliminate load-time layout shift and stale role text",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/103"
+    },
+    {
+      "number": 102,
+      "date": "2026-10-04",
+      "section": "Added",
+      "text": "Restore commit messages and PR titles in activity events",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/102"
+    },
+    {
+      "number": 101,
+      "date": "2026-10-04",
+      "section": "Fixed",
+      "text": "Drop broken metrics plugins, make plugin errors fatal",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/101"
+    },
+    {
+      "number": 97,
+      "date": "2026-10-04",
+      "section": "Fixed",
+      "text": "Escape project modal output and share safeUrl helper",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/97"
+    },
+    {
+      "number": 89,
+      "date": "2026-10-02",
+      "section": "Fixed",
+      "text": "Update-metrics commits via PR",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/89"
+    },
+    {
+      "number": 87,
+      "date": "2026-10-02",
+      "section": "Fixed",
+      "text": "Update-github-data pushes via PR (main is protected)",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/87"
+    },
+    {
+      "number": 86,
+      "date": "2026-10-02",
+      "section": "Fixed",
+      "text": "AA-compliant primary green",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/86"
+    },
+    {
+      "number": 85,
+      "date": "2026-10-02",
+      "section": "Fixed",
+      "text": "Heatmap footer contrast",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/85"
+    },
+    {
+      "number": 84,
+      "date": "2026-10-02",
+      "section": "Fixed",
+      "text": "Blog-tag contrast on tinted bg",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/84"
+    },
+    {
+      "number": 83,
+      "date": "2026-10-02",
+      "section": "Fixed",
+      "text": "Green text uses accent-text for AA contrast",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/83"
+    },
+    {
+      "number": 82,
+      "date": "2026-10-02",
+      "section": "Fixed",
+      "text": "AA contrast for live project links and skill labels",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/82"
+    },
+    {
+      "number": 81,
+      "date": "2026-10-02",
+      "section": "Fixed",
+      "text": "Darken project-link background for AA contrast",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/81"
+    },
+    {
+      "number": 56,
+      "date": "2026-07-17",
+      "section": "Fixed",
+      "text": "Fix color-contrast in currently-coding widget",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/56"
+    },
+    {
+      "number": 55,
+      "date": "2026-07-17",
+      "section": "Fixed",
+      "text": "Restore targeted .project-stat contrast fix",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/55"
+    },
+    {
+      "number": 54,
+      "date": "2026-07-17",
+      "section": "Fixed",
+      "text": "Update text color for section to use secondary color",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/54"
+    },
+    {
+      "number": 53,
+      "date": "2026-07-17",
+      "section": "Fixed",
+      "text": "Resolve CodeQL and Dependabot alerts",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/53"
+    },
+    {
+      "number": 52,
+      "date": "2026-07-13",
+      "section": "Fixed",
+      "text": "Replace fabricated job history with real resume data",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/52"
+    },
+    {
+      "number": 51,
+      "date": "2026-07-13",
+      "section": "Changed",
+      "text": "Portfolio visual, content, and performance enhancement pass",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/51"
+    },
+    {
+      "number": 41,
+      "date": "2026-06-28",
+      "section": "Changed",
+      "text": "Ship the WASM hero flow-field on the live site",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/41"
+    },
+    {
+      "number": 40,
+      "date": "2026-06-28",
+      "section": "Changed",
+      "text": "Add WebAssembly hero compute core (flow-field) + showcase",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/40"
+    },
+    {
+      "number": 21,
+      "date": "2025-11-04",
+      "section": "Changed",
+      "text": "Fix blank page issue caused by animate-on-scroll class",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/21"
+    },
+    {
+      "number": 20,
+      "date": "2025-11-04",
+      "section": "Changed",
+      "text": "Fix section visibility by adding animate-on-scroll class",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/20"
+    },
+    {
+      "number": 19,
+      "date": "2025-11-04",
+      "section": "Changed",
+      "text": "Fix Projects section visibility issue",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/19"
+    },
+    {
+      "number": 18,
+      "date": "2025-11-04",
+      "section": "Changed",
+      "text": "Redesign main page layout to prioritize most interesting content",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/18"
+    },
+    {
+      "number": 17,
+      "date": "2025-11-04",
+      "section": "Added",
+      "text": "Comprehensive mobile optimization for modern devices",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/17"
+    },
+    {
+      "number": 16,
+      "date": "2025-11-04",
+      "section": "Fixed",
+      "text": "Restore visibility of hero section, search feature, and analytic…",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/16"
+    },
+    {
+      "number": 15,
+      "date": "2025-11-04",
+      "section": "Added",
+      "text": "Comprehensive design system overhaul for consistency",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/15"
+    },
+    {
+      "number": 14,
+      "date": "2025-11-04",
+      "section": "Fixed",
+      "text": "Remove console statements and fix duplicate variable declarations",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/14"
+    }
+  ]
+}

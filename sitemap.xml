@@ -58,6 +58,13 @@
     <priority>0.3</priority>
   </url>
 
+  <!-- Changelog -->
+  <url>
+    <loc>https://andernet.dev/changelog/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+
   <!-- Project Pages -->
   <url>
     <loc>https://andernet.dev/projects/health/</loc>

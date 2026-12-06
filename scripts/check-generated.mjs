@@ -17,6 +17,7 @@ export const GENERATED_PATHS = [
   'status',
   'lab',
   'year',
+  'changelog',
   'feed.xml',
   'sitemap.xml',
   'llms.txt',
