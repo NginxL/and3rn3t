@@ -61,6 +61,8 @@ jobs:
             /projects-data.json
             /repo-health.json
             /lighthouse-history.json
+            /data/changelog.json
+            /data/radar.json
             /fonts/
             /icons/
             /images/

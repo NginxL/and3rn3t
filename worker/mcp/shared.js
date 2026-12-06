@@ -191,6 +191,34 @@ export const OUTPUT = {
         message: maybeText,
         branch: maybeText,
     }),
+    changes: z.object({
+        changes: z.array(
+            z.object({
+                date: text,
+                section: text,
+                text,
+                pull_request: z.number(),
+                url: text,
+            })
+        ),
+        total: z.number(),
+        changelog: text,
+    }),
+    stack: z.object({
+        as_of: text,
+        repositories: z.number(),
+        entries: z.array(
+            z.object({
+                name: text,
+                quadrant: text,
+                ring: text,
+                active_repos: z.number(),
+                repos: textList,
+                placed_by_hand: z.boolean(),
+            })
+        ),
+        radar: text,
+    }),
     // The sections are documented in worker/stats.js; any can be null, so only the stamp is fixed.
     stats: z.looseObject({ generatedAt: text }),
 };

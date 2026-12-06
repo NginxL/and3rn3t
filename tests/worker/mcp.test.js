@@ -10,6 +10,61 @@ import { PROMPTS } from '../../worker/mcp-content.js';
 import { htmlToText, loadJson } from '../../worker/site-data.js';
 
 const FILES = {
+    '/data/changelog.json': {
+        entries: [
+            {
+                number: 9,
+                date: '2026-12-06',
+                section: 'Added',
+                text: 'A radar',
+                url: 'https://github.com/and3rn3t/and3rn3t/pull/9',
+            },
+            {
+                number: 8,
+                date: '2026-12-05',
+                section: 'Fixed',
+                text: 'A bug',
+                url: 'https://github.com/and3rn3t/and3rn3t/pull/8',
+            },
+            {
+                number: 7,
+                date: '2026-12-04',
+                section: 'Added',
+                text: 'A page',
+                url: 'https://github.com/and3rn3t/and3rn3t/pull/7',
+            },
+        ],
+    },
+    '/data/radar.json': {
+        asOf: '2026-12-06',
+        repositories: 51,
+        blips: [
+            {
+                name: 'React',
+                quadrant: 'Web libraries',
+                ring: 'adopt',
+                pinned: false,
+                repos: ['a', 'b', 'c'],
+                activeRepos: 3,
+            },
+            {
+                name: 'pytest',
+                quadrant: 'Python',
+                ring: 'trial',
+                pinned: false,
+                repos: ['d'],
+                activeRepos: 1,
+            },
+            {
+                name: 'chrono',
+                quadrant: 'Rust and Swift',
+                ring: 'hold',
+                pinned: true,
+                repos: ['hack'],
+                activeRepos: 0,
+            },
+        ],
+    },
     '/repo-health.json': {
         repos: {
             Health: {
@@ -174,6 +229,8 @@ const TOOLS = [
     'get_post',
     'get_recent_activity',
     'get_site_stats',
+    'recent_changes',
+    'get_stack',
 ];
 
 describe('the MCP server', () => {
@@ -224,7 +281,7 @@ describe('the MCP server', () => {
         expect(
             `${SERVER_VERSION}: ${tools.join(' ')} | ${prompts.join(' ')} | ${templates.join(' ')}`
         ).toBe(
-            '1.4.0: get_post get_profile get_project get_recent_activity get_site_stats list_experience list_posts list_projects show_project show_status | brief-for-role compare-projects recent-work | portfolio://posts/{slug} portfolio://projects/{name}'
+            '1.5.0: get_post get_profile get_project get_recent_activity get_site_stats get_stack list_experience list_posts list_projects recent_changes show_project show_status | brief-for-role compare-projects recent-work | portfolio://posts/{slug} portfolio://projects/{name}'
         );
     });
 
@@ -261,6 +318,8 @@ describe('the MCP server', () => {
         ['get_post', { slug: 'newer' }],
         ['get_recent_activity', {}],
         ['get_site_stats', {}],
+        ['recent_changes', {}],
+        ['get_stack', {}],
     ])('%s returns structuredContent that is the same JSON as its text', async (name, args) => {
         const { isError, structured, data } = await call(name, args);
         expect(isError).toBe(false);
@@ -283,6 +342,8 @@ describe('the MCP server', () => {
                 ['list_experience', {}],
                 ['list_posts', {}],
                 ['get_profile', {}],
+                ['recent_changes', { limit: 50 }],
+                ['get_stack', {}],
             ];
             for (const project of real['/projects-data.json'].projects) {
                 calls.push(['get_project', { name: project.name }]);
@@ -299,6 +360,39 @@ describe('the MCP server', () => {
         } finally {
             Object.assign(FILES, original);
         }
+    });
+
+    it('recent_changes lists the newest changes first, and can keep to one kind', async () => {
+        const { data } = await call('recent_changes', { limit: 2 });
+        expect(data.changes.map(change => change.pull_request)).toEqual([9, 8]);
+        expect(data.total).toBe(3);
+        expect(data.changelog).toBe('https://andernet.dev/changelog/');
+        const added = (await call('recent_changes', { section: 'Added' })).data;
+        expect(added.changes.map(change => change.text)).toEqual(['A radar', 'A page']);
+        expect(added.total).toBe(2);
+    });
+
+    it('get_stack returns the radar, filtered by area or ring', async () => {
+        const { data } = await call('get_stack');
+        expect(data).toMatchObject({
+            as_of: '2026-12-06',
+            repositories: 51,
+            radar: 'https://andernet.dev/radar/',
+        });
+        expect(data.entries[0]).toEqual({
+            name: 'React',
+            quadrant: 'Web libraries',
+            ring: 'adopt',
+            active_repos: 3,
+            repos: ['a', 'b', 'c'],
+            placed_by_hand: false,
+        });
+        expect((await call('get_stack', { ring: 'hold' })).data.entries.map(e => e.name)).toEqual([
+            'chrono',
+        ]);
+        expect(
+            (await call('get_stack', { quadrant: 'Python' })).data.entries.map(e => e.name)
+        ).toEqual(['pytest']);
     });
 
     it.each([
