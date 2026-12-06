@@ -42,6 +42,16 @@ export const GENERATED = [
       '`data/changelog.json` (run `node scripts/update-changelog.mjs`) or `scripts/templates/changelog-page.mjs`',
   },
   {
+    test: p => p.startsWith('radar/'),
+    source:
+      '`data/radar.json` (run `node scripts/update-radar.mjs`; hand edits go in `data/radar-overrides.json`) or `scripts/templates/radar-page.mjs`',
+  },
+  {
+    test: p => p === 'data/radar.json',
+    source:
+      '`scripts/update-radar.mjs` (the daily data workflow runs it); hand edits go in `data/radar-overrides.json`',
+  },
+  {
     test: p => p === 'data/changelog.json',
     source: '`scripts/update-changelog.mjs` (the daily data workflow runs it)',
   },

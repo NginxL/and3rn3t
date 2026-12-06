@@ -19,9 +19,10 @@ status/
 lab/
 year/
 changelog/
+radar/
 404.html
 
-# Collected by scripts/year-review.mjs and scripts/update-changelog.mjs (CI)
+# Collected by scripts/year-review.mjs, update-changelog.mjs and update-radar.mjs (CI)
 data/
 
 # Local tool caches

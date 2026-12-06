@@ -135,6 +135,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/update-changelog.mjs
 
+      # The tech radar (#454): what every public repository depends on, one GraphQL query a page
+      - name: Update the tech radar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-radar.mjs
+
       - name: Pre-render index.html
         run: node scripts/generate-site.mjs
 
@@ -148,7 +154,7 @@ jobs:
           # Everything generate-site.mjs writes from this data, matching the generated-files check
           # in quality.yml (tests/unit/generated-files.test.js keeps the two in step)
           git add github-data.json repo-health.json lighthouse-history.json README.md og/ .github/og-inputs.sha256 \
-            posts projects status lab year changelog data/changelog.json feed.xml sitemap.xml llms.txt index.html 404.html images/projects \
+            posts projects status lab year changelog data/changelog.json radar data/radar.json feed.xml sitemap.xml llms.txt index.html 404.html images/projects \
             modules/wasm/hero-core.wasm
           if git diff --cached --quiet; then
             echo "No changes to GitHub data"

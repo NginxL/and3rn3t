@@ -51,6 +51,7 @@ import { coverFiles, renderProjects, splitProjects } from './templates/projects.
 import { renderPostRows } from './templates/writing.mjs';
 import { renderYearPage } from './templates/year-page.mjs';
 import { renderChangelogFeed, renderChangelogPage } from './templates/changelog-page.mjs';
+import { renderRadarPage } from './templates/radar-page.mjs';
 import { reviewYears, yearCardPath, yearPath } from './templates/years.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -110,6 +111,17 @@ console.log('  wrote lab/index.html');
   writeFileSync(join(ROOT, 'changelog', 'index.html'), renderChangelogPage(entries));
   writeFileSync(join(ROOT, 'changelog', 'feed.xml'), renderChangelogFeed(entries));
   console.log(`  wrote changelog/ (${entries.length} entries)`);
+}
+
+// ── radar/index.html (data/radar.json, #454) ─────────────────────────────────────────────────
+{
+  const file = join(ROOT, 'data', 'radar.json');
+  const radar = existsSync(file)
+    ? JSON.parse(readFileSync(file, 'utf8'))
+    : { asOf: '1970-01-01', repositories: 0, blips: [] };
+  mkdirSync(join(ROOT, 'radar'), { recursive: true });
+  writeFileSync(join(ROOT, 'radar', 'index.html'), renderRadarPage(radar));
+  console.log(`  wrote radar/ (${radar.blips.length} entries)`);
 }
 
 // ── feed.xml ─────────────────────────────────────────────────────────────────

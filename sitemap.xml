@@ -65,6 +65,13 @@
     <priority>0.5</priority>
   </url>
 
+  <!-- Tech Radar -->
+  <url>
+    <loc>https://andernet.dev/radar/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
   <!-- Project Pages -->
   <url>
     <loc>https://andernet.dev/projects/health/</loc>

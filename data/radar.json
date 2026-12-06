@@ -1,0 +1,687 @@
+{
+  "asOf": "2026-12-06",
+  "repositories": 51,
+  "blips": [
+    {
+      "name": "React",
+      "quadrant": "Web libraries",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "dad-jokes",
+        "docker-playground",
+        "family",
+        "fastlane",
+        "flipper",
+        "guess",
+        "health",
+        "homehub",
+        "huggingface",
+        "jonah",
+        "kids-comic-creator",
+        "net-traffic",
+        "pokemon-frontend",
+        "posture",
+        "project3",
+        "react-router-nationalparks",
+        "sky",
+        "telescope",
+        "weather"
+      ],
+      "activeRepos": 6
+    },
+    {
+      "name": "Radix UI",
+      "quadrant": "Web libraries",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "docker-playground",
+        "family",
+        "flipper",
+        "guess",
+        "health",
+        "homehub",
+        "huggingface",
+        "jonah",
+        "kids-comic-creator",
+        "net-traffic",
+        "posture",
+        "sky",
+        "telescope"
+      ],
+      "activeRepos": 5
+    },
+    {
+      "name": "react-error-boundary",
+      "quadrant": "Web libraries",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "docker-playground",
+        "family",
+        "flipper",
+        "guess",
+        "health",
+        "homehub",
+        "huggingface",
+        "jonah",
+        "kids-comic-creator",
+        "net-traffic",
+        "posture",
+        "sky",
+        "telescope"
+      ],
+      "activeRepos": 5
+    },
+    {
+      "name": "sonner",
+      "quadrant": "Web libraries",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "docker-playground",
+        "family",
+        "flipper",
+        "guess",
+        "health",
+        "homehub",
+        "huggingface",
+        "jonah",
+        "kids-comic-creator",
+        "net-traffic",
+        "posture",
+        "sky",
+        "telescope"
+      ],
+      "activeRepos": 5
+    },
+    {
+      "name": "lucide-react",
+      "quadrant": "Web libraries",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "family",
+        "flipper",
+        "guess",
+        "health",
+        "homehub",
+        "huggingface",
+        "jonah",
+        "kids-comic-creator",
+        "net-traffic",
+        "posture",
+        "sky",
+        "telescope"
+      ],
+      "activeRepos": 5
+    },
+    {
+      "name": "cmdk",
+      "quadrant": "Web libraries",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "family",
+        "guess",
+        "health",
+        "homehub",
+        "huggingface",
+        "kids-comic-creator",
+        "net-traffic",
+        "posture",
+        "sky",
+        "telescope"
+      ],
+      "activeRepos": 4
+    },
+    {
+      "name": "date-fns",
+      "quadrant": "Web libraries",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "family",
+        "health",
+        "homehub",
+        "jonah",
+        "kids-comic-creator",
+        "net-traffic",
+        "posture",
+        "simulation",
+        "sky",
+        "telescope"
+      ],
+      "activeRepos": 4
+    },
+    {
+      "name": "recharts",
+      "quadrant": "Web libraries",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "family",
+        "guess",
+        "health",
+        "homehub",
+        "kids-comic-creator",
+        "net-traffic",
+        "posture",
+        "sky",
+        "telescope"
+      ],
+      "activeRepos": 4
+    },
+    {
+      "name": "@phosphor-icons/react",
+      "quadrant": "Web libraries",
+      "ring": "trial",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "docker-playground",
+        "family",
+        "flipper",
+        "guess",
+        "huggingface",
+        "jonah",
+        "kids-comic-creator",
+        "posture",
+        "sky",
+        "telescope"
+      ],
+      "activeRepos": 2
+    },
+    {
+      "name": "@tanstack/react-query",
+      "quadrant": "Web libraries",
+      "ring": "trial",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "family",
+        "health",
+        "huggingface",
+        "kids-comic-creator",
+        "net-traffic",
+        "posture",
+        "sky",
+        "telescope"
+      ],
+      "activeRepos": 2
+    },
+    {
+      "name": "input-otp",
+      "quadrant": "Web libraries",
+      "ring": "trial",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "family",
+        "health",
+        "homehub",
+        "huggingface",
+        "kids-comic-creator",
+        "posture",
+        "sky",
+        "telescope"
+      ],
+      "activeRepos": 2
+    },
+    {
+      "name": "next-themes",
+      "quadrant": "Web libraries",
+      "ring": "trial",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "family",
+        "guess",
+        "huggingface",
+        "kids-comic-creator",
+        "net-traffic",
+        "posture",
+        "sky",
+        "telescope"
+      ],
+      "activeRepos": 2
+    },
+    {
+      "name": "framer-motion",
+      "quadrant": "Web libraries",
+      "ring": "hold",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "docker-playground",
+        "flipper",
+        "huggingface",
+        "kids-comic-creator",
+        "posture",
+        "telescope"
+      ],
+      "activeRepos": 0
+    },
+    {
+      "name": "marked",
+      "quadrant": "Web libraries",
+      "ring": "hold",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "family",
+        "huggingface",
+        "kids-comic-creator",
+        "posture",
+        "sky",
+        "telescope"
+      ],
+      "activeRepos": 0
+    },
+    {
+      "name": "@heroicons/react",
+      "quadrant": "Web libraries",
+      "ring": "hold",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "family",
+        "kids-comic-creator",
+        "posture",
+        "sky",
+        "telescope"
+      ],
+      "activeRepos": 0
+    },
+    {
+      "name": "ESLint",
+      "quadrant": "Web tooling",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "and3rn3t",
+        "apple-shortcuts-doctor",
+        "couple-connect",
+        "docker-playground",
+        "eslint-config",
+        "family",
+        "fastlane",
+        "flipper",
+        "guess",
+        "health",
+        "homehub",
+        "huggingface",
+        "jonah",
+        "kids-comic-creator",
+        "net-traffic",
+        "posture",
+        "silas",
+        "simulation",
+        "sky",
+        "telescope",
+        "vac",
+        "weather"
+      ],
+      "activeRepos": 10
+    },
+    {
+      "name": "prettier",
+      "quadrant": "Web tooling",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "and3rn3t",
+        "apple-shortcuts-doctor",
+        "couple-connect",
+        "family",
+        "fastlane",
+        "flipper",
+        "health",
+        "homehub",
+        "huggingface",
+        "jonah",
+        "net-traffic",
+        "silas",
+        "simulation",
+        "telescope",
+        "weather"
+      ],
+      "activeRepos": 8
+    },
+    {
+      "name": "Vitest",
+      "quadrant": "Web tooling",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "and3rn3t",
+        "apple-shortcuts-doctor",
+        "couple-connect",
+        "docker-playground",
+        "fastlane",
+        "flipper",
+        "guess",
+        "health",
+        "homehub",
+        "huggingface",
+        "jonah",
+        "net-traffic",
+        "simulation",
+        "weather"
+      ],
+      "activeRepos": 8
+    },
+    {
+      "name": "typescript",
+      "quadrant": "Web tooling",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "apple-shortcuts-doctor",
+        "couple-connect",
+        "docker-playground",
+        "family",
+        "fastlane",
+        "flipper",
+        "guess",
+        "health",
+        "homehub",
+        "huggingface",
+        "jonah",
+        "kids-comic-creator",
+        "net-traffic",
+        "posture",
+        "simulation",
+        "sky",
+        "telescope",
+        "weather"
+      ],
+      "activeRepos": 7
+    },
+    {
+      "name": "Vite",
+      "quadrant": "Web tooling",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "and3rn3t",
+        "couple-connect",
+        "docker-playground",
+        "family",
+        "fastlane",
+        "flipper",
+        "guess",
+        "health",
+        "homehub",
+        "huggingface",
+        "jonah",
+        "kids-comic-creator",
+        "net-traffic",
+        "posture",
+        "simulation",
+        "sky",
+        "telescope",
+        "weather"
+      ],
+      "activeRepos": 7
+    },
+    {
+      "name": "Cloudflare Workers",
+      "quadrant": "Web tooling",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "and3rn3t",
+        "cats",
+        "couple-connect",
+        "fastlane",
+        "guess",
+        "health",
+        "jonah",
+        "net-traffic",
+        "simulation",
+        "telescope",
+        "weather"
+      ],
+      "activeRepos": 7
+    },
+    {
+      "name": "Playwright",
+      "quadrant": "Web tooling",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "and3rn3t",
+        "couple-connect",
+        "fastlane",
+        "guess",
+        "health",
+        "homehub",
+        "huggingface",
+        "net-traffic",
+        "silas",
+        "simulation",
+        "weather"
+      ],
+      "activeRepos": 7
+    },
+    {
+      "name": "Testing Library",
+      "quadrant": "Web tooling",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "docker-playground",
+        "fastlane",
+        "flipper",
+        "guess",
+        "health",
+        "homehub",
+        "huggingface",
+        "jonah",
+        "net-traffic",
+        "pokemon-frontend",
+        "project3",
+        "weather"
+      ],
+      "activeRepos": 6
+    },
+    {
+      "name": "vite-plugin-pwa",
+      "quadrant": "Web tooling",
+      "ring": "trial",
+      "pinned": false,
+      "repos": [
+        "family",
+        "fastlane",
+        "homehub",
+        "huggingface",
+        "simulation"
+      ],
+      "activeRepos": 2
+    },
+    {
+      "name": "fake-indexeddb",
+      "quadrant": "Web tooling",
+      "ring": "trial",
+      "pinned": false,
+      "repos": [
+        "guess",
+        "health",
+        "weather"
+      ],
+      "activeRepos": 2
+    },
+    {
+      "name": "tsx",
+      "quadrant": "Web tooling",
+      "ring": "trial",
+      "pinned": false,
+      "repos": [
+        "fastlane",
+        "guess",
+        "huggingface"
+      ],
+      "activeRepos": 2
+    },
+    {
+      "name": "esbuild",
+      "quadrant": "Web tooling",
+      "ring": "trial",
+      "pinned": false,
+      "repos": [
+        "apple-shortcuts-doctor",
+        "health"
+      ],
+      "activeRepos": 2
+    },
+    {
+      "name": "terser",
+      "quadrant": "Web tooling",
+      "ring": "hold",
+      "pinned": false,
+      "repos": [
+        "couple-connect",
+        "kids-comic-creator"
+      ],
+      "activeRepos": 0
+    },
+    {
+      "name": "@fullhuman/postcss-purgecss",
+      "quadrant": "Web tooling",
+      "ring": "hold",
+      "pinned": false,
+      "repos": [
+        "couple-connect"
+      ],
+      "activeRepos": 0
+    },
+    {
+      "name": "autoprefixer",
+      "quadrant": "Web tooling",
+      "ring": "hold",
+      "pinned": false,
+      "repos": [
+        "couple-connect"
+      ],
+      "activeRepos": 0
+    },
+    {
+      "name": "pytest",
+      "quadrant": "Python",
+      "ring": "trial",
+      "pinned": false,
+      "repos": [
+        "amiibo",
+        "apple-music-dj",
+        "apple-photos-cleaner",
+        "network"
+      ],
+      "activeRepos": 2
+    },
+    {
+      "name": "mypy",
+      "quadrant": "Python",
+      "ring": "trial",
+      "pinned": false,
+      "repos": [
+        "apple-music-dj",
+        "apple-photos-cleaner"
+      ],
+      "activeRepos": 2
+    },
+    {
+      "name": "ruff",
+      "quadrant": "Python",
+      "ring": "trial",
+      "pinned": false,
+      "repos": [
+        "apple-music-dj",
+        "apple-photos-cleaner"
+      ],
+      "activeRepos": 2
+    },
+    {
+      "name": "pyyaml",
+      "quadrant": "Python",
+      "ring": "trial",
+      "pinned": false,
+      "repos": [
+        "amiibo",
+        "apple-music-dj"
+      ],
+      "activeRepos": 1
+    },
+    {
+      "name": "python-dotenv",
+      "quadrant": "Python",
+      "ring": "hold",
+      "pinned": false,
+      "repos": [
+        "network",
+        "vac"
+      ],
+      "activeRepos": 0
+    },
+    {
+      "name": "Flask",
+      "quadrant": "Python",
+      "ring": "hold",
+      "pinned": false,
+      "repos": [
+        "vac"
+      ],
+      "activeRepos": 0
+    },
+    {
+      "name": "paho-mqtt",
+      "quadrant": "Python",
+      "ring": "hold",
+      "pinned": false,
+      "repos": [
+        "vac"
+      ],
+      "activeRepos": 0
+    },
+    {
+      "name": "chrono",
+      "quadrant": "Rust and Swift",
+      "ring": "hold",
+      "pinned": false,
+      "repos": [
+        "hack"
+      ],
+      "activeRepos": 0
+    },
+    {
+      "name": "console_error_panic_hook",
+      "quadrant": "Rust and Swift",
+      "ring": "hold",
+      "pinned": false,
+      "repos": [
+        "hack"
+      ],
+      "activeRepos": 0
+    },
+    {
+      "name": "criterion",
+      "quadrant": "Rust and Swift",
+      "ring": "hold",
+      "pinned": false,
+      "repos": [
+        "hack"
+      ],
+      "activeRepos": 0
+    }
+  ]
+}

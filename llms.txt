@@ -58,6 +58,7 @@ Education:
 - [RSS feed](https://andernet.dev/feed.xml): the posts, in full
 - [Status](https://andernet.dev/status/): live uptime, API speed, Web Vitals and crawler traffic for this site (aggregates only)
 - [Changelog](https://andernet.dev/changelog/): what changed on the site, one line per merged pull request ([Atom feed](https://andernet.dev/changelog/feed.xml))
+- [Tech radar](https://andernet.dev/radar/): what I build with, read from every public repository's dependency files and ringed by how much it is used now
 - [Lab](https://andernet.dev/lab/): opt-in browser experiments, what each needs and what was measured
 - [Sitemap](https://andernet.dev/sitemap.xml)
 - [Résumé](https://andernet.dev/resume.pdf): PDF

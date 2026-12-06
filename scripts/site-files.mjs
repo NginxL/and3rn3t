@@ -37,6 +37,7 @@ export const PUBLISHED = [
   '/lab/',
   '/year/',
   '/changelog/',
+  '/radar/',
 ];
 
 /** The same list as GitHub Actions push-trigger globs: `/fonts/` becomes `fonts/**`. */

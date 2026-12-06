@@ -76,6 +76,7 @@ ${postLines.join('\n')}
 - [RSS feed](${SITE}/feed.xml): the posts, in full
 - [Status](${SITE}/status/): live uptime, API speed, Web Vitals and crawler traffic for this site (aggregates only)
 - [Changelog](${SITE}/changelog/): what changed on the site, one line per merged pull request ([Atom feed](${SITE}/changelog/feed.xml))
+- [Tech radar](${SITE}/radar/): what I build with, read from every public repository's dependency files and ringed by how much it is used now
 - [Lab](${SITE}/lab/): opt-in browser experiments, what each needs and what was measured
 - [Sitemap](${SITE}/sitemap.xml)
 - [Résumé](${SITE}/resume.pdf): PDF
